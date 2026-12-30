@@ -4,6 +4,8 @@
 
 **Live demo site:** https://pzmno1.github.io/puzzle-hl-bench/
 
+![site preview](docs/site-preview.png)
+
 Heuristic Learning (HL) means writing and iterating programs with the help of a
 verifier instead of training model weights. This repository is a tiny, fully
 reproducible HL benchmark on two puzzles:
