@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主站求解器接入：逻辑区 &amp; 空间类 · 2026-12-31</title>
+<style>
+  :root {
+    --bg: #070b10;
+    --panel: #0e161f;
+    --line: rgba(64, 224, 255, 0.22);
+    --cyan: #40e0ff;
+    --yellow: #ffda59;
+    --text: #d8e6f2;
+    --muted: #93a8ba;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #122435 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
+  h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); color: #fff; margin: 0 0 6px; letter-spacing: 1px; }
+  h2 { margin: 38px 0 12px; font-size: 1.25rem; color: var(--cyan); border-left: 3px solid var(--cyan); padding-left: 10px; }
+  h3 { margin: 24px 0 8px; font-size: 1.05rem; color: #fff; }
+  p { margin: 8px 0; }
+  a { color: var(--cyan); }
+  .sub { color: var(--muted); font-size: .92rem; }
+  .badge { display: inline-block; padding: 2px 9px; border: 1px solid var(--line); color: var(--cyan); border-radius: 999px; font-size: .78rem; margin-right: 6px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .highlight { border-left: 3px solid var(--yellow); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+  th { color: var(--yellow); font-weight: 600; background: rgba(255,255,255,.025); }
+  code { background: rgba(64,224,255,.09); color: #bfeeff; padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+  ul { margin: 6px 0 6px 20px; padding: 0; }
+  li { margin: 4px 0; }
+  .shot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 26px; }
+  .shot figure { margin: 0; }
+  .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  .shot figcaption { color: var(--muted); font-size: .82rem; margin-top: 5px; }
+  .tag { color: var(--yellow); font-weight: 600; }
+  .small { font-size: .88rem; color: var(--muted); }
+  footer { margin-top: 46px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); color: var(--muted); font-size: .85rem; }
+  @media (max-width: 700px) { .shot { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">2026-12-31</span><span class="badge">主站版本 20261231-01</span>
+  <h1>主站求解器接入：逻辑区 &amp; 空间类</h1>
+  <p class="sub">按 Heuristic Learning 的 Atlas 结果，把主站逻辑区与空间类的【求解】换成从当前状态直接求解的版本；逻辑区同时修复 Atlas 基准发现的问题。</p>
+
+  <div class="panel highlight">
+    <b>一句话结论：</b>主站空间类 6 个有【求解】按钮的题型全部改为状态求解，另外接入了 Skewb 试点（共 7 个可求解空间题）；
+    逻辑区 61 题的求解器本来就和 Atlas 的逻辑任务是同一份主站代码，因此本轮把 Atlas 发现的 12 个求解器共 13 处问题修掉，
+    并把 Nonogram 升级为试点 v2 的行传播 + MRV 求解器。<b>主站已更新并上线。</b>
+  </div>
+
+  <h2>空间类：逐题结果</h2>
+  <table>
+    <thead><tr><th>谜题</th><th>替换前</th><th>替换后（主站已接入）</th><th>验证摘要</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Pyraminx</td>
+        <td>逆放操作历史</td>
+        <td>Atlas 双向 BFS（5+5），从当前四个面直接求解</td>
+        <td>5 随机 + 3 公式状态全部还原；典型 38–100 ms</td>
+      </tr>
+      <tr>
+        <td>3×3 魔方</td>
+        <td>合并/规约后逆放历史</td>
+        <td>Kociemba 两阶段（内嵌 MIT <code>rubik-solver 0.1.2</code>）；贴纸→标准 facelet 映射；新增“执行全部解法”按钮</td>
+        <td>18 个单步映射 + 5 随机 20 步扰乱 + 3 公式 + 循环；34/34 独立复核；首解建表 2.3–4.1 s，之后 2–232 ms</td>
+      </tr>
+      <tr>
+        <td>Rubik's Clock</td>
+        <td>逆放历史</td>
+        <td>Z/12 线性代数（Atlas），额外加入一列主站合法手动转动，覆盖 UI 全部可达状态</td>
+        <td>14/14 案例；0–8 ms；Atlas 状态 500/500 输出一致；手动状态 300/300 可解</td>
+      </tr>
+      <tr>
+        <td>Square-1</td>
+        <td>逆放历史</td>
+        <td>Atlas 完整颜色求解：形状/奇偶 BFS + 角(40,320)/棱(20,160)置换表；非最优</td>
+        <td>12/12 案例；首解 0.26–0.47 s（建表），之后 ~1–3 ms；解 25–55 步</td>
+      </tr>
+      <tr>
+        <td>数字华容道</td>
+        <td>历史压缩 + 旧 A* 回退</td>
+        <td>Atlas 加权 A*（曼哈顿 + 线性冲突）；3×3/4×4 用 Atlas 权重，5×5 用权重 8 以保持速度</td>
+        <td>3×3/4×4/5×5 各 8 个随机 + 各 2 个手动 + 无历史；2–143 ms</td>
+      </tr>
+      <tr>
+        <td>Pentomino 五连方</td>
+        <td>精确覆盖（N/Z 形状错误，实际只有 10 种块）</td>
+        <td>Atlas 精确覆盖（7 s 硬截止）+ 修正 N/Z 为标准五连方</td>
+        <td>空盘 5/5（72–137 ms）；5 个部分固定盘；手动固定状态；不可行状态有提示</td>
+      </tr>
+      <tr>
+        <td>Skewb（试点）</td>
+        <td>逆放历史</td>
+        <td>主站自身状态模型的双向 BFS（试点表模型状态空间不同，不能直接复用）</td>
+        <td>12/12 UI 案例 + 60 随机；冷启动 0.7–1.5 s，之后 &lt;6 ms</td>
+      </tr>
+      <tr>
+        <td>七巧板 Tangram</td>
+        <td>无【求解】按钮；只有“一键归位”模板贴合</td>
+        <td>未改。方形模板就是 Atlas 的 square 模板；house/boat 模板本身几何不成立（重叠/缝隙）</td>
+        <td>一键归位 7/7（方形模板）</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">说明：Cube、Clock、Skewb、Square-1、Huarongdao 的新求解器在首次使用时建立查找表/剪枝表，因此首解较慢；表在页面生命周期内缓存。</p>
+
+  <h2>逻辑区：修复与 Nonogram 升级</h2>
+  <p>Atlas 的 60 个逻辑任务调用的是主站原有 61 个逻辑求解器的副本，逻辑区没有另一套可替换的算法。本轮真正做的是把 Atlas 验证过程中发现的缺陷修好，
+  让 61 个逻辑【求解】按钮使用同一批“已验证并修复”的求解器。共修改 <span class="tag">12 个逻辑求解器文件（13 处问题）</span> + Nonogram：</p>
+  <table>
+    <thead><tr><th>文件</th><th>修复内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>15_easyas.js</code></td><td>预填字母会触发未定义的 <code>checkIncrementalValidity</code>；补上预填字母的增量检查，以及预填重复/越界校验。</td></tr>
+      <tr><td><code>9_castlewall.js</code></td><td>求解输出中的空位由 -1 统一为 0（与其它题/UI 一致）；超时检查由 cell index 改为搜索节点计数（4 s）。</td></tr>
+      <tr><td><code>6_balanceloop.js</code></td><td>超时检查由 cell index 改为节点计数（3 s），小棋盘不再永远不触发超时。</td></tr>
+      <tr><td><code>10_cave.js</code></td><td>同上（4 s）。</td></tr>
+      <tr><td><code>20_haisu.js</code><br><code>21_haisuslow.js</code></td><td>超时检查原来用路径长度（≤225 的棋盘永远到不了 10000），改为节点计数（3.5 s）。</td></tr>
+      <tr><td><code>22_hamle.js</code></td><td>超时检查原来用 clue index（&lt;1000 时永不触发），改为节点计数（3.5 s）。</td></tr>
+      <tr><td><code>11_chocobanana.js</code></td><td>冲突线索分支提前 return 时未清空共享 <code>visited</code>，污染之后的搜索分支；现在先清理再返回。</td></tr>
+      <tr><td><code>12_chocona.js</code></td><td>2×2 预剪枝把尚未决定的格子当白格，误杀合法实心 2×2 块；现在只检查已填完的 2×2。</td></tr>
+      <tr><td><code>14_doppelblock.js</code></td><td>预填黑格时行/列和会被过早判定；增加“两黑之间已填完”的条件。</td></tr>
+      <tr><td><code>16_fillomino.js</code></td><td>区域大小候选上限从 <code>max(最大给定, min(N,9))</code> 改为棋盘上限 <code>N</code>。</td></tr>
+      <tr><td><code>63_yinyang.js</code></td><td>增量 2×2 检查只看两个方向，漏掉底部固定格形成的同色 2×2；现在四个方向都检查，并在终局复核。</td></tr>
+      <tr><td><code>39_nonogram.js</code></td><td>从单元格暴力搜索升级为 Heuristic Learning 试点 v2 的“行/列模式集合 + 传播 + MRV 回溯”；保留 <code>{solutions, timeout}</code> 原有接口与 20 解上限。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>验证记录</h2>
+  <ul>
+    <li><b>Atlas 测试：</b>修复后 <code>node tests/run_all.js</code> 全部 67 个谜题测试通过；12 个逻辑修复都配了修复前失败、修复后通过的回归案例。</li>
+    <li><b>逻辑冻结种子复测：</b>Easy As / Castlewall / Balanceloop / Cave 80/80；Castlewall / Hamle / Haisu / Haisuslow 串行 80/80（Haisu 4 并发时因 3.5 s 超时检查可能超时，单独运行 20/20）；Choco Banana / Chocona / Doppelblock / Fillomino / Yin Yang 100/100。</li>
+    <li><b>空间 UI 测试：</b>Pyraminx 8/8、Cube 完整流程 + 18 单步、Clock 14/14、Square-1 12/12、华容道 24 随机 + 6 手动、Pentomino 5 空盘 + 5 部分盘、Skewb 12 + 60 随机、Nonogram 18 个试点用例与 UI 测试全部通过。</li>
+    <li><b>主站线上冒烟：</b>在 <a href="https://www.paomian233.com/" target="_blank" rel="noopener">www.paomian233.com</a> 上逐一打开空间类全部 8 题与 Nonogram：
+      7 个可求解空间题（含 Skewb）在随机扰乱/清空记录后求解并执行，全部到达已还原/已铺满状态；Tangram 一键归位 7/7；Nonogram 求解成功；页面无脚本错误。Cube 线上首解约 2.3 s。</li>
+    <li><b>Nonogram 额外压力：</b>15×15 10/10（3.5 s 超时内）、18/18 试点用例与参考解逐格一致；20×20 稀疏盘可能触达 3.5 s 超时（搜索难度，不是正确性问题）。</li>
+  </ul>
+
+  <h2>前后对比</h2>
+  <p class="sub">同一视口 1400×1000、深色主题、刚打开对应工作区的状态。左：替换前主站（资源版本 20261230-11）；右：替换后主站（资源版本 20261231-01）。界面布局基本未动，主要差异是求解逻辑、帮助文案，以及 Cube 新增的“执行全部解法”按钮和 Pentomino 的 N/Z 拼块形状。</p>
+
+  <h3>Pyraminx</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/jinzitamofang.jpg" alt="Pyraminx 替换前"><figcaption>替换前 · 20261230-11</figcaption></figure>
+    <figure><img src="files/solvers-evidence/after/jinzitamofang.jpg" alt="Pyraminx 替换后"><figcaption>替换后 · 20261231-01</figcaption></figure>
+  </div>
+
+  <h3>3×3 魔方（新增“执行全部解法”按钮）</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/standard-cube.jpg" alt="魔方 替换前"><figcaption>替换前 · 20261230-11</figcaption></figure>
+    <figure><img src="files/solvers-evidence/after/standard-cube.jpg" alt="魔方 替换后"><figcaption>替换后 · 20261231-01</figcaption></figure>
+  </div>
+
+  <h3>Rubik's Clock</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/rubiksclock.jpg" alt="Clock 替换前"><figcaption>替换前 · 20261230-11</figcaption></figure>
+    <figure><img src="files/solvers-evidence/after/rubiksclock.jpg" alt="Clock 替换后"><figcaption>替换后 · 20261231-01</figcaption></figure>
+  </div>
+
+  <h3>Square-1：清空历史后仍可求解</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/squreonemofang_clear_solve.jpg" alt="Square-1 清空历史后失败"><figcaption>替换前：随机扰乱 → 清空记录 → 求解，提示“缺少可回溯的扰乱历史”</figcaption></figure>
+    <figure><img src="files/solvers-evidence/after/squreonemofang_clear_solve.jpg" alt="Square-1 清空历史后已还原"><figcaption>替换后：同一操作得到 1–2 步状态解并还原</figcaption></figure>
+  </div>
+
+  <h3>数字华容道</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/number-huarong.jpg" alt="华容道 替换前"><figcaption>替换前 · 20261230-11</figcaption></figure>
+    <figure><img src="files/solvers-evidence/after/number-huarong.jpg" alt="华容道 替换后"><figcaption>替换后 · 20261231-01</figcaption></figure>
+  </div>
+
+  <h3>Pentomino（修正 N/Z 拼块形状）</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/pentomino.jpg" alt="Pentomino 替换前"><figcaption>替换前 · 20261230-11</figcaption></figure>
+    <figure><img src="files/solvers-evidence/after/pentomino.jpg" alt="Pentomino 替换后"><figcaption>替换后 · 20261231-01</figcaption></figure>
+  </div>
+
+  <h3>Skewb：清空历史后仍可求解</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/skewbmofang_clear_solve.jpg" alt="Skewb 清空历史后失败"><figcaption>替换前：随机扰乱 → 清空记录 → 求解，提示“缺少可回溯的扰乱历史”</figcaption></figure>
+    <figure><img src="files/solvers-evidence/after/skewbmofang_clear_solve.jpg" alt="Skewb 清空历史后已还原"><figcaption>替换后：同一操作得到状态解并还原</figcaption></figure>
+  </div>
+
+  <h3>七巧板 Tangram（本轮未改）</h3>
+  <div class="shot">
+    <figure><img src="files/solvers-evidence/before/qiqiaoban.jpg" alt="Tangram"><figcaption>Tangram 仍然只有“一键归位”；方形模板即 Atlas 的 square 解。house/boat 模板仍不成立，本次未改。</figcaption></figure>
+  </div>
+
+  <h2>限制与未解决的问题</h2>
+  <ul>
+    <li><b>Tangram：</b>没有【求解】按钮，只有模板归位；house/boat 两个模板本身有重叠/缝隙（不是有效七巧板拼图），本轮没有修改。方形模板是唯一通过几何验证的模板。</li>
+    <li><b>Cube 首解：</b>每次新开页面首次求解要建 Kociemba 剪枝表，约 2.3–4.1 s（本机测试）；之后求解很快。解法不保证最短（测试中最多 22 步）。</li>
+    <li><b>非最优解：</b>Square-1（25–55 步）、华容道 5×5（权重 8，步数偏多）、Cube（最多 22 步）都不以最短为目标；只保证按规则还原。</li>
+    <li><b>超时边界：</b>Haisu/Haisuslow 的 3.5 s 检查已修好，但个别冻结 seed 在 4 路并发时可能触发超时（单跑 20/20）；Yajilin/Tren 的生成规模仍受原搜索速度限制；Fillomino 5×5 稀疏盘出现 19 格大区域时仍可能搜索超过 5 s。</li>
+    <li><b>Clock 的手动状态：</b>Atlas 的 18 个图案移动只覆盖 17 维子空间，主站手动针位/滚轮可到达更多状态；求解器加入了一列主站合法手动转动来覆盖这些状态（Atlas 模块本身不能直接解这些状态）。</li>
+    <li><b>运行环境：</b>Pentomino 使用 BigInt，需要现代浏览器；全部求解都是浏览器端完成，不涉及后端或用户数据。</li>
+  </ul>
+
+  <h2>代码与文件</h2>
+  <ul>
+    <li>本次改动共 22 个文件：7 个空间题 JS（6 个有【求解】的题型 + Skewb）、13 个逻辑 JS、<code>index.html</code>、<code>modules.js</code>（资源版本升至 20261231-01）。</li>
+    <li>按 LF 归一化源码字节计，空间类 7 个改动题总变化约 +76.2 KB（其中 Cube 内嵌 MIT <code>rubik-solver</code> 约 +42.8 KB）；空间类全部 JS 约 294.7 → 371.0 KB；逻辑求解器全部 JS 约 313.4 → 319.3 KB。</li>
+    <li><a href="files/pzcipher-solvers-20261231.zip">下载本轮改动文件包（pzcipher-solvers-20261231.zip）</a></li>
+    <li>部署前的主站文件已备份，可按站点备份机制回滚。</li>
+    <li><a href="atlas.html">Atlas 总览</a> · <a href="atlas-code.html">Atlas 代码规模与替换评估（接入前快照）</a></li>
+  </ul>
+
+  <footer>
+    主站已上线，资源版本 20261231-01 · 本页由自动 agent 生成 · 所有验证均在社区站点与浏览器端进行。
+  </footer>
+</main>
+</body>
+</html>
