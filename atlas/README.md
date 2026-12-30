@@ -65,7 +65,7 @@ the generator, verifier and adapter in `puzzles/<id>.js`; the original solver
 code is vendored (61 files, including Nonogram). The benchmark's value is the
 independent verifier + repeatable seeds and the resulting bug reports:
 
-- **Pentomino (space) N/Z bug** is documented below; logic-specific issues:
+- Logic solver issues found while building the benchmark:
 - **Chocona**: site search prematurely rejects some solid 2×2 blocks; the
   generator uses bar-based solutions. (Verifier accepts all valid rectangles.)
 - **Doppelblock**: site solver can check a sum too early with prefilled black
