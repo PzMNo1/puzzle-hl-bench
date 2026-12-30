@@ -158,7 +158,7 @@
       </div>
       <p class="table-note">
         Frozen 划分由 <code>seeds.json</code> 生成，SHA-256：<code id="frozen-hash">…</code>；结果生成于 <span id="results-updated">…</span>。
-        失败原因、每个 trial 的原始 JSON 都在仓库 <code>results/final/</code> 中。代码字节：Nonogram 为各自独立的 solver 文件字节；Skewb 三个版本共享 <code>tasks/skewb.py</code>（整文件 11,114 B），因此三行相同。每个 (task, variant, split) 在一个独立进程内批量顺序求解，v2 的进程内缓存表因此可在同一划分内复用；表中时间为 solver 自报时间（不含进程启动）。
+        失败原因、每个 trial 的原始 JSON 都在仓库 <code>results/final/</code> 中。代码字节：Nonogram 为各自独立的 solver 文件字节；Skewb 三个版本共享 <code>tasks/skewb.py</code>（整文件 11,031 B），因此三行相同。每个 (task, variant, split) 在一个独立进程内批量顺序求解，v2 的进程内缓存表因此可在同一划分内复用；表中时间为 solver 自报时间（不含进程启动）。
       </p>
       <div class="grid-2" style="margin-top:16px">
         <div class="card">

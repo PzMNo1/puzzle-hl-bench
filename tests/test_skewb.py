@@ -1,5 +1,4 @@
 """Skewb invariants and solver tests. Run ``python3 tests/test_skewb.py --bench`` for timings."""
-import random
 import sys
 import unittest
 from collections import Counter

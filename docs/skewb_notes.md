@@ -23,7 +23,7 @@ Tests check each move and inverse, order three, and each clockwise assignment di
 - **v1** builds a solved-side breadth-first table through depth 5 on every call, then searches from the scrambled state through depth 6. This is a complete meet-in-the-middle search for states reached by scrambles of at most 11 moves.
 - **v2** reuses a process-wide solved-side depth-5 table. The first call charges table construction to its time and node limits. Later calls reuse only generic states and paths generated from solved, with no seed-specific answers.
 
-v1 and v2 return a valid solution within the scramble length for the fixed benchmark below. v1 and v2 do not explicitly search total solution depth in order, so their returned solutions are not promised to be optimal. All variants return `solution: null` on search limits.
+v1 and v2 solve all fixed benchmark cases below. They do not explicitly search total solution depth in order, so their returned solutions are not promised to be optimal. All variants return `solution: null` on search limits.
 
 ## Python benchmark
 
@@ -60,7 +60,7 @@ open("site/assets/skewb_cases.json","w").write(json.dumps(cases,indent=2)+"\n")'
 
 `site/assets/skewb.js` is plain browser/Node JavaScript. It attaches `window.Skewb` in a browser and exports through `module.exports` in Node. Its API includes move application, solved checks, scramble conversion and generation, an encode/decode state string, and a v2-style cached meet-in-the-middle solver. The JavaScript scramble generator uses Mulberry32 seeded from a number or a string hash, so its sequences are deterministic but are not intended to match Python's `random.Random` output.
 
-`node tests/test_skewb.js` passed 20 generated scrambles across lengths 5–11, all direct reference move checks, and all 12 Python-generated demo cases. In the recorded run, the 20 random-case JS solver timings averaged 2.716 ms and peaked at 49.032 ms. The first call includes construction of the solved-side table. This is a local Node timing and can vary by host.
+`node tests/test_skewb.js` passed 20 generated scrambles across lengths 5–11, all direct reference move checks, a browser-global smoke test, and all 12 Python-generated demo cases. In the recorded run, the 20 random-case JS solver timings averaged 1.843 ms and peaked at 33.226 ms. The remaining 19 warm calls averaged 0.191 ms and peaked at 1.030 ms. The first call includes construction of the solved-side table. These are local Node timings and can vary by host.
 
 ## Source-size accounting
 
@@ -68,16 +68,19 @@ Byte counts are UTF-8 source/file bytes from `stat`. The solver function counts 
 
 | File or function | Bytes |
 |---|---:|
-| `tasks/skewb.py` | 11,114 |
-| `tests/test_skewb.py` | 6,513 |
-| `site/assets/skewb.js` | 7,703 |
-| `tests/test_skewb.js` | 3,036 |
+| `tasks/skewb.py` | 11,031 |
+| `tests/test_skewb.py` | 6,499 |
+| `site/assets/skewb.js` | 7,676 |
+| `tests/test_skewb.js` | 4,326 |
 | `site/assets/skewb_cases.json` | 4,664 |
+| `docs/skewb_notes.md` | 6,606 |
 | `_solve_v0` entrypoint | 1,586 |
 | `_solve_v1` entrypoint | 216 |
 | `_solve_v2` entrypoint | 1,167 |
 | Shared `_bidir_search` | 2,081 |
 | Shared `_build_solved_table` | 843 |
+
+The six deliverables total 40,802 bytes in this snapshot.
 
 ## Limitations
 

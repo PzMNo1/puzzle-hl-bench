@@ -12,7 +12,6 @@ import time
 from collections import deque
 
 SOLVE_VARIANTS = ("v0", "v1", "v2")
-FACES = ("B", "L", "R", "U")
 MOVES = ("B", "B'", "L", "L'", "R", "R'", "U", "U'")
 SOLVED = tuple(range(6)) + tuple(i * 3 for i in range(8))
 
@@ -24,9 +23,8 @@ _MOVE_DATA = {
     "R":  (((4, 3, 1),), ((3, 0, 5),), (0, 1, 3, 5), 2),
     "U":  (((0, 5, 3),), ((6, 0, 3),), (0, 2, 3, 6), 2),
 }
-_FACE_INDEX = {face: i for i, face in enumerate(FACES)}
-_INVERSE = {face: face + "'" for face in FACES}
-_INVERSE.update({face + "'": face for face in FACES})
+_INVERSE = {face: face + "'" for face in "BLRU"}
+_INVERSE.update({face + "'": face for face in "BLRU"})
 _MOVE_FACE = {move: move[0] for move in MOVES}
 
 

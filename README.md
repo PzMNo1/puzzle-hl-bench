@@ -30,11 +30,11 @@ Each trial was verified independently; budgets are those in `seeds.json`.
 | Nonogram | v0 | 2,133 | 0/30 | 0/30 | 0/60 | 50,001.0 | 0.082 |
 | Nonogram | v1 | 3,559 | 30/30 | 28/30 | 57/60 | 5,547.3 | 0.017 |
 | Nonogram | v2 | 3,865 | 30/30 | 30/30 | 60/60 | 1.5 | 0.001 |
-| Skewb | v0 | 11,114* | 11/30 | 10/30 | 21/60 | 202,073.2 | 0.845 |
-| Skewb | v1 | 11,114* | 30/30 | 30/30 | 60/60 | 2,108.8 | 0.102 |
-| Skewb | v2 | 11,114* | 30/30 | 30/30 | 60/60 | 70.3 | 0.003 |
+| Skewb | v0 | 11,031* | 11/30 | 10/30 | 21/60 | 202,073.2 | 0.845 |
+| Skewb | v1 | 11,031* | 30/30 | 30/30 | 60/60 | 2,108.8 | 0.102 |
+| Skewb | v2 | 11,031* | 30/30 | 30/30 | 60/60 | 70.3 | 0.003 |
 
-\*Skewb solvers share `tasks/skewb.py`; the byte count is the whole file for
+\*Skewb solvers share `tasks/skewb.py`; the byte count is the whole file (11,031 B) for
 every variant. Nonogram byte counts are the standalone solver files.
 
 Failure anatomy: Nonogram v0 checks column clues only after every row is

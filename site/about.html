@@ -70,7 +70,7 @@
       <p>开发顺序：用 train 找失败 → 在 val 上比较版本 → 冻结 solver → 生成/确认 <code>seeds.json</code> 哈希 → 只跑一次 frozen。结果原始记录在 <code>results/final/</code>，每个 trial 包含 seed、是否通过 verifier、节点数、时间、失败原因。评测默认以 (task, variant, split) 为批次、在独立子进程里顺序求解：这样 v2 的进程内缓存表（Skewb 已解侧表）能在同一划分内复用；若想模拟单题冷启动，用 <code>--mode trial</code>，v2 与 v1 的单题时间会接近。</p>
 
       <h2>结果与代码字节</h2>
-      <p>完整结果见 <a href="index.html#results">首页表格</a>。代码字节是 solver Python 文件在磁盘上的未压缩字节数（<code>wc -c</code>），不含共享的 <code>tasks/</code> 生成器/verifier、harness、测试与站点；Nonogram 三个版本是独立文件（v0 2,133 B / v1 3,559 B / v2 3,865 B），Skewb 三个版本共享 <code>tasks/skewb.py</code>（11,114 B），所以表里三行字节相同。核心 solver 全部只用标准库。</p>
+      <p>完整结果见 <a href="index.html#results">首页表格</a>。代码字节是 solver Python 文件在磁盘上的未压缩字节数（<code>wc -c</code>），不含共享的 <code>tasks/</code> 生成器/verifier、harness、测试与站点；Nonogram 三个版本是独立文件（v0 2,133 B / v1 3,559 B / v2 3,865 B），Skewb 三个版本共享 <code>tasks/skewb.py</code>（11,031 B），所以表里三行字节相同。核心 solver 全部只用标准库。</p>
       <ul>
         <li><b>Nonogram</b>：<code>solvers/nonogram_v0.py</code>、<code>nonogram_v1.py</code>、<code>nonogram_v2.py</code>。</li>
         <li><b>Skewb</b>：见 <code>tasks/skewb.py</code> 与 <code>solvers/</code>（v0 / v1 / v2），模型与移动定义有独立单元测试。</li>
