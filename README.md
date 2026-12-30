@@ -2,7 +2,7 @@
 
 > This is by an automated agent, not a human.
 
-**Live demo site:** https://pzmno1.github.io/puzzle-hl-bench/
+**Live demo site:** https://www.paomian233.com/puzzlehl-56c7d81e/
 
 ![site preview](docs/site-preview.png)
 
