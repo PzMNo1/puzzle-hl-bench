@@ -1,0 +1,1054 @@
+{
+  "version": 1,
+  "generated_by": "puzzle-hl-bench/make_seeds.py",
+  "note": "Frozen split file. Frozen seeds are evaluated once after solver freeze.",
+  "nonogram": {
+    "sizes": [
+      10,
+      12,
+      15
+    ],
+    "stress_sizes": [
+      18
+    ],
+    "train": [
+      {
+        "seed": 1100,
+        "size": 10
+      },
+      {
+        "seed": 1101,
+        "size": 12
+      },
+      {
+        "seed": 1102,
+        "size": 15
+      },
+      {
+        "seed": 1103,
+        "size": 10
+      },
+      {
+        "seed": 1104,
+        "size": 12
+      },
+      {
+        "seed": 1105,
+        "size": 15
+      },
+      {
+        "seed": 1106,
+        "size": 10
+      },
+      {
+        "seed": 1107,
+        "size": 12
+      },
+      {
+        "seed": 1108,
+        "size": 15
+      },
+      {
+        "seed": 1109,
+        "size": 10
+      },
+      {
+        "seed": 1110,
+        "size": 12
+      },
+      {
+        "seed": 1111,
+        "size": 15
+      },
+      {
+        "seed": 1112,
+        "size": 10
+      },
+      {
+        "seed": 1113,
+        "size": 12
+      },
+      {
+        "seed": 1114,
+        "size": 15
+      },
+      {
+        "seed": 1115,
+        "size": 10
+      },
+      {
+        "seed": 1116,
+        "size": 12
+      },
+      {
+        "seed": 1117,
+        "size": 15
+      },
+      {
+        "seed": 1118,
+        "size": 10
+      },
+      {
+        "seed": 1119,
+        "size": 12
+      },
+      {
+        "seed": 1120,
+        "size": 15
+      },
+      {
+        "seed": 1121,
+        "size": 10
+      },
+      {
+        "seed": 1122,
+        "size": 12
+      },
+      {
+        "seed": 1123,
+        "size": 15
+      },
+      {
+        "seed": 1124,
+        "size": 10
+      },
+      {
+        "seed": 1125,
+        "size": 12
+      },
+      {
+        "seed": 1126,
+        "size": 15
+      },
+      {
+        "seed": 1127,
+        "size": 10
+      },
+      {
+        "seed": 1128,
+        "size": 12
+      },
+      {
+        "seed": 1129,
+        "size": 15
+      }
+    ],
+    "val": [
+      {
+        "seed": 2100,
+        "size": 10
+      },
+      {
+        "seed": 2101,
+        "size": 12
+      },
+      {
+        "seed": 2102,
+        "size": 15
+      },
+      {
+        "seed": 2103,
+        "size": 10
+      },
+      {
+        "seed": 2104,
+        "size": 12
+      },
+      {
+        "seed": 2105,
+        "size": 15
+      },
+      {
+        "seed": 2106,
+        "size": 10
+      },
+      {
+        "seed": 2107,
+        "size": 12
+      },
+      {
+        "seed": 2108,
+        "size": 15
+      },
+      {
+        "seed": 2109,
+        "size": 10
+      },
+      {
+        "seed": 2110,
+        "size": 12
+      },
+      {
+        "seed": 2111,
+        "size": 15
+      },
+      {
+        "seed": 2112,
+        "size": 10
+      },
+      {
+        "seed": 2113,
+        "size": 12
+      },
+      {
+        "seed": 2114,
+        "size": 15
+      },
+      {
+        "seed": 2115,
+        "size": 10
+      },
+      {
+        "seed": 2116,
+        "size": 12
+      },
+      {
+        "seed": 2117,
+        "size": 15
+      },
+      {
+        "seed": 2118,
+        "size": 10
+      },
+      {
+        "seed": 2119,
+        "size": 12
+      },
+      {
+        "seed": 2120,
+        "size": 15
+      },
+      {
+        "seed": 2121,
+        "size": 10
+      },
+      {
+        "seed": 2122,
+        "size": 12
+      },
+      {
+        "seed": 2123,
+        "size": 15
+      },
+      {
+        "seed": 2124,
+        "size": 10
+      },
+      {
+        "seed": 2125,
+        "size": 12
+      },
+      {
+        "seed": 2126,
+        "size": 15
+      },
+      {
+        "seed": 2127,
+        "size": 10
+      },
+      {
+        "seed": 2128,
+        "size": 12
+      },
+      {
+        "seed": 2129,
+        "size": 15
+      }
+    ],
+    "frozen": [
+      {
+        "seed": 9100,
+        "size": 10
+      },
+      {
+        "seed": 9101,
+        "size": 12
+      },
+      {
+        "seed": 9102,
+        "size": 15
+      },
+      {
+        "seed": 9103,
+        "size": 10
+      },
+      {
+        "seed": 9104,
+        "size": 12
+      },
+      {
+        "seed": 9105,
+        "size": 15
+      },
+      {
+        "seed": 9106,
+        "size": 10
+      },
+      {
+        "seed": 9107,
+        "size": 12
+      },
+      {
+        "seed": 9108,
+        "size": 15
+      },
+      {
+        "seed": 9109,
+        "size": 10
+      },
+      {
+        "seed": 9110,
+        "size": 12
+      },
+      {
+        "seed": 9111,
+        "size": 15
+      },
+      {
+        "seed": 9112,
+        "size": 10
+      },
+      {
+        "seed": 9113,
+        "size": 12
+      },
+      {
+        "seed": 9114,
+        "size": 15
+      },
+      {
+        "seed": 9115,
+        "size": 10
+      },
+      {
+        "seed": 9116,
+        "size": 12
+      },
+      {
+        "seed": 9117,
+        "size": 15
+      },
+      {
+        "seed": 9118,
+        "size": 10
+      },
+      {
+        "seed": 9119,
+        "size": 12
+      },
+      {
+        "seed": 9120,
+        "size": 15
+      },
+      {
+        "seed": 9121,
+        "size": 10
+      },
+      {
+        "seed": 9122,
+        "size": 12
+      },
+      {
+        "seed": 9123,
+        "size": 15
+      },
+      {
+        "seed": 9124,
+        "size": 10
+      },
+      {
+        "seed": 9125,
+        "size": 12
+      },
+      {
+        "seed": 9126,
+        "size": 15
+      },
+      {
+        "seed": 9127,
+        "size": 10
+      },
+      {
+        "seed": 9128,
+        "size": 12
+      },
+      {
+        "seed": 9129,
+        "size": 15
+      },
+      {
+        "seed": 9130,
+        "size": 10
+      },
+      {
+        "seed": 9131,
+        "size": 12
+      },
+      {
+        "seed": 9132,
+        "size": 15
+      },
+      {
+        "seed": 9133,
+        "size": 10
+      },
+      {
+        "seed": 9134,
+        "size": 12
+      },
+      {
+        "seed": 9135,
+        "size": 15
+      },
+      {
+        "seed": 9136,
+        "size": 10
+      },
+      {
+        "seed": 9137,
+        "size": 12
+      },
+      {
+        "seed": 9138,
+        "size": 15
+      },
+      {
+        "seed": 9139,
+        "size": 10
+      },
+      {
+        "seed": 9140,
+        "size": 12
+      },
+      {
+        "seed": 9141,
+        "size": 15
+      },
+      {
+        "seed": 9142,
+        "size": 10
+      },
+      {
+        "seed": 9143,
+        "size": 12
+      },
+      {
+        "seed": 9144,
+        "size": 15
+      },
+      {
+        "seed": 9145,
+        "size": 10
+      },
+      {
+        "seed": 9146,
+        "size": 12
+      },
+      {
+        "seed": 9147,
+        "size": 15
+      },
+      {
+        "seed": 9148,
+        "size": 10
+      },
+      {
+        "seed": 9149,
+        "size": 12
+      },
+      {
+        "seed": 9150,
+        "size": 15
+      },
+      {
+        "seed": 9151,
+        "size": 10
+      },
+      {
+        "seed": 9152,
+        "size": 12
+      },
+      {
+        "seed": 9153,
+        "size": 15
+      },
+      {
+        "seed": 9154,
+        "size": 10
+      },
+      {
+        "seed": 9155,
+        "size": 12
+      },
+      {
+        "seed": 9156,
+        "size": 15
+      },
+      {
+        "seed": 9157,
+        "size": 10
+      },
+      {
+        "seed": 9158,
+        "size": 12
+      },
+      {
+        "seed": 9159,
+        "size": 15
+      }
+    ],
+    "stress": [
+      {
+        "seed": 9200,
+        "size": 18
+      },
+      {
+        "seed": 9201,
+        "size": 18
+      },
+      {
+        "seed": 9202,
+        "size": 18
+      },
+      {
+        "seed": 9203,
+        "size": 18
+      },
+      {
+        "seed": 9204,
+        "size": 18
+      },
+      {
+        "seed": 9205,
+        "size": 18
+      },
+      {
+        "seed": 9206,
+        "size": 18
+      },
+      {
+        "seed": 9207,
+        "size": 18
+      },
+      {
+        "seed": 9208,
+        "size": 18
+      },
+      {
+        "seed": 9209,
+        "size": 18
+      },
+      {
+        "seed": 9210,
+        "size": 18
+      },
+      {
+        "seed": 9211,
+        "size": 18
+      }
+    ]
+  },
+  "skewb": {
+    "lengths": [
+      5,
+      8,
+      11
+    ],
+    "train": [
+      {
+        "seed": 1200,
+        "length": 5
+      },
+      {
+        "seed": 1201,
+        "length": 8
+      },
+      {
+        "seed": 1202,
+        "length": 11
+      },
+      {
+        "seed": 1203,
+        "length": 5
+      },
+      {
+        "seed": 1204,
+        "length": 8
+      },
+      {
+        "seed": 1205,
+        "length": 11
+      },
+      {
+        "seed": 1206,
+        "length": 5
+      },
+      {
+        "seed": 1207,
+        "length": 8
+      },
+      {
+        "seed": 1208,
+        "length": 11
+      },
+      {
+        "seed": 1209,
+        "length": 5
+      },
+      {
+        "seed": 1210,
+        "length": 8
+      },
+      {
+        "seed": 1211,
+        "length": 11
+      },
+      {
+        "seed": 1212,
+        "length": 5
+      },
+      {
+        "seed": 1213,
+        "length": 8
+      },
+      {
+        "seed": 1214,
+        "length": 11
+      },
+      {
+        "seed": 1215,
+        "length": 5
+      },
+      {
+        "seed": 1216,
+        "length": 8
+      },
+      {
+        "seed": 1217,
+        "length": 11
+      },
+      {
+        "seed": 1218,
+        "length": 5
+      },
+      {
+        "seed": 1219,
+        "length": 8
+      },
+      {
+        "seed": 1220,
+        "length": 11
+      },
+      {
+        "seed": 1221,
+        "length": 5
+      },
+      {
+        "seed": 1222,
+        "length": 8
+      },
+      {
+        "seed": 1223,
+        "length": 11
+      },
+      {
+        "seed": 1224,
+        "length": 5
+      },
+      {
+        "seed": 1225,
+        "length": 8
+      },
+      {
+        "seed": 1226,
+        "length": 11
+      },
+      {
+        "seed": 1227,
+        "length": 5
+      },
+      {
+        "seed": 1228,
+        "length": 8
+      },
+      {
+        "seed": 1229,
+        "length": 11
+      }
+    ],
+    "val": [
+      {
+        "seed": 2200,
+        "length": 5
+      },
+      {
+        "seed": 2201,
+        "length": 8
+      },
+      {
+        "seed": 2202,
+        "length": 11
+      },
+      {
+        "seed": 2203,
+        "length": 5
+      },
+      {
+        "seed": 2204,
+        "length": 8
+      },
+      {
+        "seed": 2205,
+        "length": 11
+      },
+      {
+        "seed": 2206,
+        "length": 5
+      },
+      {
+        "seed": 2207,
+        "length": 8
+      },
+      {
+        "seed": 2208,
+        "length": 11
+      },
+      {
+        "seed": 2209,
+        "length": 5
+      },
+      {
+        "seed": 2210,
+        "length": 8
+      },
+      {
+        "seed": 2211,
+        "length": 11
+      },
+      {
+        "seed": 2212,
+        "length": 5
+      },
+      {
+        "seed": 2213,
+        "length": 8
+      },
+      {
+        "seed": 2214,
+        "length": 11
+      },
+      {
+        "seed": 2215,
+        "length": 5
+      },
+      {
+        "seed": 2216,
+        "length": 8
+      },
+      {
+        "seed": 2217,
+        "length": 11
+      },
+      {
+        "seed": 2218,
+        "length": 5
+      },
+      {
+        "seed": 2219,
+        "length": 8
+      },
+      {
+        "seed": 2220,
+        "length": 11
+      },
+      {
+        "seed": 2221,
+        "length": 5
+      },
+      {
+        "seed": 2222,
+        "length": 8
+      },
+      {
+        "seed": 2223,
+        "length": 11
+      },
+      {
+        "seed": 2224,
+        "length": 5
+      },
+      {
+        "seed": 2225,
+        "length": 8
+      },
+      {
+        "seed": 2226,
+        "length": 11
+      },
+      {
+        "seed": 2227,
+        "length": 5
+      },
+      {
+        "seed": 2228,
+        "length": 8
+      },
+      {
+        "seed": 2229,
+        "length": 11
+      }
+    ],
+    "frozen": [
+      {
+        "seed": 9300,
+        "length": 5
+      },
+      {
+        "seed": 9301,
+        "length": 8
+      },
+      {
+        "seed": 9302,
+        "length": 11
+      },
+      {
+        "seed": 9303,
+        "length": 5
+      },
+      {
+        "seed": 9304,
+        "length": 8
+      },
+      {
+        "seed": 9305,
+        "length": 11
+      },
+      {
+        "seed": 9306,
+        "length": 5
+      },
+      {
+        "seed": 9307,
+        "length": 8
+      },
+      {
+        "seed": 9308,
+        "length": 11
+      },
+      {
+        "seed": 9309,
+        "length": 5
+      },
+      {
+        "seed": 9310,
+        "length": 8
+      },
+      {
+        "seed": 9311,
+        "length": 11
+      },
+      {
+        "seed": 9312,
+        "length": 5
+      },
+      {
+        "seed": 9313,
+        "length": 8
+      },
+      {
+        "seed": 9314,
+        "length": 11
+      },
+      {
+        "seed": 9315,
+        "length": 5
+      },
+      {
+        "seed": 9316,
+        "length": 8
+      },
+      {
+        "seed": 9317,
+        "length": 11
+      },
+      {
+        "seed": 9318,
+        "length": 5
+      },
+      {
+        "seed": 9319,
+        "length": 8
+      },
+      {
+        "seed": 9320,
+        "length": 11
+      },
+      {
+        "seed": 9321,
+        "length": 5
+      },
+      {
+        "seed": 9322,
+        "length": 8
+      },
+      {
+        "seed": 9323,
+        "length": 11
+      },
+      {
+        "seed": 9324,
+        "length": 5
+      },
+      {
+        "seed": 9325,
+        "length": 8
+      },
+      {
+        "seed": 9326,
+        "length": 11
+      },
+      {
+        "seed": 9327,
+        "length": 5
+      },
+      {
+        "seed": 9328,
+        "length": 8
+      },
+      {
+        "seed": 9329,
+        "length": 11
+      },
+      {
+        "seed": 9330,
+        "length": 5
+      },
+      {
+        "seed": 9331,
+        "length": 8
+      },
+      {
+        "seed": 9332,
+        "length": 11
+      },
+      {
+        "seed": 9333,
+        "length": 5
+      },
+      {
+        "seed": 9334,
+        "length": 8
+      },
+      {
+        "seed": 9335,
+        "length": 11
+      },
+      {
+        "seed": 9336,
+        "length": 5
+      },
+      {
+        "seed": 9337,
+        "length": 8
+      },
+      {
+        "seed": 9338,
+        "length": 11
+      },
+      {
+        "seed": 9339,
+        "length": 5
+      },
+      {
+        "seed": 9340,
+        "length": 8
+      },
+      {
+        "seed": 9341,
+        "length": 11
+      },
+      {
+        "seed": 9342,
+        "length": 5
+      },
+      {
+        "seed": 9343,
+        "length": 8
+      },
+      {
+        "seed": 9344,
+        "length": 11
+      },
+      {
+        "seed": 9345,
+        "length": 5
+      },
+      {
+        "seed": 9346,
+        "length": 8
+      },
+      {
+        "seed": 9347,
+        "length": 11
+      },
+      {
+        "seed": 9348,
+        "length": 5
+      },
+      {
+        "seed": 9349,
+        "length": 8
+      },
+      {
+        "seed": 9350,
+        "length": 11
+      },
+      {
+        "seed": 9351,
+        "length": 5
+      },
+      {
+        "seed": 9352,
+        "length": 8
+      },
+      {
+        "seed": 9353,
+        "length": 11
+      },
+      {
+        "seed": 9354,
+        "length": 5
+      },
+      {
+        "seed": 9355,
+        "length": 8
+      },
+      {
+        "seed": 9356,
+        "length": 11
+      },
+      {
+        "seed": 9357,
+        "length": 5
+      },
+      {
+        "seed": 9358,
+        "length": 8
+      },
+      {
+        "seed": 9359,
+        "length": 11
+      }
+    ]
+  },
+  "budgets": {
+    "nonogram": {
+      "time_limit_s": 2.0,
+      "node_limit": 50000
+    },
+    "skewb": {
+      "time_limit_s": 5.0,
+      "node_limit": 300000
+    }
+  }
+}

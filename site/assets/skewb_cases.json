@@ -1,0 +1,342 @@
+[
+  {
+    "seed": 4100,
+    "length": 3,
+    "scramble": [
+      "R",
+      "U",
+      "B'"
+    ],
+    "solution": [
+      "B",
+      "U'",
+      "R'"
+    ],
+    "solution_len": 3,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 2073,
+      "seconds": 0.11662770301336423
+    }
+  },
+  {
+    "seed": 4101,
+    "length": 4,
+    "scramble": [
+      "L",
+      "B'",
+      "R",
+      "B"
+    ],
+    "solution": [
+      "B'",
+      "R'",
+      "B",
+      "L'"
+    ],
+    "solution_len": 4,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 0,
+      "seconds": 2.1419022232294083e-05
+    }
+  },
+  {
+    "seed": 4102,
+    "length": 5,
+    "scramble": [
+      "L",
+      "R",
+      "U'",
+      "L",
+      "R"
+    ],
+    "solution": [
+      "R'",
+      "L'",
+      "U",
+      "R'",
+      "L'"
+    ],
+    "solution_len": 5,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 0,
+      "seconds": 2.3127009626477957e-05
+    }
+  },
+  {
+    "seed": 4103,
+    "length": 6,
+    "scramble": [
+      "U'",
+      "B'",
+      "U'",
+      "B'",
+      "R'",
+      "B"
+    ],
+    "solution": [
+      "B'",
+      "R",
+      "B",
+      "U",
+      "B",
+      "U"
+    ],
+    "solution_len": 6,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 1,
+      "seconds": 4.4051004806533456e-05
+    }
+  },
+  {
+    "seed": 4104,
+    "length": 7,
+    "scramble": [
+      "B'",
+      "R'",
+      "U",
+      "R'",
+      "U",
+      "B'",
+      "U'"
+    ],
+    "solution": [
+      "U",
+      "B",
+      "U'",
+      "R",
+      "U'",
+      "R",
+      "B"
+    ],
+    "solution_len": 7,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 8,
+      "seconds": 0.00018684501992538571
+    }
+  },
+  {
+    "seed": 4105,
+    "length": 8,
+    "scramble": [
+      "B'",
+      "L'",
+      "U'",
+      "L",
+      "B'",
+      "R",
+      "B",
+      "R'"
+    ],
+    "solution": [
+      "R",
+      "B'",
+      "R'",
+      "B",
+      "L'",
+      "U",
+      "L",
+      "B"
+    ],
+    "solution_len": 8,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 35,
+      "seconds": 0.0006862969894427806
+    }
+  },
+  {
+    "seed": 4106,
+    "length": 8,
+    "scramble": [
+      "R'",
+      "U'",
+      "L'",
+      "B",
+      "R",
+      "L'",
+      "R",
+      "U'"
+    ],
+    "solution": [
+      "U",
+      "R'",
+      "L",
+      "R'",
+      "B'",
+      "L",
+      "U",
+      "R"
+    ],
+    "solution_len": 8,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 51,
+      "seconds": 0.0036953570088371634
+    }
+  },
+  {
+    "seed": 4107,
+    "length": 9,
+    "scramble": [
+      "R'",
+      "U'",
+      "B",
+      "L'",
+      "U'",
+      "B",
+      "R",
+      "L'",
+      "B"
+    ],
+    "solution": [
+      "B'",
+      "L",
+      "R'",
+      "B'",
+      "U",
+      "L",
+      "B'",
+      "U",
+      "R"
+    ],
+    "solution_len": 9,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 97,
+      "seconds": 0.003469031013082713
+    }
+  },
+  {
+    "seed": 4108,
+    "length": 9,
+    "scramble": [
+      "U",
+      "B",
+      "R",
+      "B'",
+      "L",
+      "R",
+      "L'",
+      "B",
+      "U'"
+    ],
+    "solution": [
+      "U'",
+      "B'",
+      "U",
+      "R'",
+      "U",
+      "L'",
+      "R'"
+    ],
+    "solution_len": 7,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 9,
+      "seconds": 0.0002061910054180771
+    }
+  },
+  {
+    "seed": 4109,
+    "length": 10,
+    "scramble": [
+      "R",
+      "B'",
+      "R",
+      "B'",
+      "R",
+      "U",
+      "R",
+      "L",
+      "B'",
+      "L"
+    ],
+    "solution": [
+      "U",
+      "R",
+      "B'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "B"
+    ],
+    "solution_len": 8,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 50,
+      "seconds": 0.0009598610049579293
+    }
+  },
+  {
+    "seed": 4110,
+    "length": 10,
+    "scramble": [
+      "U",
+      "L'",
+      "B'",
+      "L'",
+      "R'",
+      "B'",
+      "U",
+      "L",
+      "R'",
+      "U"
+    ],
+    "solution": [
+      "U",
+      "L",
+      "U",
+      "L'",
+      "B'",
+      "U",
+      "L'",
+      "U"
+    ],
+    "solution_len": 8,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 48,
+      "seconds": 0.0010138069919776171
+    }
+  },
+  {
+    "seed": 4111,
+    "length": 11,
+    "scramble": [
+      "U'",
+      "R",
+      "L",
+      "B'",
+      "U",
+      "L'",
+      "B",
+      "R'",
+      "L",
+      "R'",
+      "L'"
+    ],
+    "solution": [
+      "B",
+      "U",
+      "B",
+      "U",
+      "B",
+      "L'",
+      "U",
+      "R",
+      "L"
+    ],
+    "solution_len": 9,
+    "solver_stats": {
+      "variant": "v2",
+      "nodes": 82,
+      "seconds": 0.0016735449898988008
+    }
+  }
+]

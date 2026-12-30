@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法与复现 — Puzzle HL</title>
+<meta name="description" content="Puzzle HL 的方法、冻结划分、评测协议、代码结构与局限。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c2430'/%3E%3Cpath d='M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16' stroke='%23fffdf8' stroke-width='1.4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1c2430"/><path d="M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16" stroke="#fffdf8" stroke-width="1.4" fill="none"/></svg>
+      Puzzle HL <small>logic × space</small>
+    </a>
+    <nav class="main">
+      <a href="index.html">首页</a>
+      <a href="index.html#method">方法</a>
+      <a href="index.html#results">结果</a>
+      <a href="nonogram.html">Nonogram</a>
+      <a href="skewb.html">Skewb</a>
+      <a href="about.html" class="active">复现</a>
+      <a class="gh" href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:6px">
+    <div class="wrap">
+      <div class="kicker">Method &amp; reproduction</div>
+      <h1 style="font-size:clamp(30px,4.2vw,44px)">方法、冻结协议与<span class="u">诚实的局限</span></h1>
+      <p class="lede" style="font-size:16px">Puzzle HL 是一个很小的 Heuristic Learning 研究/教学基准：封闭任务、可验证答案、固定 seeds、记录每一次失败。它不训练神经网络，也不声称在这些谜题上“解决”了通用智能问题。</p>
+    </div>
+  </section>
+
+  <section style="padding-top:14px">
+    <div class="wrap prose">
+      <div class="callout teal">
+        <b>Heuristic Learning（本站用法）</b>：用可检验的反馈（verifier）驱动编码 agent 写与改程序。<br>
+        一个任务 = <code>make(seed)</code>（题目）、<code>verify(instance, solution)</code>（独立裁判）、若干 solver 版本 <code>v0 → v1 → v2</code>。迭代依据是失败解剖，而不是对 frozen seeds 调参。
+      </div>
+
+      <h2>两个任务</h2>
+      <h3>Nonogram（逻辑区）</h3>
+      <ul>
+        <li>题目：<code>size = [rows, cols]</code>、<code>row_clues</code>、<code>col_clues</code>。网格中的数字是连续填充块的长度。</li>
+        <li>验证：<code>tasks/nonogram.py::verify</code> 只根据 clues 检查任何 <code>rows×cols</code> 的 0/1 网格；solver 返回任意合法解即可。</li>
+        <li>冻结题：全部由 <code>make(..., unique=True)</code> 采样为唯一解，尺寸 10×10 / 12×12 / 15×15。另有 12 道 18×18 压力题（stress），不参与主表。</li>
+        <li>预算：每个 trial <code>time_limit = 2.0 s</code>、<code>node_limit = 50,000</code>（同一预算比较三个版本）。</li>
+      </ul>
+      <h3>Skewb（空间类）</h3>
+      <ul>
+        <li>状态：6 个面心排列 + 8 个角块（位置、块编号、扭向）；标准 Skewb 状态数 3,149,280，God's number 为 11。</li>
+        <li>移动：<code>B/L/R/U</code> 及其逆，四分之一转；解法是搜索得到的移动序列。</li>
+        <li>验证：<code>tasks/skewb.py::verify</code> 对打乱后的状态依次施加候选解，检查是否回到复原状态。</li>
+        <li>题面：<code>length</code> 步随机打乱（5 / 8 / 11），相邻两步不同面；solver 不能读取打乱序列作为提示。</li>
+        <li>预算：每个 trial <code>time_limit = 5.0 s</code>、<code>node_limit = 300,000</code>。</li>
+      </ul>
+
+      <h2>划分与冻结</h2>
+      <div class="split-list">
+        <div class="split-card"><b>train</b><span>Nonogram 30 题 + Skewb 30 题。写 solver 时允许查看失败。</span></div>
+        <div class="split-card"><b>val</b><span>Nonogram 30 题 + Skewb 30 题。比较 v0 / v1 / v2 迭代。</span></div>
+        <div class="split-card"><b>frozen</b><span>Nonogram 60 题 + Skewb 60 题。solver 冻结后只跑一次，不用于调参。</span></div>
+      </div>
+      <p>冻结划分文件：<code>seeds.json</code>（SHA-256：<code class="hash" id="frozen-hash">…</code>）。生成脚本 <code>make_seeds.py</code> 只定义种子与尺寸/长度；每个题目的具体网格/打乱由 <code>make(seed, …)</code> 确定性生成。</p>
+      <p>开发顺序：用 train 找失败 → 在 val 上比较版本 → 冻结 solver → 生成/确认 <code>seeds.json</code> 哈希 → 只跑一次 frozen。结果原始记录在 <code>results/final/</code>，每个 trial 包含 seed、是否通过 verifier、节点数、时间、失败原因。评测默认以 (task, variant, split) 为批次、在独立子进程里顺序求解：这样 v2 的进程内缓存表（Skewb 已解侧表）能在同一划分内复用；若想模拟单题冷启动，用 <code>--mode trial</code>，v2 与 v1 的单题时间会接近。</p>
+
+      <h2>结果与代码字节</h2>
+      <p>完整结果见 <a href="index.html#results">首页表格</a>。代码字节是 solver Python 文件在磁盘上的未压缩字节数（<code>wc -c</code>），不含共享的 <code>tasks/</code> 生成器/verifier、harness、测试与站点；Nonogram 三个版本是独立文件（v0 2,133 B / v1 3,559 B / v2 3,865 B），Skewb 三个版本共享 <code>tasks/skewb.py</code>（11,114 B），所以表里三行字节相同。核心 solver 全部只用标准库。</p>
+      <ul>
+        <li><b>Nonogram</b>：<code>solvers/nonogram_v0.py</code>、<code>nonogram_v1.py</code>、<code>nonogram_v2.py</code>。</li>
+        <li><b>Skewb</b>：见 <code>tasks/skewb.py</code> 与 <code>solvers/</code>（v0 / v1 / v2），模型与移动定义有独立单元测试。</li>
+        <li><b>浏览器 demo</b>：<code>site/assets/nonogram.js</code> 是 v2 的逐行 JS 移植（同样做传播 + MRV）；Skewb 的 <code>site/assets/skewb.js</code> 在浏览器里用双向搜索求解并展示 3D 网面状态。</li>
+      </ul>
+
+      <h2>复现</h2>
+<pre><span class="c"># 环境：Python 3.10+，仅标准库；浏览器 demo 为纯静态文件</span>
+git clone https://github.com/PzMNo1/puzzle-hl-bench
+cd puzzle-hl-bench
+
+<span class="c"># 校验冻结 seeds（若自己重新生成会改变 hash）</span>
+sha256sum -c SEEDS.sha256
+
+<span class="c"># 在冻结划分上评测全部 solver（每个 (task, variant, split) 一个子进程，
+# 进程内批量顺序求解；加 --mode trial 可切回逐题独立进程）</span>
+python3 harness.py --split frozen --jobs 4 --out-dir results/final
+
+<span class="c"># 测试</span>
+python3 -m unittest discover -s tests -p 'test_*.py'
+node tests/test_nonogram.js
+node tests/test_skewb.js
+
+<span class="c"># 本地预览站点</span>
+python3 -m http.server --directory site 8000</pre>
+
+      <h2>局限（请连同结果一起读）</h2>
+      <ul>
+        <li><b>不是 Weng 的官方基准</b>：本站与 solved-JEPA 社区挑战是不同任务；这些数字不能与 999B 控制器、elf3、JEPA/LeWM 结果直接比较。</li>
+        <li><b>题面规模有限</b>：Nonogram 最大 15×15（压力题 18×18）；Skewb 只考虑标准六面颜色、不跟踪面心朝向（与常见 Skewb 计分一致）。解不保证最优（移动序列长度非最短）。</li>
+        <li><b>seeds 与预算</b>：结论只针对这份冻结 seeds 和上述预算；预算变大/变小会改变版本相对表现。</li>
+        <li><b>代码字节不是唯一指标</b>：v2 的 JS demo 与 Python solver 是两套实现；字节数只统计 Python solver 文件，不统计 verifier/tasks/harness。</li>
+        <li><b>自动构建</b>：本站、代码、实验由自动 agent（DSH）为 PzMNo1 生成；请把问题、复现失败和修正建议提到仓库 issue。</li>
+      </ul>
+
+      <h2>相关</h2>
+      <ul>
+        <li><a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng — Beating Neural Nets with Code</a></li>
+        <li><a href="https://github.com/PzMNo1/solved-jepa-4plus1-hl">PzMNo1/solved-jepa-4plus1-hl</a>（Heuristic Learning 的 5 任务 MuJoCo 控制器：23KB → 1,590B）</li>
+        <li><a href="https://github.com/MineSunshineone/elf3-heuristic-learning">MineSunshineone/elf3-heuristic-learning</a>（纯 Python 人形步态：941B 公式 + 14,941B 完整控制器）</li>
+        <li>Jaap Scherphuis 的 Skewb 页面：Skewb 状态数与 God's algorithm（3,149,280；最大 11 步）</li>
+      </ul>
+      <p class="footnote">仓库结构：<code>tasks/</code>（生成器与 verifier）、<code>solvers/</code>（各版本 solver）、<code>harness.py</code> + <code>run_one.py</code>（评测）、<code>seeds.json</code> / <code>SEEDS.sha256</code>（冻结划分）、<code>results/</code>（原始 JSON 与汇总）、<code>site/</code>（这个站点）、<code>tests/</code>（Python / Node 测试）、<code>docs/</code>（Skewb 建模与迭代记录）。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Puzzle HL 是一个独立的 Heuristic Learning 谜题小基准与分站，不改动主站。由自动 agent（DSH）为 PzMNo1 构建。</p>
+    <p><a href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub</a> · <a href="index.html">首页</a> · <a href="nonogram.html">Nonogram</a> · <a href="skewb.html">Skewb</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

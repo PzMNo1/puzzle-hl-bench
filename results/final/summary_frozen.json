@@ -1,0 +1,45 @@
+{
+  "split": "frozen",
+  "mode": "batch",
+  "tag": "",
+  "duration_seconds": 51.0,
+  "results": {
+    "skewb": {
+      "v1": {
+        "trials": 60,
+        "solved": 60,
+        "pass_rate": 1.0,
+        "mean_nodes": 2108.77,
+        "max_nodes": 2449,
+        "mean_seconds": 0.1018,
+        "mean_solved_seconds": 0.1018,
+        "max_seconds": 0.16776799198123626,
+        "fail_reasons": {}
+      },
+      "v2": {
+        "trials": 60,
+        "solved": 60,
+        "pass_rate": 1.0,
+        "mean_nodes": 70.32,
+        "max_nodes": 2073,
+        "mean_seconds": 0.0034,
+        "mean_solved_seconds": 0.0034,
+        "max_seconds": 0.10864535899600014,
+        "fail_reasons": {}
+      },
+      "v0": {
+        "trials": 60,
+        "solved": 21,
+        "pass_rate": 0.35,
+        "mean_nodes": 202073.2,
+        "max_nodes": 300000,
+        "mean_seconds": 0.8447,
+        "mean_solved_seconds": 0.0908,
+        "max_seconds": 2.073176356003387,
+        "fail_reasons": {
+          "node_limit": 39
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "split": "train",
+  "mode": "batch",
+  "tag": "",
+  "duration_seconds": 18.5,
+  "results": {
+    "nonogram": {
+      "v1": {
+        "trials": 30,
+        "solved": 30,
+        "pass_rate": 1.0,
+        "mean_nodes": 2503.77,
+        "max_nodes": 19768,
+        "mean_seconds": 0.0085,
+        "mean_solved_seconds": 0.0085,
+        "max_seconds": 0.0685,
+        "fail_reasons": {}
+      },
+      "v2": {
+        "trials": 30,
+        "solved": 30,
+        "pass_rate": 1.0,
+        "mean_nodes": 1.13,
+        "max_nodes": 4,
+        "mean_seconds": 0.0013,
+        "mean_solved_seconds": 0.0013,
+        "max_seconds": 0.0031,
+        "fail_reasons": {}
+      },
+      "v0": {
+        "trials": 30,
+        "solved": 0,
+        "pass_rate": 0.0,
+        "mean_nodes": 50001.0,
+        "max_nodes": 50001,
+        "mean_seconds": 0.0831,
+        "mean_solved_seconds": 0.0,
+        "max_seconds": 0.107,
+        "fail_reasons": {
+          "node_limit": 30
+        }
+      }
+    },
+    "skewb": {
+      "v1": {
+        "trials": 30,
+        "solved": 30,
+        "pass_rate": 1.0,
+        "mean_nodes": 2111.23,
+        "max_nodes": 2325,
+        "mean_seconds": 0.0472,
+        "mean_solved_seconds": 0.0472,
+        "max_seconds": 0.05411378698772751,
+        "fail_reasons": {}
+      },
+      "v2": {
+        "trials": 30,
+        "solved": 30,
+        "pass_rate": 1.0,
+        "mean_nodes": 107.33,
+        "max_nodes": 2073,
+        "mean_seconds": 0.0025,
+        "mean_solved_seconds": 0.0025,
+        "max_seconds": 0.052332247025333345,
+        "fail_reasons": {}
+      },
+      "v0": {
+        "trials": 30,
+        "solved": 11,
+        "pass_rate": 0.3667,
+        "mean_nodes": 203108.23,
+        "max_nodes": 300000,
+        "mean_seconds": 0.5382,
+        "mean_solved_seconds": 0.0929,
+        "max_seconds": 0.884912092005834,
+        "fail_reasons": {
+          "node_limit": 19
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "updated": "2026-12-31",
+  "frozen_sha256": "da1c7835999748b4f1c90696dc46901f16bb8ec33e64797bacd1f7fccfcfccaa",
+  "tasks": {
+    "nonogram": {
+      "name": "Nonogram",
+      "blurb": "\u884c\u5217\u7ebf\u7d22 \u00b7 \u7ea6\u675f\u4f20\u64ad + MRV",
+      "solver_bytes": {
+        "v0": 2133,
+        "v1": 3559,
+        "v2": 3865
+      },
+      "splits": {
+        "train": {
+          "v0": {
+            "trials": 30,
+            "solved": 0,
+            "pass_rate": 0.0,
+            "mean_nodes": 50001.0,
+            "max_nodes": 50001,
+            "mean_seconds": 0.0831,
+            "mean_solved_seconds": 0.0,
+            "max_seconds": 0.107,
+            "fail_reasons": {
+              "node_limit": 30
+            }
+          },
+          "v1": {
+            "trials": 30,
+            "solved": 30,
+            "pass_rate": 1.0,
+            "mean_nodes": 2503.77,
+            "max_nodes": 19768,
+            "mean_seconds": 0.0085,
+            "mean_solved_seconds": 0.0085,
+            "max_seconds": 0.0685,
+            "fail_reasons": {}
+          },
+          "v2": {
+            "trials": 30,
+            "solved": 30,
+            "pass_rate": 1.0,
+            "mean_nodes": 1.13,
+            "max_nodes": 4,
+            "mean_seconds": 0.0013,
+            "mean_solved_seconds": 0.0013,
+            "max_seconds": 0.0031,
+            "fail_reasons": {}
+          }
+        },
+        "val": {
+          "v0": {
+            "trials": 30,
+            "solved": 0,
+            "pass_rate": 0.0,
+            "mean_nodes": 50001.0,
+            "max_nodes": 50001,
+            "mean_seconds": 0.0851,
+            "mean_solved_seconds": 0.0,
+            "max_seconds": 0.1057,
+            "fail_reasons": {
+              "node_limit": 30
+            }
+          },
+          "v1": {
+            "trials": 30,
+            "solved": 28,
+            "pass_rate": 0.9333,
+            "mean_nodes": 4906.07,
+            "max_nodes": 50231,
+            "mean_seconds": 0.0158,
+            "mean_solved_seconds": 0.0061,
+            "max_seconds": 0.1568,
+            "fail_reasons": {
+              "node_limit": 2
+            }
+          },
+          "v2": {
+            "trials": 30,
+            "solved": 30,
+            "pass_rate": 1.0,
+            "mean_nodes": 1.07,
+            "max_nodes": 3,
+            "mean_seconds": 0.0013,
+            "mean_solved_seconds": 0.0013,
+            "max_seconds": 0.0039,
+            "fail_reasons": {}
+          }
+        },
+        "frozen": {
+          "v0": {
+            "trials": 60,
+            "solved": 0,
+            "pass_rate": 0.0,
+            "mean_nodes": 50001.0,
+            "max_nodes": 50001,
+            "mean_seconds": 0.0817,
+            "mean_solved_seconds": 0.0,
+            "max_seconds": 0.1264,
+            "fail_reasons": {
+              "node_limit": 60
+            }
+          },
+          "v1": {
+            "trials": 60,
+            "solved": 57,
+            "pass_rate": 0.95,
+            "mean_nodes": 5547.25,
+            "max_nodes": 50069,
+            "mean_seconds": 0.0168,
+            "mean_solved_seconds": 0.0089,
+            "max_seconds": 0.2518,
+            "fail_reasons": {
+              "node_limit": 3
+            }
+          },
+          "v2": {
+            "trials": 60,
+            "solved": 60,
+            "pass_rate": 1.0,
+            "mean_nodes": 1.47,
+            "max_nodes": 13,
+            "mean_seconds": 0.0014,
+            "mean_solved_seconds": 0.0014,
+            "max_seconds": 0.011,
+            "fail_reasons": {}
+          }
+        }
+      }
+    },
+    "skewb": {
+      "name": "Skewb",
+      "blurb": "8 \u89d2\u5757 + 6 \u9762\u5fc3 \u00b7 \u53cc\u5411\u641c\u7d22",
+      "solver_bytes": {
+        "v0": 11114,
+        "v1": 11114,
+        "v2": 11114
+      },
+      "splits": {
+        "train": {
+          "v0": {
+            "trials": 30,
+            "solved": 11,
+            "pass_rate": 0.3667,
+            "mean_nodes": 203108.23,
+            "max_nodes": 300000,
+            "mean_seconds": 0.5382,
+            "mean_solved_seconds": 0.0929,
+            "max_seconds": 0.884912092005834,
+            "fail_reasons": {
+              "node_limit": 19
+            }
+          },
+          "v1": {
+            "trials": 30,
+            "solved": 30,
+            "pass_rate": 1.0,
+            "mean_nodes": 2111.23,
+            "max_nodes": 2325,
+            "mean_seconds": 0.0472,
+            "mean_solved_seconds": 0.0472,
+            "max_seconds": 0.05411378698772751,
+            "fail_reasons": {}
+          },
+          "v2": {
+            "trials": 30,
+            "solved": 30,
+            "pass_rate": 1.0,
+            "mean_nodes": 107.33,
+            "max_nodes": 2073,
+            "mean_seconds": 0.0025,
+            "mean_solved_seconds": 0.0025,
+            "max_seconds": 0.052332247025333345,
+            "fail_reasons": {}
+          }
+        },
+        "val": {
+          "v0": {
+            "trials": 30,
+            "solved": 10,
+            "pass_rate": 0.3333,
+            "mean_nodes": 204839.3,
+            "max_nodes": 300000,
+            "mean_seconds": 0.5508,
+            "mean_solved_seconds": 0.0384,
+            "max_seconds": 0.8723729060147889,
+            "fail_reasons": {
+              "node_limit": 20
+            }
+          },
+          "v1": {
+            "trials": 30,
+            "solved": 30,
+            "pass_rate": 1.0,
+            "mean_nodes": 2102.73,
+            "max_nodes": 2216,
+            "mean_seconds": 0.046,
+            "mean_solved_seconds": 0.046,
+            "max_seconds": 0.05142796199652366,
+            "fail_reasons": {}
+          },
+          "v2": {
+            "trials": 30,
+            "solved": 30,
+            "pass_rate": 1.0,
+            "mean_nodes": 98.83,
+            "max_nodes": 2073,
+            "mean_seconds": 0.0021,
+            "mean_solved_seconds": 0.0021,
+            "max_seconds": 0.04524750501150265,
+            "fail_reasons": {}
+          }
+        },
+        "frozen": {
+          "v0": {
+            "trials": 60,
+            "solved": 21,
+            "pass_rate": 0.35,
+            "mean_nodes": 202073.2,
+            "max_nodes": 300000,
+            "mean_seconds": 0.8447,
+            "mean_solved_seconds": 0.0908,
+            "max_seconds": 2.073176356003387,
+            "fail_reasons": {
+              "node_limit": 39
+            }
+          },
+          "v1": {
+            "trials": 60,
+            "solved": 60,
+            "pass_rate": 1.0,
+            "mean_nodes": 2108.77,
+            "max_nodes": 2449,
+            "mean_seconds": 0.1018,
+            "mean_solved_seconds": 0.1018,
+            "max_seconds": 0.16776799198123626,
+            "fail_reasons": {}
+          },
+          "v2": {
+            "trials": 60,
+            "solved": 60,
+            "pass_rate": 1.0,
+            "mean_nodes": 70.32,
+            "max_nodes": 2073,
+            "mean_seconds": 0.0034,
+            "mean_solved_seconds": 0.0034,
+            "max_seconds": 0.10864535899600014,
+            "fail_reasons": {}
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "frozen_trials": 120,
+    "best_frozen_pass": "120/120",
+    "frozen_hash": "da1c7835999748b4f1c90696dc46901f16bb8ec33e64797bacd1f7fccfcfccaa"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "split": "val",
+  "mode": "batch",
+  "tag": "",
+  "duration_seconds": 18.2,
+  "results": {
+    "nonogram": {
+      "v1": {
+        "trials": 30,
+        "solved": 28,
+        "pass_rate": 0.9333,
+        "mean_nodes": 4906.07,
+        "max_nodes": 50231,
+        "mean_seconds": 0.0158,
+        "mean_solved_seconds": 0.0061,
+        "max_seconds": 0.1568,
+        "fail_reasons": {
+          "node_limit": 2
+        }
+      },
+      "v2": {
+        "trials": 30,
+        "solved": 30,
+        "pass_rate": 1.0,
+        "mean_nodes": 1.07,
+        "max_nodes": 3,
+        "mean_seconds": 0.0013,
+        "mean_solved_seconds": 0.0013,
+        "max_seconds": 0.0039,
+        "fail_reasons": {}
+      },
+      "v0": {
+        "trials": 30,
+        "solved": 0,
+        "pass_rate": 0.0,
+        "mean_nodes": 50001.0,
+        "max_nodes": 50001,
+        "mean_seconds": 0.0851,
+        "mean_solved_seconds": 0.0,
+        "max_seconds": 0.1057,
+        "fail_reasons": {
+          "node_limit": 30
+        }
+      }
+    },
+    "skewb": {
+      "v1": {
+        "trials": 30,
+        "solved": 30,
+        "pass_rate": 1.0,
+        "mean_nodes": 2102.73,
+        "max_nodes": 2216,
+        "mean_seconds": 0.046,
+        "mean_solved_seconds": 0.046,
+        "max_seconds": 0.05142796199652366,
+        "fail_reasons": {}
+      },
+      "v2": {
+        "trials": 30,
+        "solved": 30,
+        "pass_rate": 1.0,
+        "mean_nodes": 98.83,
+        "max_nodes": 2073,
+        "mean_seconds": 0.0021,
+        "mean_solved_seconds": 0.0021,
+        "max_seconds": 0.04524750501150265,
+        "fail_reasons": {}
+      },
+      "v0": {
+        "trials": 30,
+        "solved": 10,
+        "pass_rate": 0.3333,
+        "mean_nodes": 204839.3,
+        "max_nodes": 300000,
+        "mean_seconds": 0.5508,
+        "mean_solved_seconds": 0.0384,
+        "max_seconds": 0.8723729060147889,
+        "fail_reasons": {
+          "node_limit": 20
+        }
+      }
+    }
+  }
+}
