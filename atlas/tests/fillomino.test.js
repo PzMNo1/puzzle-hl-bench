@@ -4,6 +4,7 @@ const assert = require('assert');
 const puzzle = require('../puzzles/fillomino');
 const { DEV_SEEDS } = require('../lib/seeds');
 const { clone, deepFreeze } = require('../lib/util');
+const site = require('../lib/site');
 
 for (const seed of DEV_SEEDS) {
   const { instance, solution } = puzzle.generate(seed);
@@ -54,5 +55,30 @@ ui.grid[1][1] = { type: 'empty', value: null };
 assert.deepStrictEqual(puzzle.solve(ui), large);
 assert(puzzle.verify(ui, large).ok);
 assert(!puzzle.verify({ ...ui, C: 3 }, large).ok);
+
+// Region sizes are limited by the grid, not by the largest clue. This board
+// has a valid 10-cell region even though its largest clue is 7.
+const extended = {
+  rows: 5, cols: 5,
+  grid: [
+    [7, 7, 7, 4, 4],
+    [1, 7, 7, 7, 4],
+    [null, null, null, 7, 4],
+    [1, null, 1, null, 1],
+    [null, null, null, null, null],
+  ].map(row => row.map(value => value === null ? { type: 'empty', value: null } : { type: 'fixed', value })),
+};
+const extendedSolution = [
+  [7, 7, 7, 4, 4],
+  [1, 7, 7, 7, 4],
+  [10, 10, 10, 7, 4],
+  [1, 10, 1, 10, 1],
+  [10, 10, 10, 10, 10],
+];
+assert.ok(puzzle.verify(extended, extendedSolution).ok);
+const raw = site.solver('solveFillomino')(clone(extended));
+assert.ok(raw.solutions.some(s => s.some(row => row.includes(10))), 'a 10-cell region was not considered');
+for (const s of raw.solutions) assert.ok(puzzle.verify(extended, s).ok);
+assert.ok(puzzle.verify(extended, puzzle.solve(extended)).ok);
 
 console.log('fillomino tests OK');

@@ -35,12 +35,13 @@
       <div class="kicker">Heuristic Learning · Full Atlas</div>
       <h1>剩下的 60 个逻辑谜题<br><span class="u">+ 7 个空间类</span></h1>
       <p class="lede">把 Heuristic Learning 流程扩展到主站剩下的全部谜题：每题一个确定性生成器、一个独立 verifier、20 个冻结 seed，以及一条可复现的求解器基准。求解器沿用主站原代码；空间类补上了真正的任意状态求解器。</p>
+      <p class="lede" style="margin-top:10px"><b>2026-12-31 更新：</b>主站已经接入这些求解器（逻辑区 12 个求解器修复、Nonogram 升级、空间类 6 题 + Skewb 改为状态求解）；本页的冻结结果与题目说明仍是接入前快照。详见 <a href="https://www.paomian233.com/puzzlehl-56c7d81e/solvers.html" target="_blank" rel="noopener">主站求解器接入报告</a>。</p>
       <div class="badges">
         <span class="badge hot" id="atlas-badge-tasks">67 tasks</span>
         <span class="badge">20 frozen seeds / task</span>
         <span class="badge">generator + independent verifier</span>
         <span class="badge">Node stdlib only</span>
-        <span class="badge">main site untouched</span>
+        <span class="badge hot">main site integrated 2026-12-31</span>
       </div>
       <div class="metric-row">
         <div class="metric"><b id="m-tasks">—</b><span>任务（60 逻辑 / 7 空间）</span></div>
@@ -171,7 +172,7 @@
           <ul class="clean">
             <li><b>Pentomino</b>：<code>N</code>、<code>Z</code> 的 base shape 写成了 <code>W</code> 的变形，导致三块都是 W、缺真正的 N/Z，6×10 无任何铺法；Atlas 用了标准 12 块。修复：替换 <code>BASE_SHAPES.N</code>/<code>Z</code> 两行。</li>
             <li><b>Tangram</b>：<code>house</code>/<code>boat</code> 两个模板的几何位置相互重叠/有缝（按主站自身坐标采样）；只有 <code>square</code> 真正铺满。Atlas 只把 <code>square</code> 作为几何目标。</li>
-            <li><b>Chocona / Doppelblock / Easy As / Yin Yang / Yajilin / Tren / Balanceloop</b>：原求解器在特定线索形态上会错误剪枝、超时或存在边界问题；Atlas 生成器刻意避开这些形态，并在各题说明中标注。</li>
+            <li><b>Chocona / Doppelblock / Easy As / Yin Yang / Yajilin / Tren / Balanceloop</b>：原求解器在特定线索形态上会错误剪枝、超时或存在边界问题；Atlas 生成器刻意避开这些形态，并在各题说明中标注。2026-12-31 更新：除 Yajilin/Tren 的规模性能限制外，其余已列问题已在主站与 vendor 副本中修复（见文首报告与更新说明）。</li>
             <li><b>Square-1 / Cube / Clock / Pyraminx / Tangram</b>：原【求解】只是逆放历史或模板瞬移，不能从任意状态求解。</li>
           </ul>
         </div>

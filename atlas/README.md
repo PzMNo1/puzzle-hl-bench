@@ -6,6 +6,17 @@
 **Code size & replacement review:** https://www.paomian233.com/puzzlehl-56c7d81e/atlas-code.html  
 **Pilot (Nonogram + Skewb, interactive):** https://www.paomian233.com/puzzlehl-56c7d81e/
 
+> **2026-12-31 update — main-site integration.** The main site now uses these
+> solvers. The logic-solver issues listed below were fixed in the main site and
+> in the copies under `vendor/site-logic/js/` (12 solver files, 13 fixes), with
+> regression cases added to `tests/`; the Nonogram pilot v2 line solver and the
+> Skewb pilot solver were also integrated. Space solvers were ported into the
+> main-site puzzle files. `seeds.json` / `results/frozen/` remain the pre-fix
+> benchmark record (the seed manifest is unchanged). After the fixes,
+> `node tests/run_all.js` still passes all 67 test files; targeted frozen re-runs
+> pass (Haisu's 3.5 s timeout guard now works and needs a serial run under load).
+> Main-site report: https://www.paomian233.com/puzzlehl-56c7d81e/solvers.html
+
 This directory extends the repository's Heuristic Learning protocol to the
 remaining puzzles of the PzMCiphertool site (sibling `../` holds the original
 Nonogram/Skewb pilot). It covers **60 logic puzzles** (all logic puzzles except
@@ -65,7 +76,7 @@ the generator, verifier and adapter in `puzzles/<id>.js`; the original solver
 code is vendored (61 files, including Nonogram). The benchmark's value is the
 independent verifier + repeatable seeds and the resulting bug reports:
 
-- Logic solver issues found while building the benchmark:
+- Logic solver issues found while building the benchmark (all fixed in the main site and vendored copies on 2026-12-31; see the update note above):
 - **Chocona**: site search prematurely rejects some solid 2×2 blocks; the
   generator uses bar-based solutions. (Verifier accepts all valid rectangles.)
 - **Doppelblock**: site solver can check a sum too early with prefilled black

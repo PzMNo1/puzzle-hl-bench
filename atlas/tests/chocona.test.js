@@ -47,4 +47,14 @@ const horizontal = {
 assert.ok(puzzle.verify(horizontal, [[0,0,0], [0,0,0], [1,1,1]]).ok);
 horizontal.grid[2][2].clue = 4;
 assert.throws(() => puzzle.solve(horizontal), /no solution/);
+// A solid 2x2 block in its own room is a valid rectangle; the original 2x2
+// check rejected it while its fourth cell was still undecided.
+const solid = {
+  rows: 3, cols: 3,
+  edgeState: { v_0_1: true, v_1_1: true, h_2_0: true, h_2_1: true },
+  grid: [[{ clue: 4 }, { clue: null }, { clue: null }], [{ clue: null }, { clue: null }, { clue: null }], [{ clue: null }, { clue: null }, { clue: 0 }]],
+};
+assert.ok(puzzle.verify(solid, [[1, 1, 0], [1, 1, 0], [0, 0, 0]]).ok);
+assert.ok(puzzle.verify(solid, puzzle.solve(solid)).ok);
+
 console.log('chocona tests OK');

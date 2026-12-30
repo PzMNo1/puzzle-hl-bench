@@ -57,4 +57,15 @@ assert.match(puzzle.verify(instance, board).reason, /given/);
 clues.right[1] = 0;
 assert.throws(() => puzzle.solve(instance), /no solution/);
 
+// A prefilled black cell can sit after the cell where the second black is
+// placed; the sum is not known until every cell between the two blacks is set.
+const fullClues = { left: [0, 3, 0, 0], right: [0, 3, 0, 0], top: [0, 3, 0, 0], bottom: [0, 3, 0, 0] };
+for (const [r, c] of [[1, 3], [3, 1]]) {
+  const prefilledGrid = board.map(row => row.map(() => ({ type: 'empty', value: null })));
+  prefilledGrid[r][c] = { type: 'black', value: null };
+  const prefilled = { size: 4, grid: prefilledGrid, clues: clone(fullClues) };
+  assert.ok(puzzle.verify(prefilled, board).ok);
+  assert.ok(puzzle.verify(prefilled, puzzle.solve(prefilled)).ok);
+}
+
 console.log('doppelblock tests OK');

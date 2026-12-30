@@ -4,6 +4,7 @@ const assert = require('assert');
 const puzzle = require('../puzzles/haisu');
 const { DEV_SEEDS } = require('../lib/seeds');
 const { clone, deepFreeze } = require('../lib/util');
+const site = require('../lib/site');
 
 for (const seed of DEV_SEEDS) {
   const { instance, solution } = puzzle.generate(seed);
@@ -45,4 +46,21 @@ for (const arrow of ['>', '^', 'x', null, ['<']]) {
   bad[2][2] = arrow;
   assert.strictEqual(puzzle.verify(board, bad).ok, false);
 }
+
+// Timeout regression: path length is far below the old 10000 counter, and the
+// first solution is more than 2048 search nodes deep. The 3.5 s check must fire.
+const hard = puzzle.generate(11);
+assert.strictEqual(puzzle.verify(hard.instance, hard.solution).ok, true, 'hard haisu instance is invalid');
+
+function withFakeClock(fn) {
+  const originalNow = performance.now;
+  let calls = 0;
+  performance.now = () => (++calls <= 2 ? 0 : 1e9);
+  try { return fn(); } finally { performance.now = originalNow; }
+}
+
+const rawTimeout = withFakeClock(() => site.solver('solveHaisu')(clone(hard.instance)));
+assert.strictEqual(rawTimeout.timeout, true, 'site solver did not honor its timeout');
+assert.strictEqual(rawTimeout.solutions.length, 0, 'site solver returned a solution after the timeout');
+assert.throws(() => withFakeClock(() => puzzle.solve(clone(hard.instance))), /\(timeout\)/);
 console.log('haisu tests OK');

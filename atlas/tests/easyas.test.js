@@ -51,8 +51,24 @@ for (const side of ['left', 'top', 'right', 'bottom']) {
 }
 grid[0][0] = { type: 'marker', value: null };
 grid[0][1] = { type: 'letter', value: 'A' };
+grid[0][2] = { type: 'letter', value: 'B' };
+grid[0][3] = { type: 'letter', value: 'C' };
 assert(puzzle.verify(instance, board).ok);
-assert.throws(() => puzzle.solve(instance), /prefilled letters/);
+clues.left[0] = 'A';
+clues.right[0] = 'C';
+clues.top[1] = 'A';
+clues.top[2] = 'B';
+clues.top[3] = 'C';
+const prefilled = puzzle.solve(clone(instance));
+assert.strictEqual(puzzle.verify(instance, prefilled).ok, true, 'prefilled-letter solution rejected');
+assert.deepStrictEqual(prefilled[0], board[0]);
+clues.left[0] = 'B';
+assert.throws(() => puzzle.solve(instance), /no solution/);
+for (const side of Object.keys(clues)) clues[side] = Array(4).fill(null);
+grid[0][2] = { type: 'letter', value: 'A' };
+assert.throws(() => puzzle.solve(instance), /no solution/);
+grid[0][2] = { type: 'empty', value: null };
+grid[0][3] = { type: 'empty', value: null };
 grid[0][1] = { type: 'letter', value: 'C' };
 assert.match(puzzle.verify(instance, board).reason, /given/);
 grid[0][1] = { type: 'marker', value: null };
