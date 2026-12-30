@@ -21,6 +21,8 @@
       <a href="index.html#results">结果</a>
       <a href="nonogram.html">Nonogram</a>
       <a href="skewb.html">Skewb</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="atlas-code.html">代码规模</a>
       <a href="about.html" class="active">复现</a>
       <a class="gh" href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub ↗</a>
     </nav>
@@ -58,6 +60,17 @@
         <li>验证：<code>tasks/skewb.py::verify</code> 对打乱后的状态依次施加候选解，检查是否回到复原状态。</li>
         <li>题面：<code>length</code> 步随机打乱（5 / 8 / 11），相邻两步不同面；solver 不能读取打乱序列作为提示。</li>
         <li>预算：每个 trial <code>time_limit = 5.0 s</code>、<code>node_limit = 300,000</code>。</li>
+      </ul>
+
+      <h2>全量 Atlas（2026-12）</h2>
+      <p>上面的 Nonogram / Skewb 是带浏览器交互 demo 的试点；<a href="atlas.html">全量 Atlas</a> 把同一套流程扩到主站剩下的 <b>60 个逻辑谜题 + 7 个空间类</b>，共 67 个任务。代码位于同一仓库的 <code>atlas/</code> 目录，接口规范见 <code>atlas/SPEC.md</code>。</p>
+      <ul>
+        <li><b>每题三件套</b>：<code>generate(seed)</code> 确定性生成实例+参考解；<code>verify(instance, solution)</code> 按规则独立检查任意候选解；<code>solve(instance)</code> 只拿到实例。</li>
+        <li><b>求解器来源</b>：逻辑题直接跑主站的 <code>logic/js/*.js</code>（原样复制到 <code>atlas/vendor/site-logic/js/</code>）；空间类多为本次新写的通用求解器（Cube 用 MIT <code>rubik-solver</code>，并重写了独立贴纸模型做交叉验证）。</li>
+        <li><b>冻结 seeds</b>：<code>atlas/seeds.json</code>，每任务 20 个由 SHA-256 推导的 seed，评测前冻结并写入 <code>atlas/SEEDS.sha256</code>；原始结果在 <code>atlas/results/frozen/</code>。</li>
+        <li><b>隔离</b>：每个 trial 一个独立 Node 子进程，父进程强制超时；崩溃/超时记失败。Node 18+、无 npm 依赖。</li>
+        <li><b>诚实局限</b>：逻辑题只覆盖生成器允许的题面；Square-1 本轮已补齐完整颜色求解（非最优步数）；Tangram 只用 square 模板；主站发现的 bug（Pentomino N/Z 写重、Tangram house/boat 不成立等）只记录未改主站——详见 <a href="atlas.html#limits">Atlas 局限页</a>。</li>
+        <li><b>代码规模与替换评估</b>：Atlas 运行时/测试/站点分别多大、主站原逻辑求解器和空间类 JS 多大、能否替换【求解】按钮——见 <a href="atlas-code.html">代码规模页</a>。</li>
       </ul>
 
       <h2>划分与冻结</h2>

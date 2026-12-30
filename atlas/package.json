@@ -1,0 +1,14 @@
+{
+  "name": "puzzle-hl-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Heuristic Learning atlas: generators, independent verifiers and frozen-seed evaluation for 60 logic puzzles and the 7 remaining space puzzles of PzMCiphertool",
+  "scripts": {
+    "test": "node tests/run_all.js",
+    "bench:dev": "node harness.js --split dev --jobs 4 --outdir results/dev",
+    "bench:frozen": "node harness.js --split frozen --jobs 4 --outdir results/frozen",
+    "seeds": "node make_seeds.js",
+    "measure:main": "node scripts/measure_main_site.js",
+    "build:site": "node scripts/build_site.js"
+  }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代码规模与替换评估 · Puzzle HL Atlas</title>
+<meta name="description" content="Puzzle HL Atlas 的代码字节数、与主站原算法代码的对比，以及是否替换主站【求解】按钮背后算法的评估。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c2430'/%3E%3Cpath d='M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16' stroke='%23fffdf8' stroke-width='1.4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1c2430"/><path d="M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16" stroke="#fffdf8" stroke-width="1.4" fill="none"/></svg>
+      Puzzle HL <small>logic × space</small>
+    </a>
+    <nav class="main">
+      <a href="index.html">首页</a>
+      <a href="index.html#method">方法</a>
+      <a href="index.html#results">结果</a>
+      <a href="nonogram.html">Nonogram</a>
+      <a href="skewb.html">Skewb</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="atlas-code.html" class="active">代码规模</a>
+      <a href="about.html">复现</a>
+      <a class="gh" href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Code size · Replacement review</div>
+      <h1>Atlas 多大？<br><span class="u">能替换主站【求解】吗？</span></h1>
+      <p class="lede">本页记录 Atlas 最终代码体积（按谜题模块、共享库、求解器依赖、测试、工具、站点拆分），并和主站原有的 61 个逻辑求解器、逻辑 UI 与空间类 JS 对比，给出可不可以替换、替换哪一部分、需要多少迁移工作的结论。</p>
+      <div class="metric-row">
+        <div class="metric"><b data-cs="atlas.runtime_bytes">—</b><span>Atlas 运行时（谜题模块+库+求解器）</span></div>
+        <div class="metric"><b data-cs="atlas.benchmark_bytes">—</b><span>Atlas 测试 + 工具</span></div>
+        <div class="metric"><b data-cs="atlas.repo_code_bytes">—</b><span>Atlas 仓库代码合计</span></div>
+        <div class="metric"><b data-cs="main_site.logic.solver_bytes">—</b><span>主站 61 个逻辑求解器</span></div>
+      </div>
+      <div class="actions" style="margin-top:20px">
+        <a class="btn accent" href="#replacement">看替换评估 →</a>
+        <a class="btn secondary" href="atlas.html">返回 Atlas</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="breakdown">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Breakdown</div>
+          <h2>Atlas 代码构成</h2>
+        </div>
+        <span class="sub">只统计 .js/.cjs 代码；JSON 结果、seeds、许可证与文档不计入“代码”。站点另列。</span>
+      </div>
+      <div class="table-wrap">
+        <table class="code-size-table">
+          <thead><tr><th>组成</th><th class="num">字节</th><th class="num">文件数</th><th>说明</th></tr></thead>
+          <tbody id="atlas-components"></tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        “运行时”包含：60 个逻辑谜题模块 + 7 个空间谜题模块 + 共享库 + 原站 61 个逻辑求解器副本 + <code>rubik-solver</code> 的 CJS bundle。
+        逻辑谜题模块含生成器 + 独立 verifier + 求解器适配器；空间模块含求解器。测试与工具不是生产运行时。
+      </p>
+    </div>
+  </section>
+
+  <section id="main-site">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Main site</div>
+          <h2>主站原有算法代码量</h2>
+        </div>
+        <span class="sub">测量对象：<code>/home/ubuntu/10_Leochad/08_Ciphertool/frontendciphertool</code>（仅测量，未修改）。</span>
+      </div>
+      <div class="table-wrap">
+        <table class="code-size-table">
+          <thead><tr><th>部分</th><th class="num">字节</th><th class="num">文件数</th><th>说明</th></tr></thead>
+          <tbody id="main-components"></tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        逻辑区的 61 个 <code>logic/js/*.js</code> 是求解算法本身；<code>logic/logicdiv/*_ui.js</code> 是 63 个界面/交互文件，包含输入解析与渲染，不是纯算法。
+        空间类的 JS 文件把求解函数、UI、渲染、样式字符串全写在同一个文件里，所以“空间类 JS”只能作为上界；其中原【求解】按钮大部分只做历史逆放。
+      </p>
+    </div>
+  </section>
+
+  <section id="replacement">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Replacement review</div>
+          <h2>能不能替换主站【求解】按钮背后的算法？</h2>
+        </div>
+        <span class="sub">按逻辑 / 空间分开看，结论不同。</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>逻辑 60 题：不建议替换，建议“保留 + 修复”</h3>
+          <p class="sub" style="margin-top:0">Atlas 的逻辑 solver 就是主站 61 个 <code>logic/js/*.js</code> 的副本（合计 <b data-cs="main_site.logic.solver_bytes">—</b>），所以“换成 Atlas”没有算法体积收益；如果直接把本 Atlas 的模块也装进主站，反而额外带入约 <b data-cs="atlas.puzzles_logic.bytes">—</b> 的生成器 + verifier 代码和测试。它们的价值是<strong>可验证性和固定 seed 基准</strong>，适合作为开发期/CI 检查保留，不需要成为【求解】按钮的运行时依赖。</p>
+          <ul class="clean">
+            <li>发现的逻辑 solver 缺陷（未改主站）：Pentomino N/Z 写重；Chocona 的 2×2 早剪枝；Doppelblock 预填黑格早剪枝；Easy As 预填字母触发未定义函数；Yin Yang 相邻固定格问题；Yajilin/Tren 在较大尺寸上超时。</li>
+            <li>建议：把 Atlas 作为回归测试（生成器 + verifier + 20 seeds），修完 bug 再接入；不需要动 UI。</li>
+            <li>如果目标是“主站代码更小”：Atlas 逻辑模块总字节（≈ 原求解器的一大半）并不比原求解器小，而且没有功能增量；不要为了体积替换。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>空间类：可以替换，而且值得替换</h3>
+          <p class="sub" style="margin-top:0">主站空间类 JS 共 <b data-cs="main_site.space.js_bytes">—</b>（含 UI/渲染）；Atlas 为 Cube、Clock、Pyraminx、数字华容道、Pentomino 都提供了能处理任意状态的真正求解器，Square-1 提供完整颜色求解（形状/奇偶 + 角、棱置换表，非最优步数），Tangram 提供 square 模板的几何验证。空间求解器模块 + Cube 第三方依赖 + 独立魔方模型合计 <b data-cs="atlas.space_algo_bytes">—</b>（未计通用 RNG / 加载器等共享库；见下表）。</p>
+          <ul class="clean">
+            <li><b>Rubik's Cube</b>：MIT <code>rubik-solver</code>（Kociemba 两阶段）31 KB + 独立贴纸模型；能把“倒放历史”变成任意状态求解。</li>
+            <li><b>Rubik's Clock</b>：把面盘转动建成 Z/12Z 线性方程组，精确求解；几 KB。</li>
+            <li><b>Pyraminx / Pentomino / 数字华容道</b>：双向 BFS / exact cover / 加权 A*，都能从状态单独求解。</li>
+            <li><b>Square-1</b>：Atlas 已提供完整颜色求解器（形状/奇偶 BFS + 角、棱置换表）；<b>Tangram</b> 仍只有 square 模板且是模板查询。</li>
+            <li><b>迁移量</b>：每个空间题需要把 Atlas 的 canonical 状态（facelet、cubie 数组、单位序列等）和主站 UI 的实时状态互相转换，并补 UI 回放适配；建议逐题接入、逐个验收。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        <b>一句话回答：</b>逻辑 61 题本来就是 Atlas 用的求解器，替换无体积收益（但应修 Pentomino 和几个早剪枝 bug）；空间 8 题里当前多数【求解】只是逆放历史，Atlas 的空间求解器模块 + Cube 依赖共 <b data-cs="atlas.space_algo_bytes">—</b>，可给 Cube / Clock / Pyraminx / 华容道 / Pentomino 和完整 Square-1 换上真正的通用求解器——相较主站空间类 303 KB 的 JS（含 UI）是可控的增量，建议优先替换这些题；Tangram 仍只支持 square 模板。
+      </div>
+    </div>
+  </section>
+
+  <section id="per-task">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Per task</div>
+          <h2>逐题字节对比</h2>
+        </div>
+        <span class="sub">Atlas 模块字节 = 该题的生成器 + 独立 verifier + 求解器适配器 + 求解器（空间类）；主站来源字节包含该题的整个 UI 文件（空间类）或求解算法文件（逻辑类）。</span>
+      </div>
+      <div class="table-wrap">
+        <table class="code-size-table">
+          <thead><tr><th>任务</th><th>类别</th><th class="num">Atlas 模块</th><th class="num">原求解器文件</th><th class="num">主站来源文件</th><th>能力 / 说明</th></tr></thead>
+          <tbody id="per-task-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">逻辑题的“原求解器文件”就是主站 <code>logic/js/*.js</code> 文件字节，Atlas 使用的是它的副本；“主站来源文件”与其相同。空间题的“原求解器文件”一栏留空（主站算法嵌在大文件里），显示主站整个 JS 文件字节作为上界。</p>
+    </div>
+  </section>
+
+  <section id="fixes">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Fix list</div>
+          <h2>如果要接入主站，先修这些</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pentomino：两块写重（必修）</h3>
+          <p class="sub" style="margin-top:0">主站 <code>spacepuzzle/Pentomino/Pentomino.js</code> 的 <code>BASE_SHAPES</code> 里 <code>N</code> 与 <code>Z</code> 都是 <code>W</code> 的变形，导致 12 块里实际只有 10 种、6×10 棋盘永远无解。Atlas 改成了标准 N/Z：</p>
+<pre><span class="c">// N</span>
+[[0, 0], [0, 1], [0, 2], [1, 2], [1, 3]]
+<span class="c">// Z</span>
+[[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]]</pre>
+        </div>
+        <div class="card">
+          <h3>Tangram：house/boat 模板要重排</h3>
+          <p class="sub" style="margin-top:0">用主站自己的 transform 对 <code>house</code>/<code>boat</code> 目标采样，7 块之间存在大量重叠/空隙；只有 <code>square</code> 是合法七巧板。主站【一键归位】按坐标精确比较，所以“看起来能归位”，但几何上并不是七巧板拼图。Atlas 只把 square 作为几何目标。需要的话可以先从 square 的合法解开始重排另外两个模板。</p>
+        </div>
+        <div class="card">
+          <h3>逻辑 solver 的早剪枝/未定义函数</h3>
+          <p class="sub" style="margin-top:0">这些问题由生成器/verifier 在开发阶段暴露；Atlas 的生成器目前通过选择合法线索形态来避开它们，而不是修改主站求解器。修复后可以放宽生成器，让 bench 覆盖更多题面。具体条目见各题的 <code>notes</code>（Atlas 表格展开）。</p>
+        </div>
+        <div class="card">
+          <h3>空间类迁移注意</h3>
+          <p class="sub" style="margin-top:0">Atlas 的求解器不依赖主站 UI；接入时需要一层适配：把主站 UI 的实时状态编码成 Atlas instance，把 Atlas 解法转成主站公式/回放格式，并保留现有“重置/扰乱/公式”功能。Rubik's Cube 需附带 MIT 许可证；Square-1 已支持完整颜色求解；Tangram 仅 square。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Puzzle HL Atlas 的代码规模与替换评估。所有字节数为磁盘上的源码字节（UTF-8），不包含压缩、gzip、依赖缓存或测试结果 JSON。</p>
+    <p><a href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub</a> · <a href="atlas.html">Atlas</a> · <a href="about.html">方法</a></p>
+  </div>
+</footer>
+<script src="assets/atlas-code.js"></script>
+</body>
+</html>

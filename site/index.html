@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>谜题 HL — 逻辑与空间谜题的启发式学习小基准</title>
-<meta name="description" content="用代码而不是梯度：Nonogram 与 Skewb 的 Heuristic Learning 小基准，含独立 verifier、冻结 seeds、三个 solver 迭代和浏览器交互 demo。">
+<title>谜题 HL — 逻辑与空间谜题的启发式学习小基准 · 全量 Atlas</title>
+<meta name="description" content="用代码而不是梯度：Nonogram 与 Skewb 的 Heuristic Learning 交互基准，以及覆盖 60 个逻辑谜题 + 7 个空间类的全量 Atlas（生成器、独立 verifier、冻结 seeds）。">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c2430'/%3E%3Cpath d='M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16' stroke='%23fffdf8' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
@@ -21,6 +21,8 @@
       <a href="index.html#results">结果</a>
       <a href="nonogram.html">Nonogram</a>
       <a href="skewb.html">Skewb</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="atlas-code.html">代码规模</a>
       <a href="about.html">复现</a>
       <a class="gh" href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub ↗</a>
     </nav>
@@ -32,17 +34,19 @@
     <div class="wrap">
       <div class="kicker">Heuristic Learning · Mini Benchmark</div>
       <h1>逻辑与空间谜题的<br><span class="u">启发式学习</span>小基准</h1>
-      <p class="lede">不训练神经网络：让编码 agent 写、改 solver，用独立 verifier 和冻结 seeds 检验，再按失败解剖迭代。<br>这里有两个任务（Nonogram、Skewb）、每个三个 solver 版本，以及一个能直接在浏览器里玩的演示。</p>
+      <p class="lede">不训练神经网络：让编码 agent 写、改 solver，用独立 verifier 和冻结 seeds 检验，再按失败解剖迭代。<br>这里有两个可交互的试点任务（Nonogram、Skewb，各三个 solver 版本），以及覆盖主站剩下 60 个逻辑谜题 + 7 个空间类的<strong>全量 Atlas</strong>。</p>
       <div class="badges">
-        <span class="badge hot">2 tasks</span>
+        <span class="badge hot">2 interactive tasks</span>
+        <span class="badge hot">atlas: 67 tasks</span>
         <span class="badge">3 iterations each</span>
         <span class="badge">Python stdlib only</span>
         <span class="badge">frozen seeds · SHA-256</span>
         <span class="badge">no ML · no demos</span>
       </div>
       <div class="actions">
-        <a class="btn accent" href="nonogram.html">玩 Nonogram →</a>
-        <a class="btn" href="skewb.html">玩 Skewb →</a>
+        <a class="btn accent" href="atlas.html">全量 Atlas（67 任务）→</a>
+        <a class="btn" href="nonogram.html">玩 Nonogram</a>
+        <a class="btn" href="skewb.html">玩 Skewb</a>
         <a class="btn secondary" href="#method">看方法</a>
         <a class="btn secondary" href="https://github.com/PzMNo1/puzzle-hl-bench">源码 GitHub ↗</a>
       </div>
@@ -51,6 +55,21 @@
         <div class="metric"><b data-v="summary.best_frozen_pass">—</b><span>最佳 solver 冻结通过</span></div>
         <div class="metric"><b><span data-v="tasks.nonogram.splits.frozen.v2.mean_nodes" data-fmt="f1">—</span> / <span data-v="tasks.skewb.splits.frozen.v2.mean_nodes" data-fmt="f1">—</span></b><span>v2 冻结均值搜索节点（Nonogram / Skewb）</span></div>
         <div class="metric"><b>6</b><span>solver 版本（2 任务 × v0 / v1 / v2）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="atlas">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="card" style="border-color:#efc4ac;background:linear-gradient(135deg,#fffdf8,#fbe6d7)">
+        <div class="kicker">Full Atlas · 2026-12</div>
+        <h2 style="margin-top:8px">剩下的 60 个逻辑谜题 + 7 个空间类，也接进了同一套 HL 流程</h2>
+        <p class="sub" style="max-width:820px">每题一个确定性生成器、一个独立 verifier、20 个冻结 seed；逻辑题用主站原求解器，空间类补上能处理任意状态的通用求解器。冻结结果：<b>67/67 个任务、1,340/1,340 trials</b>（注意：生成器把题目限制在原站求解器可靠的范围内，不是任意题面的覆盖证明）。明确标注了主站缺陷（Pentomino N/Z 写重、Tangram 两个模板不成立等）与 Atlas 自身局限。</p>
+        <div class="actions" style="margin-top:14px">
+          <a class="btn accent" href="atlas.html">打开 Atlas →</a>
+          <a class="btn secondary" href="atlas-code.html">最终代码多大 / 能否替换求解按钮 →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -212,7 +231,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'</pre>
 <footer class="site-footer">
   <div class="wrap">
     <p>Puzzle HL 是一个独立的 Heuristic Learning 谜题小基准与分站，不改动主站。由自动 agent（DSH）为 PzMNo1 构建；所有数字均可用仓库中的 seeds 与 solver 复现。它不是 Weng 的官方基准，也不代表硬件或通用智能结论。</p>
-    <p><a href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub</a> · <a href="about.html">方法与复现</a> · <a href="nonogram.html">Nonogram</a> · <a href="skewb.html">Skewb</a></p>
+    <p><a href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub</a> · <a href="about.html">方法与复现</a> · <a href="nonogram.html">Nonogram</a> · <a href="skewb.html">Skewb</a> · <a href="atlas.html">Atlas</a> · <a href="atlas-code.html">代码规模</a></p>
   </div>
 </footer>
 <script src="assets/site.js"></script>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全量 Atlas — 60 个逻辑谜题 + 7 个空间类 · Puzzle HL</title>
+<meta name="description" content="把 Heuristic Learning 流程扩展到主站剩下的 60 个逻辑谜题和 7 个空间类：每题生成器、独立 verifier、冻结 seeds 与原始求解器评测。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c2430'/%3E%3Cpath d='M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16' stroke='%23fffdf8' stroke-width='1.4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1c2430"/><path d="M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16" stroke="#fffdf8" stroke-width="1.4" fill="none"/></svg>
+      Puzzle HL <small>logic × space</small>
+    </a>
+    <nav class="main">
+      <a href="index.html">首页</a>
+      <a href="index.html#method">方法</a>
+      <a href="index.html#results">结果</a>
+      <a href="nonogram.html">Nonogram</a>
+      <a href="skewb.html">Skewb</a>
+      <a href="atlas.html" class="active">Atlas</a>
+      <a href="atlas-code.html">代码规模</a>
+      <a href="about.html">复现</a>
+      <a class="gh" href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Heuristic Learning · Full Atlas</div>
+      <h1>剩下的 60 个逻辑谜题<br><span class="u">+ 7 个空间类</span></h1>
+      <p class="lede">把 Heuristic Learning 流程扩展到主站剩下的全部谜题：每题一个确定性生成器、一个独立 verifier、20 个冻结 seed，以及一条可复现的求解器基准。求解器沿用主站原代码；空间类补上了真正的任意状态求解器。</p>
+      <div class="badges">
+        <span class="badge hot" id="atlas-badge-tasks">67 tasks</span>
+        <span class="badge">20 frozen seeds / task</span>
+        <span class="badge">generator + independent verifier</span>
+        <span class="badge">Node stdlib only</span>
+        <span class="badge">main site untouched</span>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><b id="m-tasks">—</b><span>任务（60 逻辑 / 7 空间）</span></div>
+        <div class="metric"><b id="m-pass">—</b><span>冻结 trial 通过</span></div>
+        <div class="metric"><b id="m-rate">—</b><span>冻结通过率</span></div>
+        <div class="metric"><b id="m-bytes">—</b><span>Atlas 运行时代码字节</span></div>
+      </div>
+      <div class="actions" style="margin-top:20px">
+        <a class="btn accent" href="#results">看全部任务 →</a>
+        <a class="btn secondary" href="atlas-code.html">代码规模与替换评估 →</a>
+        <a class="btn secondary" href="#limits">已知缺陷与局限</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Results</div>
+          <h2>冻结 seeds 全量评测</h2>
+        </div>
+        <span class="sub">每任务 20 个由 SHA-256 推导的冻结 seed；每个 trial 独立进程隔离；verifier 由任务规则独立实现。</span>
+      </div>
+      <p class="table-note" style="margin-bottom:12px">
+        seeds manifest SHA-256：<code id="atlas-seed-hash">…</code> ·
+        生成于 <span id="atlas-updated">…</span> ·
+        结果原始 JSON 在仓库 <code>atlas/results/frozen/</code>。
+      </p>
+      <div class="atlas-controls">
+        <input id="atlas-search" type="search" placeholder="搜任务名、id、规则或说明…" aria-label="搜索任务">
+        <div class="chips" id="atlas-group-chips" role="group" aria-label="按类别筛选">
+          <button type="button" class="chip active" data-group="all">全部</button>
+          <button type="button" class="chip" data-group="logic">逻辑 60</button>
+          <button type="button" class="chip" data-group="space">空间 7</button>
+          <button type="button" class="chip" id="atlas-fail-filter">只看有失败</button>
+        </div>
+        <span class="sub" id="atlas-count">加载中…</span>
+      </div>
+      <div class="table-wrap">
+        <table class="atlas-table">
+          <thead><tr>
+            <th>任务</th><th>类别</th><th>冻结通过</th><th class="num">均值 ms</th><th class="num">模块字节</th><th>规则 / 说明</th>
+          </tr></thead>
+          <tbody id="atlas-body"><tr><td colspan="6" class="sub">加载 atlas.json …</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-note">点击任务行展开：中英文规则、求解器来源、失败原因、示例 instance/solution 与局限。求解器暴露出的主站缺陷也写在展开面板里。</p>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Method</div>
+          <h2>每个任务都是同一套 HL 闭环</h2>
+        </div>
+        <span class="sub">不改主站；把可验证性、可复现性和失败原因显式化。</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1 · 确定性生成器</h3>
+          <p class="sub" style="margin-top:0">每题按 seed 生成实例与一份参考解。逻辑题由构造解反推线索；空间题给出打乱后的状态（Cube 贴纸串、Pyraminx 四色面、Clock 18 个表盘等）。参考解不传给求解器。</p>
+        </div>
+        <div class="card">
+          <h3>2 · 独立 verifier</h3>
+          <p class="sub" style="margin-top:0">按规则检查任何候选解，绝不与生成器参考解对比。需要几何/状态回放的题（Tangram、魔方、数字华容道 等）由 verifier 自己重放。</p>
+        </div>
+        <div class="card">
+          <h3>3 · 冻结 seeds + 隔离 trial</h3>
+          <p class="sub" style="margin-top:0">每任务 20 个冻结 seed 在评测前一次性冻结并 SHA-256 记录。每个 trial 在独立 Node 子进程内运行，父进程强制超时；失败原因原样保留。</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        与总部（Nonogram / Skewb）不同：逻辑题的 solver 是<strong>主站原有求解器</strong>，本 Atlas 新增的是生成器与独立 verifier；空间类的 solver 多数是本次新写的通用求解器（Cube 求解器来自 MIT 的 <code>rubik-solver</code>，已独立重写状态模型并交叉验证）。
+      </div>
+    </div>
+  </section>
+
+  <section id="size">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Code size</div>
+          <h2>最终代码多大？能不能替换【求解】按钮？</h2>
+        </div>
+        <a class="btn secondary small" href="atlas-code.html">完整体积表与替换评估 →</a>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Atlas 代码</h3>
+          <p class="sub" style="margin-top:0">
+            运行时（谜题模块 + 共享库 + 求解器依赖）<b data-cs="atlas.runtime_bytes">—</b>；
+            测试与工具 <b data-cs="atlas.benchmark_bytes">—</b>；
+            站点 <b data-cs="atlas.site.bytes">—</b>。
+          </p>
+        </div>
+        <div class="card">
+          <h3>主站原算法</h3>
+          <p class="sub" style="margin-top:0">
+            61 个逻辑求解器 <b data-cs="main_site.logic.solver_bytes">—</b>；
+            逻辑 UI <b data-cs="main_site.logic.ui_bytes">—</b>；
+            空间类 JS（含 UI/渲染）<b data-cs="main_site.space.js_bytes">—</b>。
+          </p>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:12px">简短结论：<strong>逻辑类不需要用 Atlas 替换</strong>（Atlas 调的就是原站求解器；按 Atlas 方式额外加入的生成器/verifier 模块为 <b data-cs="atlas.puzzles_logic.bytes">—</b>，另有全 Atlas 测试/工具 <b data-cs="atlas.benchmark_bytes">—</b>，可作为开发期基准保留）；<strong>空间类值得替换</strong>——当前除 Skewb 外多数【求解】只是回放历史，Atlas 的空间求解器模块 + Cube 依赖共 <b data-cs="atlas.space_algo_bytes">—</b>（其中 Cube 依赖占 31KB），且 Square-1 已支持完整颜色求解。细节、逐题字节和主站 bug 清单见 <a href="atlas-code.html">代码规模</a>。</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Findings &amp; limits</div>
+          <h2>发现的主站缺陷 &amp; 明确局限</h2>
+        </div>
+        <span class="sub">不在主站上做任何改动；下面是评估与修复建议。</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>主站里发现的问题（未改）</h3>
+          <ul class="clean">
+            <li><b>Pentomino</b>：<code>N</code>、<code>Z</code> 的 base shape 写成了 <code>W</code> 的变形，导致三块都是 W、缺真正的 N/Z，6×10 无任何铺法；Atlas 用了标准 12 块。修复：替换 <code>BASE_SHAPES.N</code>/<code>Z</code> 两行。</li>
+            <li><b>Tangram</b>：<code>house</code>/<code>boat</code> 两个模板的几何位置相互重叠/有缝（按主站自身坐标采样）；只有 <code>square</code> 真正铺满。Atlas 只把 <code>square</code> 作为几何目标。</li>
+            <li><b>Chocona / Doppelblock / Easy As / Yin Yang / Yajilin / Tren / Balanceloop</b>：原求解器在特定线索形态上会错误剪枝、超时或存在边界问题；Atlas 生成器刻意避开这些形态，并在各题说明中标注。</li>
+            <li><b>Square-1 / Cube / Clock / Pyraminx / Tangram</b>：原【求解】只是逆放历史或模板瞬移，不能从任意状态求解。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Atlas 自身局限</h3>
+          <ul class="clean">
+            <li>逻辑题的 20 个冻结 seed 只测了生成器允许的规模/线索密度；不是“任意题面覆盖率”的证明，且不保证唯一解。</li>
+            <li>逻辑题 solver 仍用主站原实现；本 Atlas 没有重写它们。</li>
+            <li><b>Tangram</b>：只覆盖 square 模板（主站 house/boat 模板几何不成立），而且求解是模板查询、不是搜索；Square-1 已在本轮补齐为完整颜色求解（形状/奇偶 BFS + 角、棱置换表，非最优步数）。</li>
+            <li><b>Tangram</b>：只覆盖 square 模板（其他两个主站模板几何不成立），而且求解是模板查询、不是搜索。</li>
+            <li>空间类只测 20 个随机状态/题；鲁棒性结论以这些测试为限。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reproduce">
+    <div class="wrap">
+      <hr class="rule">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Reproduce</div>
+          <h2>复现 Atlas</h2>
+        </div>
+        <a class="btn secondary small" href="about.html">方法与协议 →</a>
+      </div>
+      <div class="grid-2">
+        <div>
+<pre><span class="c"># 需要 Node 18+（本机用 Node 24，无第三方依赖）</span>
+git clone https://github.com/PzMNo1/puzzle-hl-bench
+cd puzzle-hl-bench/atlas
+
+<span class="c"># 1) 单元测试：生成器、verifier、求解器</span>
+npm test
+
+<span class="c"># 2) 冻结 seeds 清单（hash 见 SEEDS.sha256）</span>
+node make_seeds.js
+
+<span class="c"># 3) 冻结评测（每任务 20 个 seed）</span>
+npm run bench:frozen
+
+<span class="c"># 4) 重新生成站点数据</span>
+node scripts/build_site.js</pre>
+        </div>
+        <div>
+          <ul class="clean">
+            <li><b>确定性</b>：所有生成器只使用 <code>lib/rng.js</code> 的 seed PRNG；相同 seed 永远得到相同实例。</li>
+            <li><b>不泄露答案</b>：求解器只收到 <code>instance</code>，父进程只调用 <code>solve(instance)</code> 后再用 verifier 检查；参考解不传给求解器。</li>
+            <li><b>隔离与超时</b>：<code>harness.js</code> 为每个 trial 启动独立 Node 进程；超时/崩溃被记录为失败。</li>
+            <li><b>可扩展</b>：新增任务只需在 <code>atlas/puzzles/</code> 放一个实现 <code>generate/solve/verify</code> 的模块，并写一个测试；接口见 <code>atlas/SPEC.md</code>。</li>
+            <li><b>下载</b>：<a href="files/puzzle-hl-atlas.zip">puzzle-hl-atlas.zip</a>（站点构建后更新；也可直接看 GitHub）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Puzzle HL Atlas 是独立的 Heuristic Learning 谜题基准与分站，不改动主站。由自动 agent（DSH）为 PzMNo1 构建；所有数字均可用仓库中的 seeds 与代码复现。它不是 Weng 的官方基准。</p>
+    <p><a href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub</a> · <a href="atlas-code.html">代码规模</a> · <a href="about.html">方法</a> · <a href="atlas.html">Atlas</a></p>
+  </div>
+</footer>
+<script src="assets/atlas.js"></script>
+</body>
+</html>

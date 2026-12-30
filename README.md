@@ -4,11 +4,26 @@
 
 **Live demo site:** https://www.paomian233.com/puzzlehl-56c7d81e/
 
+**Full Atlas — 60 logic puzzles + 7 remaining space puzzles:** https://www.paomian233.com/puzzlehl-56c7d81e/atlas.html  
+**Code size & replacement review:** https://www.paomian233.com/puzzlehl-56c7d81e/atlas-code.html  
+The `atlas/` directory extends the same Heuristic Learning protocol to every
+remaining logic puzzle and space puzzle of the PzMCiphertool site
+(generator + independent verifier + 20 frozen seeds per task, Node stdlib
+only; see [atlas/README.md](atlas/README.md)). Logic tasks run the original
+site solvers; the space category gets real arbitrary-state solvers (with the
+MIT `rubik-solver` for the 3x3 cube). Frozen result: **67/67 tasks, 1,340/1,340
+trials** (20 seeds per task); the benchmark deliberately keeps instances in
+the range where the original site solvers are reliable, so this is regression
+coverage, not proof for arbitrary puzzles. The main PzMCiphertool site is not
+modified.
+
 ![site preview](docs/site-preview.png)
 
 Heuristic Learning (HL) means writing and iterating programs with the help of a
-verifier instead of training model weights. This repository is a tiny, fully
-reproducible HL benchmark on two puzzles:
+verifier instead of training model weights. This repository contains the original tiny, fully
+reproducible HL benchmark on two puzzles (the interactive pilot below), plus
+the full Atlas under `atlas/` covering the remaining 60 logic puzzles and 7
+space puzzles. The pilot has:
 
 - **Nonogram** (logic): recover a binary grid from row/column run-length clues.
 - **Skewb** (space): find a move sequence that restores a scrambled Skewb.
@@ -122,9 +137,13 @@ committed frozen manifest is the one that counts.
 - `harness.py`, `run_batch.py`, `run_one.py`: benchmark harness.
 - `seeds.json`, `SEEDS.sha256`: frozen manifest.
 - `results/`: raw per-trial JSON (`train_val/`, `final/`).
-- `site/`: static demo site (GitHub Pages, `gh-pages` branch).
+- `site/`: static demo site (deployed under paomian233.com; GitHub Pages was
+  the initial host).
 - `tests/`: Python unittest and Node tests.
 - `docs/`: notes (`skewb_notes.md`, iteration log).
+- `atlas/`: the full 67-task Atlas: `puzzles/`, `tests/`, `seeds.json`,
+  `SEEDS.sha256`, `results/frozen/`, `harness.js`, `run_trial.js`,
+  `SPEC.md`, `vendor/`, and site data builders. See its README.
 
 ## Scope and limitations
 
