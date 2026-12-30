@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skewb 交互 demo — Puzzle HL</title>
+<meta name="description" content="在浏览器里打乱并求解 Skewb：双向 BFS + 已解侧深度 5 表，实时显示还原动画。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c2430'/%3E%3Cpath d='M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16' stroke='%23fffdf8' stroke-width='1.4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1c2430"/><path d="M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16" stroke="#fffdf8" stroke-width="1.4" fill="none"/></svg>
+      Puzzle HL <small>logic × space</small>
+    </a>
+    <nav class="main">
+      <a href="index.html">首页</a>
+      <a href="index.html#method">方法</a>
+      <a href="index.html#results">结果</a>
+      <a href="nonogram.html">Nonogram</a>
+      <a href="skewb.html" class="active">Skewb</a>
+      <a href="about.html">复现</a>
+      <a class="gh" href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:8px">
+    <div class="wrap">
+      <div class="kicker">Interactive demo · Skewb</div>
+      <h1 style="font-size:clamp(30px,4.2vw,44px)">Skewb：打乱、求解，再看它<span class="u">转回去</span></h1>
+      <p class="lede" style="font-size:16px">状态用 6 个面心 + 8 个角块表示（标准 Skewb，共 3,149,280 个状态，God's number 11）。打乱与求解都在你的浏览器内完成：JS 双向 BFS，已解侧深度 5 表只建一次。</p>
+    </div>
+  </section>
+
+  <section style="padding-top:12px">
+    <div class="wrap">
+      <div class="demo-shell" id="skewb-app">
+        <div class="card">
+          <div class="skewb-stage">
+            <div class="cube-net" id="cube-net" aria-label="Skewb cube net"></div>
+            <div class="cube-legend" id="cube-legend"></div>
+            <p class="status" id="skewb-status" style="text-align:center"></p>
+            <p class="status" id="skewb-stats" style="text-align:center;min-height:1.2em"></p>
+          </div>
+        </div>
+        <aside class="demo-side">
+          <div class="card">
+            <div class="skewb-controls">
+              <div class="field">
+                <label for="skewb-seed">Seed</label>
+                <input type="number" id="skewb-seed" value="9300" min="0" step="1">
+              </div>
+              <div class="field">
+                <label for="skewb-len">打乱长度 <span id="skewb-len-val">8</span></label>
+                <input type="range" id="skewb-len" min="5" max="11" value="8" step="1">
+              </div>
+            </div>
+            <div class="controls" style="margin-top:12px">
+              <button class="btn accent small" id="skewb-new">新打乱</button>
+              <button class="btn small" id="skewb-solve">求解</button>
+              <button class="btn secondary small" id="skewb-play" disabled>回放</button>
+            </div>
+            <div class="moves-line"><b>打乱移动</b><div class="move-seq" id="skewb-scramble">—</div></div>
+            <div class="moves-line"><b>解法移动</b><div class="move-seq" id="skewb-solution">—</div></div>
+          </div>
+          <div class="card">
+            <h3>这上面的三个版本</h3>
+            <p class="sub" style="margin-bottom:0">v0 朴素迭代加深在长打乱上撞到预算上限；v1 换成双向 BFS（每次现场建已解侧深度 5 表）；v2 把这张表复用在同一次评测/多个题目上。冻结测试：v2 <span data-split-pill="tasks.skewb.splits.frozen.v2"></span>，均值 <span data-v="tasks.skewb.splits.frozen.v2.mean_seconds" data-fmt="f3">—</span> s。Python 源码：<a href="https://github.com/PzMNo1/puzzle-hl-bench/blob/main/tasks/skewb.py">tasks/skewb.py</a>。</p>
+          </div>
+        </aside>
+      </div>
+
+      <hr class="rule">
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card">
+          <h3>状态与移动</h3>
+          <p class="sub" style="margin:0">6 个面心排列 + 8 个角块（块编号 × 扭向）；移动是 <code>B/L/R/U</code> 及其逆。模型来自公开的 unixpickle/skewb 移动定义，并由单元测试校验：逆操作、三次为一周期、打乱+解=复原。</p>
+        </div>
+        <div class="card">
+          <h3>双向搜索</h3>
+          <p class="sub" style="margin:0">从复原状态预建深度 ≤5 的短路径表；再从打乱状态向另一侧搜索深度 ≤6，两侧相遇即拼出解法。因为 God's number 是 11，两侧各 5/6 层足够覆盖所有状态。</p>
+        </div>
+        <div class="card">
+          <h3>视觉化</h3>
+          <p class="sub" style="margin:0">颜色网面由角块（块编号+扭向）和面心映射得到：每个角块的 3 张贴纸按合法三维旋转放到当前位置的 3 个面。复原状态每面颜色一致；解法回放后回到全同色。</p>
+        </div>
+      </div>
+      <p class="footnote" style="margin-top:14px">完整对比：<a href="index.html#results">首页结果表</a> · 规则与复现：<a href="about.html">方法与局限</a>。Skewb 的 God's number 与状态数参考 Jaap Scherphuis 的页面。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Puzzle HL 是一个独立的 Heuristic Learning 谜题小基准与分站，不改动主站。由自动 agent（DSH）为 PzMNo1 构建。</p>
+    <p><a href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub</a> · <a href="index.html">首页</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/skewb.js"></script>
+<script src="assets/skewb_view.js"></script>
+</body>
+</html>

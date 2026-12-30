@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonogram 交互 demo — Puzzle HL</title>
+<meta name="description" content="在浏览器里玩并求解 Nonogram：行列线索、约束传播 + MRV 搜索，JS 移植自基准 v2 solver。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c2430'/%3E%3Cpath d='M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16' stroke='%23fffdf8' stroke-width='1.4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1c2430"/><path d="M5 7h14M5 12h14M5 17h14M8 4v16M13 4v16M17 4v16" stroke="#fffdf8" stroke-width="1.4" fill="none"/></svg>
+      Puzzle HL <small>logic × space</small>
+    </a>
+    <nav class="main">
+      <a href="index.html">首页</a>
+      <a href="index.html#method">方法</a>
+      <a href="index.html#results">结果</a>
+      <a href="nonogram.html" class="active">Nonogram</a>
+      <a href="skewb.html">Skewb</a>
+      <a href="about.html">复现</a>
+      <a class="gh" href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:8px">
+    <div class="wrap">
+      <div class="kicker">Interactive demo · Nonogram</div>
+      <h1 style="font-size:clamp(30px,4.2vw,44px)">Nonogram：自己填，或者看它<span class="u">怎么解</span></h1>
+      <p class="lede" style="font-size:16px">下面的题来自基准的 demo 集（唯一解，8×8–12×12）。点格子填色；“检查”用独立线索 verifier 判断；“求解”在浏览器里运行 v2 的 JS 移植版。</p>
+    </div>
+  </section>
+
+  <section style="padding-top:12px">
+    <div class="wrap">
+      <div class="demo-shell" id="ng-app">
+        <div class="card">
+          <div class="ng-stage" id="ng-stage"></div>
+          <div class="ng-hint-row">
+            <span>点击格子：填色 / 留空 / 清除</span>
+            <span>题面只给行列线索 · 唯一解</span>
+          </div>
+        </div>
+        <aside class="demo-side">
+          <div class="card">
+            <div class="field">
+              <label for="ng-case">题目</label>
+              <select id="ng-case"></select>
+            </div>
+            <div class="controls">
+              <button class="btn accent small" id="ng-solve">求解</button>
+              <button class="btn secondary small" id="ng-check">检查</button>
+              <button class="btn secondary small" id="ng-clear">清空</button>
+              <button class="btn secondary small" id="ng-next">下一题</button>
+            </div>
+            <p class="status" id="ng-status" style="margin-top:12px"></p>
+          </div>
+          <div class="card">
+            <h3>求解器在做什么？</h3>
+            <p class="sub">每一行/列保留所有符合线索的位模式；强制格在线与线之间传播直到稳定；若仍有歧义，选候选最少的线分支（MRV），冲突就回溯。</p>
+            <p class="sub" style="margin-bottom:0">这就是基准里的 v2：冻结 <span data-split-pill="tasks.nonogram.splits.frozen.v2"></span>，平均 <span data-v="tasks.nonogram.splits.frozen.v2.mean_nodes" data-fmt="f1">—</span> 个搜索节点。Python 源码：<a href="https://github.com/PzMNo1/puzzle-hl-bench/blob/main/solvers/nonogram_v2.py">solvers/nonogram_v2.py</a>。</p>
+          </div>
+        </aside>
+      </div>
+
+      <hr class="rule">
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card">
+          <h3>v0 · 朴素枚举</h3>
+          <p class="sub" style="margin:0">逐行枚举符合行线索的模式，列线索等到全部填完再检查。失败模式非常清楚：组合数随行数爆炸（10×10 起几乎全超时）。</p>
+        </div>
+        <div class="card">
+          <h3>v1 · 列前缀剪枝</h3>
+          <p class="sub" style="margin:0">对每列已确定的前缀用 DP 判断“还能不能补成列线索”，提前剪枝。小尺寸大幅改善，但 15×15 仍有超时/节点上限失败。</p>
+        </div>
+        <div class="card">
+          <h3>v2 · 双向传播 + MRV</h3>
+          <p class="sub" style="margin:0">把行列线索都变成候选模式集，强制格双向传播；歧义时分支候选最少的线。更快、更稳，冻结 <span data-split-pill="tasks.nonogram.splits.frozen.v2"></span>。</p>
+        </div>
+      </div>
+      <p class="footnote" style="margin-top:14px">完整对比：<a href="index.html#results">首页结果表</a> · 规则与复现：<a href="about.html">方法与局限</a>。原始 Python 生成器/verifier 在 <a href="https://github.com/PzMNo1/puzzle-hl-bench/blob/main/tasks/nonogram.py">tasks/nonogram.py</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Puzzle HL 是一个独立的 Heuristic Learning 谜题小基准与分站，不改动主站。由自动 agent（DSH）为 PzMNo1 构建。</p>
+    <p><a href="https://github.com/PzMNo1/puzzle-hl-bench">GitHub</a> · <a href="index.html">首页</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/nonogram.js"></script>
+</body>
+</html>
