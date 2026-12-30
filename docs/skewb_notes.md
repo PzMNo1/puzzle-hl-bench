@@ -31,15 +31,15 @@ The fixed benchmark runs seeds 2400–2423 at each length. v0 uses a 2-second an
 
 | Variant | Length | Solved | Mean nodes | Mean seconds | Max solution length |
 |---|---:|---:|---:|---:|---:|
-| v0 | 5 | 24/24 | 14,522.7 | 0.039397 | 5 |
-| v0 | 8 | 1/24 | 193,939.3 | 0.555065 | 6 |
-| v0 | 11 | 0/24 | 200,000.0 | 0.614395 | — |
-| v1 | 5 | 24/24 | 2,073.0 | 0.051798 | 5 |
-| v1 | 8 | 24/24 | 2,096.0 | 0.056215 | 8 |
-| v1 | 11 | 24/24 | 2,153.9 | 0.053296 | 9 |
-| v2 | 5 | 24/24 | 86.4 | 0.002425 | 5 |
-| v2 | 8 | 24/24 | 23.0 | 0.001049 | 8 |
-| v2 | 11 | 24/24 | 80.9 | 0.002094 | 9 |
+| v0 | 5 | 24/24 | 14,522.7 | 0.051180 | 5 |
+| v0 | 8 | 1/24 | 193,939.3 | 0.756290 | 6 |
+| v0 | 11 | 0/24 | 200,000.0 | 0.739120 | — |
+| v1 | 5 | 24/24 | 2,073.0 | 0.074641 | 5 |
+| v1 | 8 | 24/24 | 2,096.0 | 0.071162 | 8 |
+| v1 | 11 | 24/24 | 2,153.9 | 0.061893 | 9 |
+| v2 | 5 | 24/24 | 86.4 | 0.001936 | 5 |
+| v2 | 8 | 24/24 | 23.0 | 0.000480 | 8 |
+| v2 | 11 | 24/24 | 80.9 | 0.001549 | 9 |
 
 Run unit tests with `python3 tests/test_skewb.py`. Run the benchmark with `python3 tests/test_skewb.py --bench`.
 
@@ -73,14 +73,16 @@ Byte counts are UTF-8 source/file bytes from `stat`. The solver function counts 
 | `site/assets/skewb.js` | 7,676 |
 | `tests/test_skewb.js` | 4,326 |
 | `site/assets/skewb_cases.json` | 4,664 |
-| `docs/skewb_notes.md` | 6,606 |
+| `docs/skewb_notes.md` | 6,895 |
 | `_solve_v0` entrypoint | 1,586 |
 | `_solve_v1` entrypoint | 216 |
 | `_solve_v2` entrypoint | 1,167 |
 | Shared `_bidir_search` | 2,081 |
 | Shared `_build_solved_table` | 843 |
 
-The six deliverables total 40,802 bytes in this snapshot.
+Attributing the common BFS core and table builder to each bidirectional variant gives 3,140 bytes for v1 and 4,091 bytes for v2. These subtotals exclude the state, result, and limit helpers shared by all variants. The v0 subtotal is its 1,586-byte entrypoint before those shared helpers.
+
+The six deliverables total 41,091 bytes in this snapshot.
 
 ## Limitations
 
