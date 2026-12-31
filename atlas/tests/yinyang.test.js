@@ -47,4 +47,26 @@ assert.ok(raw.solutions.length > 0);
 for (const s of raw.solutions) assert.ok(puzzle.verify(hidden, s).ok);
 
 require('./_solver_regressions').checkWideSolvable(puzzle, 'yinyang', [424653316]);
+
+const hard = require('../generalization/puzzles/yinyang').generate(520434194);
+const solved = site.solver('solveYinYang')(clone(hard.instance));
+assert.equal(solved.timeout, false);
+assert.ok(solved.solutions.length > 0 && solved.solutions.length <= 20);
+for (const s of solved.solutions) assert.ok(puzzle.verify(hard.instance, s).ok);
+
+// Compare with all 512 colourings, including a ring around a one-cell
+// island. An all-one-colour boundary is allowed by the connectivity rule.
+for (const givens of [grid('100', '020', '001'), grid('102', '000', '201'),
+  grid('100', '002', '001'), grid('111', '101', '111'), grid('000', '000', '000')]) {
+  const instance = { size: 3, grid: givens };
+  const expected = new Set();
+  for (let mask = 0; mask < 512; mask++) {
+    const s = givens.map((row, r) => row.map((_, c) => 1 + ((mask >> (r * 3 + c)) & 1)));
+    if (puzzle.verify(instance, s).ok) expected.add(JSON.stringify(s));
+  }
+  const result = site.solver('solveYinYang')(clone(instance));
+  assert.equal(result.timeout, false);
+  assert.equal(result.solutions.length, Math.min(20, expected.size));
+  for (const s of result.solutions) assert.ok(expected.delete(JSON.stringify(s)));
+}
 console.log('yinyang tests OK');
