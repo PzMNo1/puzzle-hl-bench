@@ -48,7 +48,8 @@ function generate(seed) {
   const rng = makeRng(seed);
   for (let attempt = 0; attempt < 80; attempt++) {
     const rows = rng.range(5, 8), cols = rng.range(5, 8);
-    const maxRegion = rng.range(6, 13);
+    // Include board-scale regions. The verifier has no 13-cell ceiling.
+    const maxRegion = rng.range(6, rows * cols);
     const solution = makeSolution(rng, rows, cols, maxRegion);
     if (!solution) continue;
     const hidden = H.zeros(rows, cols, false);

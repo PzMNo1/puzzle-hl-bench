@@ -4,6 +4,11 @@ Date 2026-12-31. This audit covers all seven original space modules in
 `atlas/puzzles/`, their helpers and module notes, the frozen manifest's 20
 seeds per task, and the separate new suite under `space/`.
 
+> **Phase 8 validation.** The final-state suites pass v1 510/510, v2 600/600,
+> frozen 1,340/1,340, and space 60/60. The space suite and Tangram contract
+> evidence below remain unchanged. Final space records are in
+> `space/results_v1_phase8_20261231/`.
+
 ## Original generator findings
 
 All seven original modules produce 20 distinct serialized instances from
@@ -164,3 +169,22 @@ Pentomino, 156.3 ms for Pyraminx, 6.5 ms for Clock, 2,329.8 ms for Cube, and
 190.2 ms for Square-1. These are a two-worker development measurement. The
 full logic suites are measured separately under their existing four-worker
 protocol. No space solver change was needed for this sample.
+
+## Final Phase 8 validation
+
+After the final solver and generator edits, the independent space suite was
+rerun serially with its inherited solver budgets. It passed 60/60 across all
+six tasks, with zero generation failures, zero timeouts, and zero other
+failures. The manifest hash remained
+`6488815cc4a1ad4a186592dddfe83ba6249a1db7022c5dfb270d184db5d1b48d`.
+Raw records are in `space/results_v1_phase8_20261231/` and the command and
+periodic host-load samples are recorded in
+`validation_phase8_20261231/commands.txt` and `load.txt`. The run used one
+worker. Sampled one-minute load averages during final suite runs ranged from
+2.65 to 5.25.
+
+The final Tangram audit was regenerated and byte-compared with the committed
+`space/tangram_contract_audit.json`, then `node atlas/tests/tangram.test.js`
+passed. The original target remains square-only, so Tangram is still excluded
+from the six-task space manifest. The limitation is contract-backed and
+reproducible. It does not represent an unverified implementation attempt.

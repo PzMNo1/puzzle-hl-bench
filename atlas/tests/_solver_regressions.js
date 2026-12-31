@@ -16,6 +16,10 @@ function checkWideRegressions(puzzle, id, seeds) {
     assert.equal(puzzle.verify(generated.instance, generated.solution).ok, true,
       `${id} wide generator produced an invalid regression board for seed ${seed}`);
     const raw = site.solver(puzzle.siteSolver)(clone(generated.instance));
+    assert.ok(raw && typeof raw === 'object',
+      `${id} site solver returned no result for wide regression seed ${seed}`);
+    assert.equal(raw.timeout, false,
+      `${id} site solver timed out on wide regression seed ${seed}`);
     assert.ok(raw && Array.isArray(raw.solutions) && raw.solutions.length > 0,
       `${id} site solver found no solution for wide regression seed ${seed}`);
     for (const solution of raw.solutions) {

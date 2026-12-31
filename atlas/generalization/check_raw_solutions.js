@@ -1,6 +1,6 @@
 'use strict';
 
-// Additional validation for the six Phase 6 solver changes. Unlike the
+// Additional validation for the Phase 6 through Phase 8 solver changes. Unlike the
 // normal harness, which checks the adapter's returned answer, this checks
 // EVERY raw solver answer on the frozen and both fixed wide manifests.
 // It is separate from the timed benchmark and never changes a solver budget.
@@ -9,7 +9,13 @@ const fs = require('fs');
 const path = require('path');
 const site = require('../lib/site');
 const { clone, normalizeVerification } = require('../lib/util');
-const ids = ['doppelblock', 'haisu', 'haisuslow', 'onsen', 'skyscrapers', 'yajilin'];
+const caps = {
+  doppelblock: 10, haisu: 5, haisuslow: 5, onsen: 20, skyscrapers: 20, yajilin: 20,
+  balanceloop: 10, battleship: 10, chocobanana: 10, fillomino: 5, gokigen: 5,
+  lits: 100, magnets: 100, nanro: 50, numberlink: 10, nuribou: 80, nurikabe: 80,
+  slitherlink: 10, statuepark: 10, stostone: 20, tren: 20, yinyang: 20, kurotto: 100,
+};
+const ids = Object.keys(caps);
 const suites = [
   ['frozen', '../seeds.json', '../puzzles'],
   ['v1', 'seeds.json', './puzzles'],
@@ -31,13 +37,18 @@ for (const [suite, file, directory] of suites) {
       if (raw.timeout) timedOut++;
       const solutions = Array.isArray(raw) ? raw : raw.solutions;
       assert.ok(!raw.timeout, `${suite}/${id}/${seed} timed out`);
-      const cap = id === 'doppelblock' ? 10 : ['haisu', 'haisuslow'].includes(id) ? 5 : 20;
+      const cap = caps[id];
       assert.ok(solutions.length <= cap, `${suite}/${id}/${seed} exceeded its solution cap`);
       assert.equal(new Set(solutions.map(s => JSON.stringify(s))).size, solutions.length,
         `${suite}/${id}/${seed} returned duplicate solutions`);
       assert.ok(solutions.length, `${suite}/${id}/${seed} returned no solutions`);
       for (const answer of solutions) {
-        const verdict = normalizeVerification(puzzle.verify(instance, answer));
+        // The site returns Choco Banana as a flat array. Use the same
+        // lossless reshape as the puzzle adapter for every raw solution.
+        if (id === 'chocobanana') assert.equal(answer.length, instance.rows * instance.cols);
+        const grid = id === 'chocobanana' ? Array.from({ length: instance.rows }, (_, r) =>
+          answer.slice(r * instance.cols, (r + 1) * instance.cols)) : answer;
+        const verdict = normalizeVerification(puzzle.verify(instance, grid));
         assert.ok(verdict.ok, `${suite}/${id}/${seed} raw solution rejected: ${verdict.reason}`);
       }
       solutionCount += solutions.length;

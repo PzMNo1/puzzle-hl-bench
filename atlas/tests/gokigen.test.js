@@ -44,4 +44,5 @@ assert.ok(puzzle.verify(square, [[2, 1], [1, 2]]).ok);
 square.clues[1][1] = null;
 reject(square, [[1, 1], [1, 2]], /clue/);
 assert.throws(() => puzzle.solve({ rows: 1, cols: 1, clues: [[1, 1], [null, null]] }), /no solution/);
+require('./_solver_regressions').checkWideRegressions(puzzle, 'gokigen', [1420273829]);
 console.log('gokigen tests OK');

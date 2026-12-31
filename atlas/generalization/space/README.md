@@ -5,6 +5,11 @@ fixed seeds each. It preserves all old generators, verifiers, solvers,
 manifests, and results. The standalone audit of all seven old generators is
 in [`../SPACE_AUDIT.md`](../SPACE_AUDIT.md).
 
+The latest final-state run is **60/60**, with zero generation failures,
+timeouts, or other failures. Its raw records are in
+`results_v1_phase8_20261231/`. Tangram remains excluded under the unchanged
+square-only target contract documented in the space audit.
+
 The generators never call the tested solver or accept/reject an instance
 based on its result. Reachable-state walks produce inverse-move witnesses.
 The independent Pentomino constructor uses randomized packing backtracking
@@ -75,7 +80,7 @@ They also check the omitted 5×5 size, more than four Pentomino tilings, and
 Square-1 states whose final cuts cross corners. A separate manifest test
 checks derivation, hash, task coverage, budget inheritance, and seed separation.
 
-## Recorded run
+## Phase 6 recorded run (historical)
 
 The 2026-12-31 run used two workers and the inherited solver budgets. It
 passed **60/60**, with zero solver timeouts, zero other failures, and zero
@@ -96,3 +101,19 @@ establish uniform state coverage or arbitrary-instance completeness. In
 particular, Cube and Pyraminx use changed walk distributions within models
 that were already broadly exercised by the old generators. Tangram remains
 excluded for the target-contract limit described above.
+
+## Final Phase 8 run
+
+The final-state command was
+
+```bash
+node atlas/generalization/space/harness.js --jobs 1 --outdir atlas/generalization/space/results_v1_phase8_20261231
+```
+
+All six tasks passed 10/10, for **60/60** overall. The run used one worker
+with inherited budgets. Its maximum solve times were 218.7 ms for Huarong Dao,
+2,256.8 ms for Pentomino, 159.5 ms for Pyraminx, 5.6 ms for Clock, 2,468.4 ms
+for Cube, and 173.3 ms for Square-1. The command and periodic shared-host load
+samples are preserved in `../validation_phase8_20261231/`. The samples include
+other host workloads and ranged from 2.65 to 5.25 on the one-minute load
+average during all final suite measurements.

@@ -93,9 +93,14 @@ function generate(seed) {
   const rng = makeRng(seed);
   for (let attempt = 0; attempt < 120; attempt++) {
     const rows = rng.range(5, 8), cols = rng.range(5, 8);
-    const rooms = H.splitRectangles(rng, rows, cols, rng.range(4, 8));
-    const owner = H.ownerFromRects(rooms, rows, cols);
-    const sizes = rooms.map((b) => b.h * b.w);
+    // Seed a set of connected regions and grow each through its own frontier.
+    // Unlike guillotine cuts this admits connected, non-rectangular rooms while
+    // retaining the same border-array contract.
+    const roomCount = rng.range(4, 8);
+    const seeds = rng.shuffle(Array.from({ length: rows * cols }, (_, i) => i))
+      .slice(0, roomCount).map(cell => [cell]);
+    const { owner, groups: rooms } = H.growRegions(rng, rows, cols, seeds);
+    const sizes = rooms.map(cells => cells.length);
     const adjacency = rooms.map(() => new Set());
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const a = owner[r * cols + c];

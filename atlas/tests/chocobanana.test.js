@@ -26,4 +26,17 @@ const checkerSolution = ['CBBB', 'BCBB', 'BBCB', 'BBBC'].map(row => Array.from(r
 assert.strictEqual(puzzle.verify(checker, checkerSolution).ok, true);
 assert.strictEqual(puzzle.verify(checker, puzzle.solve(checker)).ok, true);
 
+// The former v1 timeout used sparse clues with banana fronts that can join
+// through unknown cells.
+for (const seed of [741767662, 1628671282]) {
+  const wide = require('../generalization/puzzles/chocobanana').generate(seed);
+  const raw = require('../lib/site').solver(puzzle.siteSolver)(require('../lib/util').clone(wide.instance));
+  assert.equal(raw.timeout, false, 'wide timeout regression seed ' + seed);
+  assert.ok(raw.solutions.length > 0);
+  for (const flat of raw.solutions) {
+    const board = Array.from({ length: wide.instance.rows }, (_, r) =>
+      flat.slice(r * wide.instance.cols, (r + 1) * wide.instance.cols));
+    assert.ok(puzzle.verify(wide.instance, board).ok, 'raw solution rejected for ' + seed);
+  }
+}
 console.log('chocobanana tests OK');

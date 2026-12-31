@@ -1,0 +1,3 @@
+node atlas/generalization/tests/run_all.js
+node atlas/generalization/space/tests/run_all.js
+node atlas/tests/run_all.js

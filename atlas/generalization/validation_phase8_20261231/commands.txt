@@ -1,0 +1,10 @@
+node atlas/generalization/harness.js --jobs 1 --outdir atlas/generalization/results_v2_phase8_20261231
+Discarded attempt command had no --manifest and overlapped Kurotto work. Correct v2 command: node atlas/generalization/harness.js --manifest seeds_v2.json --jobs 1 --outdir atlas/generalization/results_v2_phase8_20261231
+node atlas/generalization/harness.js --manifest seeds_v2.json --jobs 1 --outdir atlas/generalization/results_v2_phase8_20261231
+node atlas/generalization/harness.js --manifest seeds.json --jobs 1 --outdir atlas/generalization/results_v1_phase8_20261231
+node atlas/generalization/space/harness.js --jobs 1 --outdir atlas/generalization/space/results_v1_phase8_20261231
+node atlas/harness.js --split frozen --jobs 2 --outdir atlas/results/frozen_phase8_20261231
+node atlas/generalization/tests/run_all.js
+node atlas/generalization/space/tests/run_all.js
+node atlas/tests/run_all.js
+node atlas/generalization/check_raw_solutions.js atlas/generalization/validation_phase8_20261231/raw_solutions.json

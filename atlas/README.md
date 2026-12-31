@@ -6,6 +6,23 @@
 **Code size & replacement review:** https://www.paomian233.com/puzzlehl-56c7d81e/atlas-code.html  
 **Pilot (Nonogram + Skewb, interactive):** https://www.paomian233.com/puzzlehl-56c7d81e/
 
+> **2026-12-31 Phase 8 update — final Atlas generalization validation.** Five
+> more vendored solver searches improved within their existing timeout and
+> solution limits. Final serial wide runs pass v1 **510/510** and v2
+> **600/600**, with zero timeouts or other failures. A fresh two-worker frozen
+> rerun passes **1,340/1,340**, and the one-worker independent space suite
+> passes **60/60**. All manifests and verifiers are unchanged. Raw-output
+> validation checks **15,676 answers across 900 changed-solver trials**.
+> Nanro now constructs non-rectangular connected rooms and Fillomino permits
+> regions up to board area, with no solver-outcome filtering. Tangram remains
+> excluded by its reproducible square-only target contract. New records and
+> host-load logs are in `generalization/validation_phase8_20261231/`,
+> `generalization/results_v1_phase8_20261231/`,
+> `generalization/results_v2_phase8_20261231/`,
+> `results/frozen_phase8_20261231/` and
+> `generalization/space/results_v1_phase8_20261231/`. Phase 8 changes remain
+> Atlas-only. They were not pushed or synced to the live site.
+
 > **2026-12-31 Phase 6 update — solver search and space generalization.**
 > Six vendored solver searches changed in this repository only. Full
 > four-worker runs pass v1 **493/510**, with timeouts **29 → 17**, and v2
@@ -19,7 +36,7 @@
 > **60/60** passes, a separate manifest, generator tests and documented
 > construction limits. Tangram is excluded by the unchanged square-only
 > contract. The six changed solver files were subsequently synced to the live
-> main site (version `20261231-06`, PR #110). Current raw logic results are
+> main site (version `20261231-06`, PR #110). Phase 6 raw logic results are
 > `generalization/results_v1_phase6_20261231/`
 > and `generalization/results_v2_phase6_20261231/`, frozen results are
 > `results/frozen_phase6_20261231/`, and space results are
@@ -138,7 +155,7 @@ Phase 4 Ncells fix (version 20261231-05), and the six Phase 6 solver files
   `results/frozen/`; the Phase 2 rerun is in `results/frozen_postfix/`; the
   Phase 3 rerun is in `results/frozen_phase3/` and Phase 4 in
   `results/frozen_phase4/`. The latest rerun is in
-  `results/frozen_phase6_20261231/`.
+  `results/frozen_phase8_20261231/`.
 - **Trial isolation:** `harness.js` spawns one Node child per (task, seed);
   the parent enforces `timeout_ms` and records timeout/crash as failure.
 - **Budgets:** per-task `timeoutMs` (default 10 s; Cube 20 s). Some site
@@ -154,15 +171,16 @@ Phase 4 Ncells fix (version 20261231-05), and the six Phase 6 solver files
   (`results/frozen_postfix/`).
 - **Phase 3 frozen rerun: 1,340 / 1,340** across the same 67 tasks
   (`results/frozen_phase3/`).
-- **Latest frozen rerun (Phase 6) is 1,340 / 1,340** across the same 67 tasks
-  (`results/frozen_phase6_20261231/`). Phase 4 `frozen_phase4/` remains preserved.
+- **Latest frozen rerun (Phase 8) is 1,340 / 1,340** across the same 67 tasks
+  (`results/frozen_phase8_20261231/`). Phase 6 `frozen_phase6_20261231/` and
+  Phase 4 `frozen_phase4/` remain preserved.
 - Frozen manifest: `seeds.json` (67 tasks × 20 seeds = 1,340), SHA-256
   `6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6`
   (`SEEDS.sha256`).
 - Raw trial records: historical `results/frozen/`, Phase 2
   `results/frozen_postfix/`, Phase 3 `results/frozen_phase3/`, Phase 4
-  `results/frozen_phase4/` and latest Phase 6
-  `results/frozen_phase6_20261231/`. Aggregates are `summary.json` in each. Public
+  `results/frozen_phase4/`, Phase 6 `results/frozen_phase6_20261231/`, and latest
+  Phase 8 `results/frozen_phase8_20261231/`. Aggregates are `summary.json` in each. Public
   table: `/atlas.html`.
 - **Read this with the difficulty caveat:** the generators intentionally keep
   instances in the range where the original site solvers are reliable (size,
@@ -175,8 +193,9 @@ Phase 4 Ncells fix (version 20261231-05), and the six Phase 6 solver files
   wide suite (`../generalization/`) exists to measure this gap: Phase 1
   pre-fix was 364/510, Phase 2 was 433/510, Phase 3 v1 was 471/510, and Phase 4
   v1 was 465/510 (load-contended). The Phase 5 baseline was v1 481/510
-  and v2 544/600. Current Phase 6 results are v1 493/510 (17 timeouts)
-  and v2 577/600 (23 timeouts), both with zero correctness failures.
+  and v2 544/600. Phase 6 reached v1 493/510 (17 timeouts) and v2 577/600
+  (23 timeouts). Phase 8 now passes v1 510/510 and v2 600/600 with zero
+  timeouts or correctness failures.
 
 ## Solver provenance and findings
 
@@ -200,8 +219,9 @@ resulting bug reports:
   `checkIncrementalValidity` in the site solver; the generator uses edge clues.
 - **Yin Yang**: the site solver can miss monochrome squares over two fixed
   cells; the generator avoids such clue pairs, returned boards are re-checked.
-- **Fillomino**: the site solver only considers region sizes up to nine up to
-  the largest given size; the generator stays within its reliable range.
+- **Fillomino**: the frozen generator stays within the original solver's
+  historical range. The separate wide constructor includes board-scale
+  regions and the vendored search covers the full valid value domain.
 - **Balanceloop**: the site solver's time check runs only at `idx % 256 == 0`;
   since `idx` is a cell index below 256, its 3 s timeout effectively never
   fires. The Atlas generator uses a 5×5 board with a 3×3 loop so the original
@@ -347,11 +367,11 @@ not the frozen result.
   Stostone, Numberlink, Nuribou, Nanro and Nurikabe. The Phase 4 and Phase 5
   records remain preserved.
 - Logic tasks run vendored site solvers. The Phase 2, Phase 3, Phase 4 and
-  Phase 6 solver changes are recorded in the update blocks above; all were
-  synced to the main site (latest version 20261231-06, PR #110).
+  Phase 6 solver changes were synced to the main site (latest version
+  20261231-06, PR #110). Phase 8 changes remain Atlas-only pending review.
 - Space has a new independent six-task, 60-trial suite under
   `generalization/space/`, with unchanged solvers and verifiers. It passes
-  60/60. Reachable-state sampling and construction limits are documented in
+  60/60 in the latest Phase 8 run. Reachable-state sampling and construction limits are documented in
   `generalization/SPACE_AUDIT.md`. Tangram remains excluded from widening
   because of its square-only target contract. Cube retains its vendored MIT
   solver and Square-1 solutions retain their existing move quality.

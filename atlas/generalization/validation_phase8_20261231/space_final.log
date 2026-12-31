@@ -1,0 +1,10 @@
+running 60 trials for 6 tasks (space generalization, jobs=1)
+  ... 25/60
+  ... 50/60
+huarongdao       10/10 timeouts=0 other_failures=0
+pentomino        10/10 timeouts=0 other_failures=0
+pyraminx         10/10 timeouts=0 other_failures=0
+rubiksclock      10/10 timeouts=0 other_failures=0
+rubikscube       10/10 timeouts=0 other_failures=0
+square1full      10/10 timeouts=0 other_failures=0
+TOTAL 60/60 timeouts=0 other_failures=0

@@ -1,0 +1,611 @@
+{
+  "generated_at": "2026-12-31T13:43:28.753Z",
+  "results": [
+    {
+      "suite": "frozen",
+      "id": "doppelblock",
+      "trials": 20,
+      "solutions_checked": 26,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 23.943683
+    },
+    {
+      "suite": "frozen",
+      "id": "haisu",
+      "trials": 20,
+      "solutions_checked": 74,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 8.551383999999999
+    },
+    {
+      "suite": "frozen",
+      "id": "haisuslow",
+      "trials": 20,
+      "solutions_checked": 81,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 6.376629000000008
+    },
+    {
+      "suite": "frozen",
+      "id": "onsen",
+      "trials": 20,
+      "solutions_checked": 400,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 22.975937000000016
+    },
+    {
+      "suite": "frozen",
+      "id": "skyscrapers",
+      "trials": 20,
+      "solutions_checked": 22,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 2.3955399999999827
+    },
+    {
+      "suite": "frozen",
+      "id": "yajilin",
+      "trials": 20,
+      "solutions_checked": 33,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 4.511819000000003
+    },
+    {
+      "suite": "frozen",
+      "id": "balanceloop",
+      "trials": 20,
+      "solutions_checked": 20,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1.4675750000000107
+    },
+    {
+      "suite": "frozen",
+      "id": "battleship",
+      "trials": 20,
+      "solutions_checked": 200,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 3.1717780000000175
+    },
+    {
+      "suite": "frozen",
+      "id": "chocobanana",
+      "trials": 20,
+      "solutions_checked": 104,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 155.04991800000005
+    },
+    {
+      "suite": "frozen",
+      "id": "fillomino",
+      "trials": 20,
+      "solutions_checked": 75,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.303347000000031
+    },
+    {
+      "suite": "frozen",
+      "id": "gokigen",
+      "trials": 20,
+      "solutions_checked": 93,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1.2588619999999082
+    },
+    {
+      "suite": "frozen",
+      "id": "lits",
+      "trials": 20,
+      "solutions_checked": 2000,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.511101999999937
+    },
+    {
+      "suite": "frozen",
+      "id": "magnets",
+      "trials": 20,
+      "solutions_checked": 40,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 2.538968000000068
+    },
+    {
+      "suite": "frozen",
+      "id": "nanro",
+      "trials": 20,
+      "solutions_checked": 180,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1.052787999999964
+    },
+    {
+      "suite": "frozen",
+      "id": "numberlink",
+      "trials": 20,
+      "solutions_checked": 200,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 0.9578769999998258
+    },
+    {
+      "suite": "frozen",
+      "id": "nuribou",
+      "trials": 20,
+      "solutions_checked": 1600,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 2.983296999999993
+    },
+    {
+      "suite": "frozen",
+      "id": "nurikabe",
+      "trials": 20,
+      "solutions_checked": 40,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 2.5508879999999863
+    },
+    {
+      "suite": "frozen",
+      "id": "slitherlink",
+      "trials": 20,
+      "solutions_checked": 200,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 4.924915999999939
+    },
+    {
+      "suite": "frozen",
+      "id": "statuepark",
+      "trials": 20,
+      "solutions_checked": 20,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 11.526432999999997
+    },
+    {
+      "suite": "frozen",
+      "id": "stostone",
+      "trials": 20,
+      "solutions_checked": 118,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 21.528718000000026
+    },
+    {
+      "suite": "frozen",
+      "id": "tren",
+      "trials": 20,
+      "solutions_checked": 370,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1.1271489999999176
+    },
+    {
+      "suite": "frozen",
+      "id": "yinyang",
+      "trials": 20,
+      "solutions_checked": 284,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 7.113987000000179
+    },
+    {
+      "suite": "frozen",
+      "id": "kurotto",
+      "trials": 20,
+      "solutions_checked": 20,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1.0734729999999217
+    },
+    {
+      "suite": "v1",
+      "id": "doppelblock",
+      "trials": 10,
+      "solutions_checked": 42,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 85.86589000000004
+    },
+    {
+      "suite": "v1",
+      "id": "haisu",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 6.351313000000118
+    },
+    {
+      "suite": "v1",
+      "id": "haisuslow",
+      "trials": 10,
+      "solutions_checked": 48,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 9.730122000000392
+    },
+    {
+      "suite": "v1",
+      "id": "skyscrapers",
+      "trials": 10,
+      "solutions_checked": 125,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 509.97979499999974
+    },
+    {
+      "suite": "v1",
+      "id": "yajilin",
+      "trials": 10,
+      "solutions_checked": 86,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 23.586275000000114
+    },
+    {
+      "suite": "v1",
+      "id": "balanceloop",
+      "trials": 10,
+      "solutions_checked": 91,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 103.61696400000028
+    },
+    {
+      "suite": "v1",
+      "id": "battleship",
+      "trials": 10,
+      "solutions_checked": 100,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.9147329999996145
+    },
+    {
+      "suite": "v1",
+      "id": "chocobanana",
+      "trials": 10,
+      "solutions_checked": 100,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 11.262108999999782
+    },
+    {
+      "suite": "v1",
+      "id": "fillomino",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 22.546205999999984
+    },
+    {
+      "suite": "v1",
+      "id": "gokigen",
+      "trials": 10,
+      "solutions_checked": 49,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 4.975285999999869
+    },
+    {
+      "suite": "v1",
+      "id": "lits",
+      "trials": 10,
+      "solutions_checked": 1000,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 186.7888380000004
+    },
+    {
+      "suite": "v1",
+      "id": "magnets",
+      "trials": 10,
+      "solutions_checked": 13,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.008466999999655
+    },
+    {
+      "suite": "v1",
+      "id": "nanro",
+      "trials": 10,
+      "solutions_checked": 366,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 6.304301000000123
+    },
+    {
+      "suite": "v1",
+      "id": "numberlink",
+      "trials": 10,
+      "solutions_checked": 83,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 9.303693000000749
+    },
+    {
+      "suite": "v1",
+      "id": "nuribou",
+      "trials": 10,
+      "solutions_checked": 738,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 825.815317999999
+    },
+    {
+      "suite": "v1",
+      "id": "nurikabe",
+      "trials": 10,
+      "solutions_checked": 604,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 7.401997000000847
+    },
+    {
+      "suite": "v1",
+      "id": "slitherlink",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 12.137049999999363
+    },
+    {
+      "suite": "v1",
+      "id": "stostone",
+      "trials": 10,
+      "solutions_checked": 30,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 64.64601799999946
+    },
+    {
+      "suite": "v1",
+      "id": "tren",
+      "trials": 10,
+      "solutions_checked": 200,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 0.7428079999990587
+    },
+    {
+      "suite": "v1",
+      "id": "yinyang",
+      "trials": 10,
+      "solutions_checked": 157,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 11.23764299999857
+    },
+    {
+      "suite": "v1",
+      "id": "kurotto",
+      "trials": 10,
+      "solutions_checked": 605,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 531.6957039999979
+    },
+    {
+      "suite": "v2",
+      "id": "doppelblock",
+      "trials": 10,
+      "solutions_checked": 60,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 106.74178699999902
+    },
+    {
+      "suite": "v2",
+      "id": "haisu",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 66.09909700000208
+    },
+    {
+      "suite": "v2",
+      "id": "haisuslow",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 7.00002300000051
+    },
+    {
+      "suite": "v2",
+      "id": "onsen",
+      "trials": 10,
+      "solutions_checked": 149,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 148.38463599999886
+    },
+    {
+      "suite": "v2",
+      "id": "skyscrapers",
+      "trials": 10,
+      "solutions_checked": 135,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 490.27153700000054
+    },
+    {
+      "suite": "v2",
+      "id": "yajilin",
+      "trials": 10,
+      "solutions_checked": 127,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 15.367481000001135
+    },
+    {
+      "suite": "v2",
+      "id": "balanceloop",
+      "trials": 10,
+      "solutions_checked": 67,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 42.312637000002724
+    },
+    {
+      "suite": "v2",
+      "id": "battleship",
+      "trials": 10,
+      "solutions_checked": 100,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 3.6746750000020256
+    },
+    {
+      "suite": "v2",
+      "id": "chocobanana",
+      "trials": 10,
+      "solutions_checked": 100,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 437.3291629999985
+    },
+    {
+      "suite": "v2",
+      "id": "fillomino",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1223.290355000001
+    },
+    {
+      "suite": "v2",
+      "id": "gokigen",
+      "trials": 10,
+      "solutions_checked": 49,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 2.4279309999983525
+    },
+    {
+      "suite": "v2",
+      "id": "lits",
+      "trials": 10,
+      "solutions_checked": 1000,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 76.84081800000058
+    },
+    {
+      "suite": "v2",
+      "id": "magnets",
+      "trials": 10,
+      "solutions_checked": 13,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 14.494419999999081
+    },
+    {
+      "suite": "v2",
+      "id": "nanro",
+      "trials": 10,
+      "solutions_checked": 383,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.523473999994167
+    },
+    {
+      "suite": "v2",
+      "id": "numberlink",
+      "trials": 10,
+      "solutions_checked": 69,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 30.431668999997783
+    },
+    {
+      "suite": "v2",
+      "id": "nuribou",
+      "trials": 10,
+      "solutions_checked": 733,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 175.44837700000062
+    },
+    {
+      "suite": "v2",
+      "id": "nurikabe",
+      "trials": 10,
+      "solutions_checked": 800,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 11.913508999998157
+    },
+    {
+      "suite": "v2",
+      "id": "slitherlink",
+      "trials": 10,
+      "solutions_checked": 52,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 0.9309229999998934
+    },
+    {
+      "suite": "v2",
+      "id": "statuepark",
+      "trials": 10,
+      "solutions_checked": 100,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 677.4068550000011
+    },
+    {
+      "suite": "v2",
+      "id": "stostone",
+      "trials": 10,
+      "solutions_checked": 93,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 165.37735500000417
+    },
+    {
+      "suite": "v2",
+      "id": "tren",
+      "trials": 10,
+      "solutions_checked": 200,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1.0621010000031674
+    },
+    {
+      "suite": "v2",
+      "id": "yinyang",
+      "trials": 10,
+      "solutions_checked": 170,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 2.268617000001541
+    },
+    {
+      "suite": "v2",
+      "id": "kurotto",
+      "trials": 10,
+      "solutions_checked": 339,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 15.02934699999605
+    }
+  ],
+  "total_trials": 900,
+  "total_solutions_checked": 15676,
+  "total_invalid_solutions": 0
+}

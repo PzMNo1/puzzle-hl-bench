@@ -1,0 +1,86 @@
+running 600 trials for 60 tasks (generalization, jobs=1)
+  ... 25/600
+  ... 50/600
+  ... 75/600
+  ... 100/600
+  ... 125/600
+  ... 150/600
+  ... 175/600
+  ... 200/600
+  ... 225/600
+  ... 250/600
+  ... 275/600
+  ... 300/600
+  ... 325/600
+  ... 350/600
+  ... 375/600
+  ... 400/600
+  ... 425/600
+  ... 450/600
+  ... 475/600
+  ... 500/600
+  ... 525/600
+  ... 550/600
+  ... 575/600
+  ... 600/600
+akari            10/10 timeouts=0 other_failures=0
+aqre             10/10 timeouts=0 other_failures=0
+aquapelago       10/10 timeouts=0 other_failures=0
+aquarium         10/10 timeouts=0 other_failures=0
+balanceloop      10/10 timeouts=0 other_failures=0
+battleship       10/10 timeouts=0 other_failures=0
+binairo          10/10 timeouts=0 other_failures=0
+castlewall       10/10 timeouts=0 other_failures=0
+cave             10/10 timeouts=0 other_failures=0
+chocobanana      10/10 timeouts=0 other_failures=0
+chocona          10/10 timeouts=0 other_failures=0
+countryroad      10/10 timeouts=0 other_failures=0
+doppelblock      10/10 timeouts=0 other_failures=0
+easyas           10/10 timeouts=0 other_failures=0
+fillomino        10/10 timeouts=0 other_failures=0
+gokigen          10/10 timeouts=0 other_failures=0
+haisu            10/10 timeouts=0 other_failures=0
+haisuslow        10/10 timeouts=0 other_failures=0
+hamle            10/10 timeouts=0 other_failures=0
+hashi            10/10 timeouts=0 other_failures=0
+heteromino       10/10 timeouts=0 other_failures=0
+heyawake         10/10 timeouts=0 other_failures=0
+hitori           10/10 timeouts=0 other_failures=0
+hotaru           10/10 timeouts=0 other_failures=0
+kakuro           10/10 timeouts=0 other_failures=0
+kuromasu         10/10 timeouts=0 other_failures=0
+kurotto          10/10 timeouts=0 other_failures=0
+lits             10/10 timeouts=0 other_failures=0
+magnets          10/10 timeouts=0 other_failures=0
+masyu            10/10 timeouts=0 other_failures=0
+minesweeper      10/10 timeouts=0 other_failures=0
+moonsun          10/10 timeouts=0 other_failures=0
+nagare           10/10 timeouts=0 other_failures=0
+nanro            10/10 timeouts=0 other_failures=0
+ncells           10/10 timeouts=0 other_failures=0
+norinori         10/10 timeouts=0 other_failures=0
+numberlink       10/10 timeouts=0 other_failures=0
+nuribou          10/10 timeouts=0 other_failures=0
+nurikabe         10/10 timeouts=0 other_failures=0
+nurimisaki       10/10 timeouts=0 other_failures=0
+onsen            10/10 timeouts=0 other_failures=0
+rippleeffect     10/10 timeouts=0 other_failures=0
+shakashaka       10/10 timeouts=0 other_failures=0
+shikaku          10/10 timeouts=0 other_failures=0
+shimaguni        10/10 timeouts=0 other_failures=0
+skyscrapers      10/10 timeouts=0 other_failures=0
+slitherlink      10/10 timeouts=0 other_failures=0
+spiralgalaxies   10/10 timeouts=0 other_failures=0
+starbattle       10/10 timeouts=0 other_failures=0
+statuepark       10/10 timeouts=0 other_failures=0
+stostone         10/10 timeouts=0 other_failures=0
+sudoku           10/10 timeouts=0 other_failures=0
+tapa             10/10 timeouts=0 other_failures=0
+tatamibari       10/10 timeouts=0 other_failures=0
+tents            10/10 timeouts=0 other_failures=0
+tll              10/10 timeouts=0 other_failures=0
+tren             10/10 timeouts=0 other_failures=0
+yajilin          10/10 timeouts=0 other_failures=0
+yajisankazusan   10/10 timeouts=0 other_failures=0
+yinyang          10/10 timeouts=0 other_failures=0
+TOTAL 600/600 timeouts=0 other_failures=0

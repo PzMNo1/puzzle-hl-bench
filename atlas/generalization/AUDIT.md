@@ -20,13 +20,11 @@ number of distinct instances produced by the 20 frozen seeds in `seeds.json`.
 > (465/510, 530/600) are historical. See the Phase 4 solver audit and Phase 5
 > clean-rerun section at the end.
 
-> **Phase 6 is current.** Six vendored solver searches were improved with
-> unchanged verifiers, rules, manifests and budgets. The full wide runs are
-> v1 493/510 with 17 timeouts and v2 577/600 with 23 timeouts, zero other
-> failures. The new independent space suite covers six of seven tasks and
-> passes 60/60. The seven-task space audit is in `SPACE_AUDIT.md`. Phase 6
-> solver details, exact remaining timeout groups and timing caveats follow
-> at the end of this file.
+> **Phase 8 is current.** The full final-state runs pass v1 510/510, v2
+> 600/600, frozen 1,340/1,340, and space 60/60, all with zero timeouts and
+> other failures. Five additional solver searches improved within unchanged
+> limits. Nanro and Fillomino construction families were independently
+> widened without solver filtering. Phase 6 details below are historical.
 
 ## Headline findings
 
@@ -198,13 +196,15 @@ have their own construction limits in the “Tasks added in v2” table below.
   (Chocona) or a packing of separated chocolate rectangles with banana
   components checked to be non-rectangular. Touching/merged shaded rectangles
   are valid in Chocona but not produced.
-- **Fillomino:** regions are grown only up to 13 cells; the constructor's
-  growth order limits the region-shape family.
+- **Fillomino:** the original frozen constructor grew regions only up to 13
+  cells. The separate wide constructor now permits board-area regions. Its
+  growth order still limits the region-shape family.
 - **Ncells:** equal-size regions are contiguous segments of a random
   Hamiltonian path, so region shapes are path-shaped.
-- **Nanro:** rooms are guillotine rectangles; counts are a proper colouring
-  of the room-adjacency graph, and shading is found by a bounded connected
-  growth search.
+- **Nanro:** the original frozen constructor uses guillotine rectangles. The
+  separate wide constructor now grows connected irregular rooms. Counts are
+  a proper colouring of the room-adjacency graph, and shading is found by a
+  bounded connected growth search.
 - **Norinori, LITS:** rooms are grown around non-touching dominoes or
   tetrominoes, so every room has exactly one such seed object by
   construction.
@@ -501,7 +501,91 @@ remaining v1 timeouts are Skyscrapers 5, Nanro 3, Nurikabe 3, Yajilin 3 and
 smaller groups. Raw results: `results_v1_clean/` and `results_v2_clean/`.
 
 
-## Phase 6 solver and space audit
+## Phase 8 final solver and generator audit
+
+Date 2026-12-31. This is an Atlas-repository-only update. Five vendored site
+solvers changed. The original puzzle modules, independent verifiers, rule
+contracts, manifests, timeout limits, and solution caps did not change. No
+live-site file was edited and no solver-outcome generator filter was added.
+
+### Solver changes and correctness evidence
+
+- **Choco Banana:** connected clue regions use the reachable undecided-cell
+  capacity as an upper bound. Timer polling counts visited nodes, and clue
+  adjacent-to-clue ordering exposes contradictions sooner. Existing 4,000 ms
+  and solution limits remain unchanged.
+- **Fillomino:** staged passes add values from the clue domain through the
+  complete board-area domain. Residual-area subset sums skip impossible
+  domains, while clues whose duplicate regions would exceed board area are
+  required to remain connected through cells still available to that value.
+  Existing 5,000 ms and five-answer limits remain unchanged.
+- **Gokigen:** every vertex clue checks its current diagonal count and the
+  maximum still available from adjacent unset cells. Existing limits remain
+  unchanged.
+- **Magnets:** domino states are domains, touching dominoes propagate only
+  mutually supported states, and line clues use exact correlated plus/minus
+  sum support before MRV branching. Existing 3,500 ms and 100-answer limits
+  remain unchanged.
+- **Kurotto:** zero clues force adjacent white cells. Connected-component
+  capacity and closure bounds reject impossible clues, exact clue regions
+  force white or black cells, and clue participation orders branches. Existing
+  3,500 ms and 100-answer limits remain unchanged.
+
+The prior wide timeout seeds in the affected task groups pass as part of the
+full final runs. Kurotto also had one load-contended v1 kill during an
+intermediate run and a v2 timeout in a focused check. Both seeds are included
+in the Kurotto regression test and pass within the unchanged budget. Every
+answer returned on the frozen and
+both wide manifests was independently checked. The raw audit covers 15,676
+answers in 900 trials with no invalid answers, duplicate answers within a
+trial, cap violations, or timeouts.
+
+### Generator widening
+
+Nanro rooms are now grown as connected regions from distinct board seeds.
+Reconstruction from the unchanged border-array instance contract finds 105
+non-rectangular rooms among 134 rooms across the 20 fixed v1/v2 seeds. This
+expands the old guillotine-rectangle family while keeping adjacency coloring,
+connected shading construction, and independent reference verification.
+
+Fillomino's wide generator now chooses a maximum region size up to total board
+area instead of 13. Its unchanged verifier accepts the same region-size rule.
+The fixed v1/v2 references contain 14 regions larger than 13 cells, and the
+largest is 36 cells. Tests verify these references and guard construction
+against solver calls. Neither constructor checks solver outcome. The manifests
+and their SHA-256 values are unchanged.
+
+### Final measurements
+
+| Suite | Phase 6 before | Phase 8 after | Timeout change | Other failures |
+|---|---:|---:|---:|---:|
+| v1 wide | 493/510, 17 timeouts | **510/510, 0 timeouts** | -17 | 0 |
+| v2 wide | 577/600, 23 timeouts | **600/600, 0 timeouts** | -23 | 0 |
+| Frozen | 1,340/1,340 | **1,340/1,340** | 0 | 0 |
+| Space | 60/60 | **60/60** | 0 | 0 |
+
+New raw records are `results_v1_phase8_20261231/`,
+`results_v2_phase8_20261231/`, `atlas/results/frozen_phase8_20261231/`, and
+`space/results_v1_phase8_20261231/`. The v1 and v2 final runs used one worker
+each. Frozen used two workers, and space used one. `validation_phase8_20261231/`
+contains environment details, exact commands, periodic load samples, suite
+logs, all-test-runner logs, and the raw-solution record. Across final suite
+measurements, sampled one-minute host load ranged from 2.65 to 5.25. The host
+had other active workloads during the measurements, so timings are reported
+with their recorded load context.
+
+All three test runners pass after the final edits: 67 original puzzle files,
+60 logic generator files, and 6 space generator files. The Tangram contract
+audit reproduces its committed JSON and its original task test passes.
+
+The generalization limit remains sample-based. Nanro's growing-region process
+and Fillomino's randomized growth do not uniformly sample valid instances.
+The solver searches still have worst-case exponential behavior, and these
+fixed seed results do not prove arbitrary-instance completeness. Other
+constructors were left unchanged where the audit did not establish a concrete
+fixable blind spot.
+
+## Phase 6 solver and space audit (historical)
 
 Date 2026-12-31. Changes remain in this repository on the existing branch.
 No live-site file, original generator, independent verifier, historical
@@ -630,7 +714,7 @@ models already broadly exercised by their old generators.
 - No wide constructor claims exhaustive or uniform coverage of arbitrary
   puzzles. The old logic limitations and new space limits remain documented.
 
-Current full wide records are `results_v1_phase6_20261231/` and
-`results_v2_phase6_20261231/`. The new frozen record is
-`atlas/results/frozen_phase6_20261231/`. Phase 5 `results_v1_clean/` and
-`results_v2_clean/` remain byte-identical historical baseline records.
+These are the historical Phase 6 records. Current full wide records are
+`results_v1_phase8_20261231/` and `results_v2_phase8_20261231/`. The current
+frozen record is `atlas/results/frozen_phase8_20261231/`. Phase 6 and Phase 5
+records remain preserved.

@@ -1,0 +1,721 @@
+{
+  "phase6_to_phase8": {
+    "seed_lists_unchanged": true,
+    "changed_generators": [
+      "nanro",
+      "fillomino"
+    ],
+    "details": [
+      {
+        "suite": "v1",
+        "id": "akari",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "aquarium",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "balanceloop",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "battleship",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "binairo",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "castlewall",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "cave",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "chocobanana",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "chocona",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "countryroad",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "doppelblock",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "easyas",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "fillomino",
+        "trials": 10,
+        "instance_fingerprints_changed": [
+          793941278,
+          884689871,
+          951374558,
+          1060029482,
+          1068356964,
+          1073176916,
+          1301889642,
+          1525283324,
+          1776496910,
+          1989204213
+        ]
+      },
+      {
+        "suite": "v1",
+        "id": "gokigen",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "haisu",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "haisuslow",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "hamle",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "hashi",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "heyawake",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "hitori",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "hotaru",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "kakuro",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "kuromasu",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "kurotto",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "lits",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "magnets",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "masyu",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "minesweeper",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "moonsun",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "nagare",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "nanro",
+        "trials": 10,
+        "instance_fingerprints_changed": [
+          76520620,
+          616390434,
+          709291868,
+          969109768,
+          1054813381,
+          1582565129,
+          1610332222,
+          1797221762,
+          1916526352,
+          2127445941
+        ]
+      },
+      {
+        "suite": "v1",
+        "id": "ncells",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "norinori",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "numberlink",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "nuribou",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "nurikabe",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "nurimisaki",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "shikaku",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "skyscrapers",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "slitherlink",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "starbattle",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "stostone",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "sudoku",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "tapa",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "tatamibari",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "tents",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "tll",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "tren",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "yajilin",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "yajisankazusan",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v1",
+        "id": "yinyang",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "akari",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "aqre",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "aquapelago",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "aquarium",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "balanceloop",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "battleship",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "binairo",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "castlewall",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "cave",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "chocobanana",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "chocona",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "countryroad",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "doppelblock",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "easyas",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "fillomino",
+        "trials": 10,
+        "instance_fingerprints_changed": [
+          301042677,
+          566300434,
+          613137893,
+          631499973,
+          1368416636,
+          1740995369,
+          1852614617,
+          1930442431,
+          1998729104,
+          2120066436
+        ]
+      },
+      {
+        "suite": "v2",
+        "id": "gokigen",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "haisu",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "haisuslow",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "hamle",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "hashi",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "heteromino",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "heyawake",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "hitori",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "hotaru",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "kakuro",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "kuromasu",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "kurotto",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "lits",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "magnets",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "masyu",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "minesweeper",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "moonsun",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "nagare",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "nanro",
+        "trials": 10,
+        "instance_fingerprints_changed": [
+          181954154,
+          869164294,
+          970125514,
+          1358849429,
+          1416947602,
+          1448281006,
+          1477546519,
+          1683084020,
+          1751063481,
+          1941515715
+        ]
+      },
+      {
+        "suite": "v2",
+        "id": "ncells",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "norinori",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "numberlink",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "nuribou",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "nurikabe",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "nurimisaki",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "onsen",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "rippleeffect",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "shakashaka",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "shikaku",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "shimaguni",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "skyscrapers",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "slitherlink",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "spiralgalaxies",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "starbattle",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "statuepark",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "stostone",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "sudoku",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "tapa",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "tatamibari",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "tents",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "tll",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "tren",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "yajilin",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "yajisankazusan",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      },
+      {
+        "suite": "v2",
+        "id": "yinyang",
+        "trials": 10,
+        "instance_fingerprints_changed": []
+      }
+    ]
+  }
+}

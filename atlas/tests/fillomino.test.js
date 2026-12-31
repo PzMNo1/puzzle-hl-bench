@@ -81,4 +81,5 @@ assert.ok(raw.solutions.some(s => s.some(row => row.includes(10))), 'a 10-cell r
 for (const s of raw.solutions) assert.ok(puzzle.verify(extended, s).ok);
 assert.ok(puzzle.verify(extended, puzzle.solve(extended)).ok);
 
+require('./_solver_regressions').checkWideRegressions(puzzle, 'fillomino', [1073176916, 1998729104]);
 console.log('fillomino tests OK');

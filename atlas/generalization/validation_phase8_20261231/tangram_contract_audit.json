@@ -1,0 +1,116 @@
+{
+  "module": "atlas/puzzles/tangram.js",
+  "source_sha256": "9ca6366cc358c12bbdb8e0185c20e4ae6d9724d8105c5ec8272562125f1e842d",
+  "frozen_manifest_sha256": "6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6",
+  "space_manifest_sha256": "6488815cc4a1ad4a186592dddfe83ba6249a1db7022c5dfb270d184db5d1b48d",
+  "target_keys": [
+    "square"
+  ],
+  "frozen_seed_count": 20,
+  "distinct_serialized_instances": 20,
+  "distinct_targets": 1,
+  "distinct_reference_solutions": 1,
+  "distinct_solver_solutions": 1,
+  "unsupported_targets": [
+    {
+      "target": "house",
+      "verification": {
+        "ok": false,
+        "reason": "unknown tangram template"
+      },
+      "solve_error": "unknown tangram template house"
+    },
+    {
+      "target": "boat",
+      "verification": {
+        "ok": false,
+        "reason": "unknown tangram template"
+      },
+      "solve_error": "unknown tangram template boat"
+    },
+    {
+      "target": "rectangle",
+      "verification": {
+        "ok": false,
+        "reason": "unknown tangram template"
+      },
+      "solve_error": "unknown tangram template rectangle"
+    },
+    {
+      "target": "audit-new-silhouette",
+      "verification": {
+        "ok": false,
+        "reason": "unknown tangram template"
+      },
+      "solve_error": "unknown tangram template audit-new-silhouette"
+    }
+  ],
+  "missing_empty_and_null_starting_scatter_ignored": true,
+  "added_target_polygons_ignored": true,
+  "alternative_square_rotation_180": {
+    "ok": true
+  },
+  "piece_measurements": {
+    "largeA": {
+      "area": 40000,
+      "squared_edge_lengths": [
+        160000,
+        80000,
+        80000
+      ]
+    },
+    "largeB": {
+      "area": 40000,
+      "squared_edge_lengths": [
+        160000,
+        80000,
+        80000
+      ]
+    },
+    "smallA": {
+      "area": 10000,
+      "squared_edge_lengths": [
+        40000,
+        20000,
+        20000
+      ]
+    },
+    "square": {
+      "area": 20000,
+      "squared_edge_lengths": [
+        20000,
+        20000,
+        20000,
+        20000
+      ]
+    },
+    "parallelogram": {
+      "area": 20000,
+      "squared_edge_lengths": [
+        20000,
+        20000,
+        20000,
+        20000
+      ]
+    },
+    "smallB": {
+      "area": 10000,
+      "squared_edge_lengths": [
+        40000,
+        20000,
+        20000
+      ]
+    },
+    "medium": {
+      "area": 20000,
+      "squared_edge_lengths": [
+        40000,
+        80000,
+        40000
+      ]
+    }
+  },
+  "square_and_parallelogram_equal_after_translation": true,
+  "unchanged_verifier_supports_distinct_silhouettes": false,
+  "limitation": "The inherited verifier uses unit-spaced point sampling. This audit does not establish exact polygon coverage or import standard Tangram piece geometry."
+}

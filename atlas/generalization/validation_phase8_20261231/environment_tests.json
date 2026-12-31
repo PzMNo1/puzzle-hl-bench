@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31T13:05:18.031Z",
+  "node": "v24.22.3",
+  "cpu_count": 4,
+  "available_parallelism": 4,
+  "platform": "linux",
+  "architecture": "x64",
+  "load_average": [
+    9.92,
+    9.48,
+    8.55
+  ]
+}
