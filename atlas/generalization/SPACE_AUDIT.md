@@ -66,6 +66,64 @@ unchanged hard-coded target contract, so meaningful Tangram widening requires
 separate solver and verifier design. This exclusion is recorded in the
 manifest and does not change any old result.
 
+## Tangram contract follow-up
+
+The 2026-12-31 follow-up checks whether a new generator can introduce
+different Tangram silhouettes while retaining the original square-only
+contract. It cannot. This is a target-representation blocker. The original
+10,000 ms budget does not affect it.
+
+`space/audit_tangram_contract.js` reproduces the findings and asserts each
+observed behavior before printing the record in
+`space/tangram_contract_audit.json`. Its source hash for
+`atlas/puzzles/tangram.js` is
+`9ca6366cc358c12bbdb8e0185c20e4ae6d9724d8105c5ec8272562125f1e842d`.
+The original module, all four existing manifests and all historical results
+remain unchanged by this follow-up.
+
+| Contract component | Source evidence in `atlas/puzzles/tangram.js` | Reproduced behavior |
+|---|---|---|
+| Target representation | `TEMPLATES`, lines 38–40, contains only `square` | The 20 frozen instances have one target, one reference arrangement and one solver arrangement. Their starting scatters account for the 20 distinct serialized instances. |
+| Solver input | `solve()`, lines 123–125, selects the stored template using only `instance.target` | Missing, empty and null `pieces` fields all yield the same square answer. |
+| Target validation | `verify()`, lines 128–129, checks the target table before checking the answer | `house`, `boat`, `rectangle` and `audit-new-silhouette` all return `unknown tangram template`. `solve()` throws for the same keys. |
+| Target geometry | `templatePolygons()`, lines 68–72, and its call at line 147, derive polygons exclusively from the stored table | Adding `targetPolygons` containing an unrelated triangle leaves the square answer accepted and the solver answer unchanged. |
+| Alternative answers | Geometric comparison at lines 74–98 checks the supplied placements | A global 180-degree rotation around the square centre is accepted. Exchanging the two congruent quadrilateral piece identifiers is also accepted by the regression tests. Both still solve the same fixed silhouette. |
+
+The audit also measures the private piece coordinates independently with
+the shoelace formula and squared edge lengths. The `square` and
+`parallelogram` polygons at lines 17–18 are identical after translation.
+Each has area 20,000 and four squared edge lengths of 20,000. Their
+centred vertices are `[-100, 0]`, `[0, -100]`, `[0, 100]`, `[100, 0]`.
+Consequently this retained site-derived model contains two congruent
+squares. Importing a standard seven-piece Tangram dissection would require
+checking compatibility with these coordinates. Changing the piece called
+`parallelogram` would change the legacy square geometry.
+
+More scatter seeds and more alternative square answers cannot add distinct
+target-solving problems under this contract. New target keys, interpreted
+polygon fields, or different piece shapes require an extended target
+contract and a verifier that understands it, together with solver support
+for the added targets. A separately versioned module could retain legacy
+square behavior while adding that contract. The current suite preserves
+the original target semantics and verifier, so it keeps Tangram explicitly
+excluded and makes no seven-task generalization claim.
+
+The new regressions in `atlas/tests/tangram.test.js` cover rejected target
+keys, scatter invariance, ignored extra geometry, an alternative rotated
+square answer, and exchanging the congruent quadrilaterals. These improve
+contract coverage. They do not add benchmark trials or increase the space
+suite's six-task coverage. The inherited verifier still uses unit-spaced
+point sampling. This follow-up makes no exact polygon-equivalence claim and
+does not remeasure the live site's historical house/boat layouts.
+
+Reproduce the evidence from the repository root.
+
+```bash
+node atlas/generalization/space/audit_tangram_contract.js > /tmp/tangram_contract_audit.json
+cmp /tmp/tangram_contract_audit.json atlas/generalization/space/tangram_contract_audit.json
+node atlas/tests/tangram.test.js
+```
+
 ## Construction limits
 
 - Legal random walks are reachable by construction. They are generally

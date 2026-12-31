@@ -32,8 +32,20 @@ recorded in `SEEDS.sha256`. Seed derivation uses a separate namespace. All
 Tangram is excluded. Its unchanged verifier supports only the fixed square
 target, and its solver returns that stored placement. The scattered starting
 positions have no effect on the accepted final arrangement. Supporting new
-silhouettes requires a separate target contract, independent verifier work,
-and a general solver.
+silhouettes requires an extended target contract, independent verifier work,
+and solver support for the added targets. The reproducible follow-up in
+`../SPACE_AUDIT.md` records rejected target keys, ignored extra polygon data,
+and the single target/answer across all 20 frozen seeds. It also records that
+the pieces named `square` and `parallelogram` are congruent squares in this
+model. A separately versioned extension could retain the legacy square
+behavior, while introducing a new contract for further silhouettes. The
+current suite preserves the original target semantics and verifier.
+
+`audit_tangram_contract.js` and `tangram_contract_audit.json` provide the
+asserted, reproducible evidence. The expanded original Tangram tests cover
+the contract and accepted alternative square answers. These tests add no
+new target instances or benchmark trials. The unit-spaced sampling
+limitation of the original verifier remains unchanged.
 
 ## Reproduction
 
@@ -44,6 +56,8 @@ node atlas/generalization/space/make_seeds.js
 node atlas/generalization/space/tests/run_all.js
 node atlas/generalization/space/harness.js --jobs 2 --outdir atlas/generalization/space/results_v1
 node atlas/generalization/space/audit_old_generators.js
+node atlas/generalization/space/audit_tangram_contract.js
+node atlas/tests/tangram.test.js
 ```
 
 The harness isolates each trial in a fresh child process, gives construction

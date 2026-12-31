@@ -16,4 +16,39 @@ for (const seed of DEV_SEEDS) {
   moved[0].x += 40;
   assert.strictEqual(puzzle.verify(instance, moved).ok, false, 'moved piece accepted');
 }
+
+const { instance, solution } = puzzle.generate(DEV_SEEDS[0]);
+for (const target of ['house', 'boat', 'new-target']) {
+  const unsupported = { ...instance, target };
+  assert.deepStrictEqual(puzzle.verify(unsupported, solution), {
+    ok: false,
+    reason: 'unknown tangram template',
+  });
+  assert.throws(() => puzzle.solve(unsupported), /unknown tangram template/);
+}
+
+for (const modified of [
+  { ...instance, pieces: {} },
+  { ...instance, targetPolygons: [[[0, 0], [1, 0], [0, 1]]] },
+]) {
+  assert.deepStrictEqual(puzzle.solve(modified), solution, 'ignored instance fields changed the solver answer');
+  assert.strictEqual(puzzle.verify(modified, solution).ok, true, 'ignored instance fields changed verification');
+}
+
+// The fixed square is centred at (320, 270).
+const rotated = solution.map((piece) => ({
+  ...piece,
+  x: 640 - piece.x,
+  y: 540 - piece.y,
+  rot: piece.rot + 180,
+}));
+assert.strictEqual(puzzle.verify(instance, rotated).ok, true, 'alternative rotated square covering rejected');
+
+// These two site-derived pieces have identical local square polygons.
+const exchanged = solution.map((piece) => ({
+  ...piece,
+  id: piece.id === 'square' ? 'parallelogram' : piece.id === 'parallelogram' ? 'square' : piece.id,
+}));
+assert.strictEqual(puzzle.verify(instance, exchanged).ok, true, 'congruent square pieces could not be exchanged');
+
 console.log('tangram tests OK');
