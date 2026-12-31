@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31T07:51:40.033Z",
+  "node": "v24.22.3",
+  "cpu_count": 4,
+  "available_parallelism": 4,
+  "load_average": [
+    0.64,
+    0.78,
+    0.83
+  ],
+  "commands": [
+    "node generalization/harness.js --jobs 4 --outdir generalization/results_v1_phase6_20261231",
+    "node generalization/harness.js --manifest seeds_v2.json --jobs 4 --outdir generalization/results_v2_phase6_20261231",
+    "node harness.js --split frozen --jobs 4 --outdir results/frozen_phase6_20261231",
+    "node tests/run_all.js",
+    "node generalization/tests/run_all.js"
+  ]
+}

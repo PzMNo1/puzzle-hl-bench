@@ -1,0 +1,27 @@
+{
+  "suite": "atlas-generalization-v1",
+  "manifest_sha256": "8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b",
+  "generated_at": "2026-12-31T07:47:39.514Z",
+  "tasks": [
+    {
+      "id": "yajilin",
+      "name": "Yajilin",
+      "group": "logic",
+      "trials": 10,
+      "passed": 10,
+      "pass_rate": 1,
+      "timeouts": 0,
+      "generation_timeouts": 0,
+      "other_failures": 0,
+      "generated_failures": 0,
+      "solve_mean_ms": 38.6366816,
+      "solve_max_ms": 68.782391,
+      "failures": {}
+    }
+  ],
+  "total_passed": 10,
+  "total_trials": 10,
+  "total_timeouts": 0,
+  "total_generation_timeouts": 0,
+  "total_other_failures": 0
+}

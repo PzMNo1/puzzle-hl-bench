@@ -12,13 +12,21 @@ number of distinct instances produced by the 20 frozen seeds in `seeds.json`.
 > state. The new modules, solver changes, v2 results and remaining blockers
 > are recorded in the Phase 3 sections.
 >
-> **Phase 5 note (current).** Phase 4 fixed the Ncells completeness bug
+> **Phase 5 note (historical).** Phase 4 fixed the Ncells completeness bug
 > described in the Phase 3 section; Ncells is 10/10 in both wide suites and v2
 > has zero correctness failures. Phase 5 changed no code and re-measured both
 > suites without unrelated host load: v1 481/510 (29 timeouts) and v2 544/600
 > (56 timeouts), zero other failures. Phase 4's load-contended totals
 > (465/510, 530/600) are historical. See the Phase 4 solver audit and Phase 5
 > clean-rerun section at the end.
+
+> **Phase 6 is current.** Six vendored solver searches were improved with
+> unchanged verifiers, rules, manifests and budgets. The full wide runs are
+> v1 493/510 with 17 timeouts and v2 577/600 with 23 timeouts, zero other
+> failures. The new independent space suite covers six of seven tasks and
+> passes 60/60. The seven-task space audit is in `SPACE_AUDIT.md`. Phase 6
+> solver details, exact remaining timeout groups and timing caveats follow
+> at the end of this file.
 
 ## Headline findings
 
@@ -491,3 +499,138 @@ timeouts are Onsen 7, Doppelblock 6, Haisu 6, Haisu Slow 5, Yajilin 5,
 Skyscrapers 4, Stostone 4, Numberlink 3, Nuribou 3 and smaller groups; the
 remaining v1 timeouts are Skyscrapers 5, Nanro 3, Nurikabe 3, Yajilin 3 and
 smaller groups. Raw results: `results_v1_clean/` and `results_v2_clean/`.
+
+
+## Phase 6 solver and space audit
+
+Date 2026-12-31. Changes remain in this repository on the existing branch.
+No live-site file, original generator, independent verifier, historical
+manifest, timeout budget or solution cap was changed. The frozen and wide
+historical records remain preserved.
+
+### Retained solver improvements
+
+- Doppelblock uses complete line permutations with two indistinguishable
+  black cells and every number once. Candidates enforce givens and the sum
+  between the black cells. Row and column domains propagate supported values
+  at every crossing, then branch on a minimum-size domain. This also removes
+  premature sum checks with prefilled black cells.
+- Skyscrapers uses a shared permutation table grouped by both visibility
+  counts, clue and given filtering, crossing-support propagation and
+  minimum-domain branching. Fully fixed boards now still enforce visibility
+  clues. The previous search could return an invalid fully fixed board.
+- Haisu and Haisu Slow use edge variables. Ordinary cells have degree two,
+  while S and G have degree one. A room visited k times has exactly 2k minus
+  its number of global endpoints selected boundary edges. Exact-count
+  propagation, selected-cycle rejection and potential connectivity reduce
+  search before reconstructing the original arrow output.
+- Onsen uses unused or labeled degree-two cell configurations. Reciprocal
+  edges agree on loop labels. Every loop occupies its clue number of cells
+  in every room. In a multi-room board, each contiguous loop segment has
+  exactly two room-boundary crossings. Count bounds, potential connectivity
+  within rooms and across the board, and minimum-domain branching replace
+  row-major enumeration. Explicit tests cover multiple loops and one room.
+- Yajilin uses shaded or degree-two loop cell configurations. Propagation
+  enforces reciprocal edges, nonadjacent shading, exact arrow counts and
+  potential single-loop connectivity. Minimum-domain branching replaces
+  row-major enumeration. Strict clue validation prevents numeric-string
+  coercion from yielding an independently rejected output.
+
+The original internal limits remain 3,500 ms for Haisu, Haisu Slow, Onsen,
+Skyscrapers and Yajilin. Doppelblock retains its existing harness limit and
+has no added internal timeout. Solution caps remain 10 for Doppelblock,
+5 for each Haisu solver and 20 for the other three.
+
+### Correctness evidence
+
+All changed task tests include raw-output verification and former timeout
+cases. Small-board exhaustive comparisons cover both Haisu tasks, Onsen,
+Yajilin, Doppelblock and Skyscrapers. Impossible givens and clue combinations
+are covered. Timeout tests retain enforcement of the existing internal
+limits.
+
+`check_raw_solutions.js` separately validates every returned raw answer on
+all applicable fixed frozen, v1 and v2 seeds for the six changed solvers.
+The record in `validation_phase6_20261231/raw_solutions.json` checks
+1,558 answers across 230 trials with zero invalid answers and zero timeouts.
+Normal full harness trials independently verify the existing adapters'
+returned solutions. All wide generated-instance hashes match Phase 5.
+
+### Before and after
+
+| Changed task | v1 Phase 5 | v1 Phase 6 | v2 Phase 5 | v2 Phase 6 |
+|---|---:|---:|---:|---:|
+| Doppelblock | 8/10 | 10/10 | 4/10 | 10/10 |
+| Haisu | 9/10 | 10/10 | 4/10 | 10/10 |
+| Haisu Slow | 8/10 | 10/10 | 5/10 | 10/10 |
+| Onsen | outside v1 | outside v1 | 3/10 | 10/10 |
+| Skyscrapers | 5/10 | 10/10 | 6/10 | 10/10 |
+| Yajilin | 7/10 | 10/10 | 5/10 | 10/10 |
+
+| Full suite | Phase 5 | Phase 6 | Timeout delta | Other failures |
+|---|---:|---:|---:|---:|
+| v1 wide | 481/510, 29 timeouts | 493/510, 17 timeouts | -12 | 0 |
+| v2 wide | 544/600, 56 timeouts | 577/600, 23 timeouts | -33 | 0 |
+| Frozen | 1,340/1,340 | 1,340/1,340 | 0 | 0 |
+
+The required original and logic-generator runners pass 67/67 and 60/60
+test files. The separate space runner passes 6/6 files and manifest checks.
+The full frozen rerun also passes all 1,340 trials.
+
+The full runs used four workers sequentially on the four-core host, starting
+at load average 0.64. `validation_phase6_20261231/` preserves environment,
+five-second load samples, run times, test logs and seed-level comparisons.
+One-minute load ranged 0.64–3.90 during v1 and 3.75–4.99 during v2.
+No development benchmark ran alongside the full measurements.
+
+Every changed solver's wide task passes all applicable seeds. V1 includes
+borderline timing variation on unchanged solvers. Nanro exchanged one pass
+and one timeout, leaving its total unchanged. Slitherlink lost one prior
+pass, which moved from 4020.4 to 4024.7 ms. The measured v1 total therefore
+increases by 12 while the five changed v1 tasks gain 13. The full result
+retains this timing loss. V2 changes exactly the six improved task groups.
+
+### Space audit and suite
+
+`SPACE_AUDIT.md` audits all seven old generators. All seven vary serialized
+instances over the twenty frozen seeds, and none has duplicate generator
+function definitions. Pentomino has only four transformed full tilings and
+shares its old constructor with its solver. Tangram varies only starting
+scatter around one square target and one stored answer.
+
+The independent `space/` suite covers Huarong Dao, Pentomino, Pyraminx,
+Rubik's Clock, Rubik's Cube and Square-1 with ten fixed new seeds each.
+Manifest SHA-256 is
+`6488815cc4a1ad4a186592dddfe83ba6249a1db7022c5dfb270d184db5d1b48d`.
+Its two-worker run passes 60/60 with no generation failures, timeouts or other
+failures. Generators never call or filter by the tested solver. Original
+space solvers, verifiers and budgets are reused unchanged.
+
+Tangram is explicitly excluded because the unchanged target contract accepts
+only its square silhouette. Construction limits, reachable-state sampling
+biases and the fixed-tip Pyraminx model are documented in the space audit
+and `space/README.md`. Cube and Pyraminx change sampling distributions within
+models already broadly exercised by their old generators.
+
+### Remaining timeout groups and limits
+
+- V1 has 17 timeouts across 11 tasks. Nanro 3, Nurikabe 3, Numberlink 2,
+  Slitherlink 2, and one each in Balance Loop, Battleship, Choco Banana,
+  Fillomino, Gokigen, Magnets and Yin Yang.
+- V2 has 23 timeouts across 12 tasks. Stostone 4, Numberlink 3, Nuribou 3,
+  Balance Loop 2, Magnets 2, Slitherlink 2, Statue Park 2, and one each in
+  Fillomino, LITS, Nanro, Nurikabe and Tren.
+- Doppelblock and Skyscrapers enumerate full line permutations, whose table
+  size grows factorially. Validation covers the existing board sizes through
+  9x9. This design has memory and construction costs on substantially larger
+  boards.
+- Onsen and Yajilin still have exponential search in the worst case.
+  Propagation and small exhaustive checks establish sound local deductions,
+  while the declared samples provide the measured coverage.
+- No wide constructor claims exhaustive or uniform coverage of arbitrary
+  puzzles. The old logic limitations and new space limits remain documented.
+
+Current full wide records are `results_v1_phase6_20261231/` and
+`results_v2_phase6_20261231/`. The new frozen record is
+`atlas/results/frozen_phase6_20261231/`. Phase 5 `results_v1_clean/` and
+`results_v2_clean/` remain byte-identical historical baseline records.

@@ -1,0 +1,30 @@
+{
+  "split": "frozen",
+  "generated_at": "2026-12-31T07:49:36.791Z",
+  "tasks": [
+    {
+      "id": "doppelblock",
+      "name": "Doppelblock",
+      "group": "logic",
+      "trials": 20,
+      "passed": 20,
+      "pass_rate": 1,
+      "solve_mean_ms": 23.116647300000004,
+      "solve_max_ms": 27.23003,
+      "failures": {}
+    },
+    {
+      "id": "skyscrapers",
+      "name": "Skyscrapers",
+      "group": "logic",
+      "trials": 20,
+      "passed": 20,
+      "pass_rate": 1,
+      "solve_mean_ms": 21.951014049999998,
+      "solve_max_ms": 24.246448,
+      "failures": {}
+    }
+  ],
+  "total_passed": 40,
+  "total_trials": 40
+}

@@ -1,0 +1,30 @@
+{
+  "split": "frozen",
+  "generated_at": "2026-12-31T07:48:01.944Z",
+  "tasks": [
+    {
+      "id": "haisu",
+      "name": "Haisu",
+      "group": "logic",
+      "trials": 20,
+      "passed": 20,
+      "pass_rate": 1,
+      "solve_mean_ms": 27.691275449999996,
+      "solve_max_ms": 36.002837,
+      "failures": {}
+    },
+    {
+      "id": "haisuslow",
+      "name": "Haisu Slow",
+      "group": "logic",
+      "trials": 20,
+      "passed": 20,
+      "pass_rate": 1,
+      "solve_mean_ms": 29.331160899999997,
+      "solve_max_ms": 39.722759,
+      "failures": {}
+    }
+  ],
+  "total_passed": 40,
+  "total_trials": 40
+}

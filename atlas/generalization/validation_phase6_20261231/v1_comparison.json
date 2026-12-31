@@ -1,0 +1,87 @@
+{
+  "baseline": "./atlas/generalization/results_v1_clean",
+  "current": "./atlas/generalization/results_v1_phase6_20261231",
+  "changes": [
+    {
+      "id": "doppelblock",
+      "before": 8,
+      "after": 10,
+      "gained": [
+        1375672952,
+        1570112540
+      ],
+      "lost": []
+    },
+    {
+      "id": "haisu",
+      "before": 9,
+      "after": 10,
+      "gained": [
+        729268721
+      ],
+      "lost": []
+    },
+    {
+      "id": "haisuslow",
+      "before": 8,
+      "after": 10,
+      "gained": [
+        623697194,
+        1439485129
+      ],
+      "lost": []
+    },
+    {
+      "id": "nanro",
+      "before": 7,
+      "after": 7,
+      "gained": [
+        969109768
+      ],
+      "lost": [
+        {
+          "seed": 1582565129,
+          "baseline_solve_ms": 3471.286209,
+          "current_solve_ms": 3526.718548
+        }
+      ]
+    },
+    {
+      "id": "skyscrapers",
+      "before": 5,
+      "after": 10,
+      "gained": [
+        405952022,
+        592644752,
+        707573581,
+        710680960,
+        1917124279
+      ],
+      "lost": []
+    },
+    {
+      "id": "slitherlink",
+      "before": 9,
+      "after": 8,
+      "gained": [],
+      "lost": [
+        {
+          "seed": 1241991326,
+          "baseline_solve_ms": 4020.393638,
+          "current_solve_ms": 4024.711551
+        }
+      ]
+    },
+    {
+      "id": "yajilin",
+      "before": 7,
+      "after": 10,
+      "gained": [
+        71131530,
+        565139292,
+        2113987456
+      ],
+      "lost": []
+    }
+  ]
+}

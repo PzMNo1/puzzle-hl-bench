@@ -1,0 +1,27 @@
+{
+  "suite": "atlas-generalization-v2",
+  "manifest_sha256": "c4bb543962dfb375b580a23317c394cfabdb837cfded9d4eb4b69c537fc45e94",
+  "generated_at": "2026-12-31T07:46:28.896Z",
+  "tasks": [
+    {
+      "id": "onsen",
+      "name": "Onsen",
+      "group": "logic",
+      "trials": 10,
+      "passed": 10,
+      "pass_rate": 1,
+      "timeouts": 0,
+      "generation_timeouts": 0,
+      "other_failures": 0,
+      "generated_failures": 0,
+      "solve_mean_ms": 97.0658879,
+      "solve_max_ms": 179.526527,
+      "failures": {}
+    }
+  ],
+  "total_passed": 10,
+  "total_trials": 10,
+  "total_timeouts": 0,
+  "total_generation_timeouts": 0,
+  "total_other_failures": 0
+}

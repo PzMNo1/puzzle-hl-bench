@@ -1,0 +1,19 @@
+{
+  "split": "frozen",
+  "generated_at": "2026-12-31T07:46:59.806Z",
+  "tasks": [
+    {
+      "id": "onsen",
+      "name": "Onsen",
+      "group": "logic",
+      "trials": 20,
+      "passed": 20,
+      "pass_rate": 1,
+      "solve_mean_ms": 46.7350894,
+      "solve_max_ms": 52.68344,
+      "failures": {}
+    }
+  ],
+  "total_passed": 20,
+  "total_trials": 20
+}

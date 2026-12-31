@@ -1,0 +1,42 @@
+{
+  "suite": "atlas-generalization-v1",
+  "manifest_sha256": "8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b",
+  "generated_at": "2026-12-31T07:49:31.190Z",
+  "tasks": [
+    {
+      "id": "doppelblock",
+      "name": "Doppelblock",
+      "group": "logic",
+      "trials": 10,
+      "passed": 10,
+      "pass_rate": 1,
+      "timeouts": 0,
+      "generation_timeouts": 0,
+      "other_failures": 0,
+      "generated_failures": 0,
+      "solve_mean_ms": 42.69037329999999,
+      "solve_max_ms": 110.965313,
+      "failures": {}
+    },
+    {
+      "id": "skyscrapers",
+      "name": "Skyscrapers",
+      "group": "logic",
+      "trials": 10,
+      "passed": 10,
+      "pass_rate": 1,
+      "timeouts": 0,
+      "generation_timeouts": 0,
+      "other_failures": 0,
+      "generated_failures": 0,
+      "solve_mean_ms": 158.3738146,
+      "solve_max_ms": 535.291484,
+      "failures": {}
+    }
+  ],
+  "total_passed": 20,
+  "total_trials": 20,
+  "total_timeouts": 0,
+  "total_generation_timeouts": 0,
+  "total_other_failures": 0
+}

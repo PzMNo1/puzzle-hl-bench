@@ -1,0 +1,127 @@
+{
+  "version": "atlas-space-generalization-v1",
+  "protocol": "Separate space generalization suite. Each included task has 10 fixed seeds. Generators construct reachable states or tilings without calling the tested solver or filtering on solver outcomes. The unchanged independent Atlas verifier decides success. Solver and timeout budgets are inherited from the frozen modules.",
+  "seed_count": 10,
+  "not_included": [
+    {
+      "id": "tangram",
+      "reason": "The unchanged verifier and solver accept only the fixed square target. Starting scatter does not change the task to solve. A broader silhouette contract requires separate verifier and solver work."
+    }
+  ],
+  "tasks": {
+    "huarongdao": {
+      "id": "huarongdao",
+      "name": "Number Huarong Dao",
+      "group": "space",
+      "seeds": [
+        469508307,
+        1716496358,
+        669296098,
+        1787924848,
+        2026155295,
+        9600098,
+        1444265001,
+        1848606822,
+        867308993,
+        1747694714
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/space/puzzles/huarongdao.js"
+    },
+    "pentomino": {
+      "id": "pentomino",
+      "name": "Pentomino",
+      "group": "space",
+      "seeds": [
+        129182856,
+        886995180,
+        1243749111,
+        1312412642,
+        173713902,
+        324691172,
+        1662564288,
+        1137132426,
+        750740798,
+        150257445
+      ],
+      "timeout_ms": 12000,
+      "generator": "generalization/space/puzzles/pentomino.js"
+    },
+    "pyraminx": {
+      "id": "pyraminx",
+      "name": "Pyraminx",
+      "group": "space",
+      "seeds": [
+        734918063,
+        490276905,
+        751186641,
+        1085060383,
+        1357782963,
+        1050558015,
+        326437283,
+        1284813144,
+        443969130,
+        215265397
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/space/puzzles/pyraminx.js"
+    },
+    "rubiksclock": {
+      "id": "rubiksclock",
+      "name": "Rubik's Clock",
+      "group": "space",
+      "seeds": [
+        1584369195,
+        40666564,
+        2081242447,
+        1695789448,
+        873552752,
+        1467052183,
+        1188112833,
+        1312733885,
+        884957731,
+        1630475161
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/space/puzzles/rubiksclock.js"
+    },
+    "rubikscube": {
+      "id": "rubikscube",
+      "name": "Rubik's Cube (3x3)",
+      "group": "space",
+      "seeds": [
+        2030644438,
+        1940268120,
+        1755404295,
+        120960846,
+        1851073756,
+        1955290567,
+        311534548,
+        197086188,
+        567586581,
+        1811479200
+      ],
+      "timeout_ms": 20000,
+      "generator": "generalization/space/puzzles/rubikscube.js"
+    },
+    "square1full": {
+      "id": "square1full",
+      "name": "Square-1 (full solve)",
+      "group": "space",
+      "seeds": [
+        937607105,
+        1103028221,
+        663566749,
+        47562069,
+        1157567578,
+        1381873099,
+        452031141,
+        737936518,
+        1754301887,
+        1143525567
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/space/puzzles/square1full.js"
+    }
+  }
+}

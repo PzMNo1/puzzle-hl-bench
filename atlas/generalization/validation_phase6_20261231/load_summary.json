@@ -1,0 +1,36 @@
+{
+  "phases": [
+    {
+      "phase": "v1",
+      "started_at": "2026-12-31T15:51:40+08:00",
+      "ended_at": "2026-12-31T15:52:50+08:00",
+      "duration_seconds": 70.0,
+      "load_1min_min": 0.64,
+      "load_1min_max": 3.9
+    },
+    {
+      "phase": "v2",
+      "started_at": "2026-12-31T15:52:50+08:00",
+      "ended_at": "2026-12-31T15:54:19+08:00",
+      "duration_seconds": 89.0,
+      "load_1min_min": 3.75,
+      "load_1min_max": 4.99
+    },
+    {
+      "phase": "frozen",
+      "started_at": "2026-12-31T15:54:19+08:00",
+      "ended_at": "2026-12-31T15:55:09+08:00",
+      "duration_seconds": 50.0,
+      "load_1min_min": 4.83,
+      "load_1min_max": 5.78
+    },
+    {
+      "phase": "tests",
+      "started_at": "2026-12-31T15:55:09+08:00",
+      "ended_at": "2026-12-31T15:55:40+08:00",
+      "duration_seconds": 31.0,
+      "load_1min_min": 4.23,
+      "load_1min_max": 6.11
+    }
+  ]
+}

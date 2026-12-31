@@ -6,6 +6,26 @@
 **Code size & replacement review:** https://www.paomian233.com/puzzlehl-56c7d81e/atlas-code.html  
 **Pilot (Nonogram + Skewb, interactive):** https://www.paomian233.com/puzzlehl-56c7d81e/
 
+> **2026-12-31 Phase 6 update — solver search and space generalization.**
+> Six vendored solver searches changed in this repository only. Full
+> four-worker runs pass v1 **493/510**, with timeouts **29 → 17**, and v2
+> **577/600**, with timeouts **56 → 23**. Both have zero correctness failures.
+> Every changed task passes all applicable wide seeds. V1 retains one net
+> timing loss on unchanged code. The fresh frozen rerun is **1,340/1,340**.
+> Independent verifiers, rules, historical generators/manifests and all
+> timeout/solution budgets are unchanged. A separate raw-output check verifies
+> all **1,558 returned answers across 230 trials** for the changed solvers.
+> The seven-task space audit adds an independent six-task wide suite with
+> **60/60** passes, a separate manifest, generator tests and documented
+> construction limits. Tangram is excluded by the unchanged square-only
+> contract. No live main-site file was touched and nothing was pushed.
+> Current raw logic results are `generalization/results_v1_phase6_20261231/`
+> and `generalization/results_v2_phase6_20261231/`, frozen results are
+> `results/frozen_phase6_20261231/`, and space results are
+> `generalization/space/results_v1/`. Details and remaining timeout groups
+> are in `generalization/README.md`, `generalization/AUDIT.md` and
+> `generalization/SPACE_AUDIT.md`.
+
 > **2026-12-31 update — main-site integration.** The main site now uses these
 > solvers. The logic-solver issues listed below were fixed in the main site and
 > in the copies under `vendor/site-logic/js/` (12 solver files, 13 fixes), with
@@ -94,8 +114,8 @@ Nonogram, which is the pilot) and **7 space puzzles** (all space puzzles except
 Skewb, the pilot). Every task has a deterministic generator, an independent
 verifier, a solver adapter and its own Node test; frozen seeds are 20 per task.
 
-The main PzMCiphertool site was **not modified by the Atlas-side phases
-themselves**. Its logic solvers are copied into `vendor/site-logic/js/` and
+Phase 6 changed only this benchmark repository. The main PzMCiphertool site
+was **not modified by the Atlas-side phases themselves**. Its logic solvers are copied into `vendor/site-logic/js/` and
 run headlessly here. The fixes were later synced to the live main site:
 Phase 2 fixes, the five Phase 3 solver files (version 20261231-04), and the
 Phase 4 Ncells fix (latest version 20261231-05, PR #110). See the update
@@ -115,8 +135,9 @@ blocks above.
 - **Frozen seeds:** `node make_seeds.js` writes `seeds.json` (20 SHA-256-derived
   seeds per task) and `SEEDS.sha256`. The historical pre-fix evaluation is in
   `results/frozen/`; the Phase 2 rerun is in `results/frozen_postfix/`; the
-  Phase 3 rerun is in `results/frozen_phase3/`; the latest frozen rerun is in
-  `results/frozen_phase4/` (unchanged since Phase 4; not re-run in Phase 5).
+  Phase 3 rerun is in `results/frozen_phase3/` and Phase 4 in
+  `results/frozen_phase4/`. The latest rerun is in
+  `results/frozen_phase6_20261231/`.
 - **Trial isolation:** `harness.js` spawns one Node child per (task, seed);
   the parent enforces `timeout_ms` and records timeout/crash as failure.
 - **Budgets:** per-task `timeoutMs` (default 10 s; Cube 20 s). Some site
@@ -132,16 +153,15 @@ blocks above.
   (`results/frozen_postfix/`).
 - **Phase 3 frozen rerun: 1,340 / 1,340** across the same 67 tasks
   (`results/frozen_phase3/`).
-- **Latest frozen rerun (Phase 4, unchanged since): 1,340 / 1,340** across the
-  same 67 tasks (`results/frozen_phase4/`). The Ncells solver rewrite did not
-  regress the frozen suite; Phase 5 changed no solver code and did not re-run
-  it.
+- **Latest frozen rerun (Phase 6) is 1,340 / 1,340** across the same 67 tasks
+  (`results/frozen_phase6_20261231/`). Phase 4 `frozen_phase4/` remains preserved.
 - Frozen manifest: `seeds.json` (67 tasks × 20 seeds = 1,340), SHA-256
   `6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6`
   (`SEEDS.sha256`).
 - Raw trial records: historical `results/frozen/`, Phase 2
-  `results/frozen_postfix/`, Phase 3 `results/frozen_phase3/`, latest Phase 4
-  `results/frozen_phase4/`; aggregates are `summary.json` in each. Public
+  `results/frozen_postfix/`, Phase 3 `results/frozen_phase3/`, Phase 4
+  `results/frozen_phase4/` and latest Phase 6
+  `results/frozen_phase6_20261231/`. Aggregates are `summary.json` in each. Public
   table: `/atlas.html`.
 - **Read this with the difficulty caveat:** the generators intentionally keep
   instances in the range where the original site solvers are reliable (size,
@@ -153,9 +173,9 @@ blocks above.
   checkerboard forms, Cave 7×7 hangs, and more (see module notes). The separate
   wide suite (`../generalization/`) exists to measure this gap: Phase 1
   pre-fix was 364/510, Phase 2 was 433/510, Phase 3 v1 was 471/510, and Phase 4
-  v1 was 465/510 (load-contended). The current Phase 5 clean rerun is v1
-  481/510 (29 timeouts) and v2 544/600 (56 timeouts), both with zero
-  correctness failures and Ncells 10/10.
+  v1 was 465/510 (load-contended). The Phase 5 baseline was v1 481/510
+  and v2 544/600. Current Phase 6 results are v1 493/510 (17 timeouts)
+  and v2 577/600 (23 timeouts), both with zero correctness failures.
 
 ## Solver provenance and findings
 
@@ -172,8 +192,9 @@ resulting bug reports:
   above):
 - **Chocona**: site search prematurely rejects some solid 2×2 blocks; the
   generator uses bar-based solutions. (Verifier accepts all valid rectangles.)
-- **Doppelblock**: site solver can check a sum too early with prefilled black
-  cells; the generator gives only numeric givens.
+- **Doppelblock** had premature sum checks with prefilled black cells.
+  Phase 6 fixes the vendored search. The frozen generator remains restricted
+  to numeric givens.
 - **Easy As**: prefilled letters trigger an undefined
   `checkIncrementalValidity` in the site solver; the generator uses edge clues.
 - **Yin Yang**: the site solver can miss monochrome squares over two fixed
@@ -223,7 +244,9 @@ Main-site bugs found (main site left untouched):
 
 ## Code size and replacement review
 
-Final measured sizes (UTF-8 source bytes on disk, uncompressed; generated
+The byte counts below predate Phase 6 and were not recomputed in this pass.
+
+Historical measured sizes (UTF-8 source bytes on disk, uncompressed; generated
 `site/assets/atlas.json` carries the same numbers):
 
 | Atlas component | Bytes |
@@ -274,8 +297,8 @@ site measurements in `code-size-main-site.json`.
 cd atlas
 npm test                              # all task tests (or: node tests/<id>.test.js)
 node make_seeds.js                    # generates seeds.json + SEEDS.sha256
-node harness.js --split frozen --jobs 4 --outdir results/frozen_phase4  # latest frozen run (unchanged since Phase 4)
-# Historical records are results/frozen/, results/frozen_postfix/ and results/frozen_phase3/; do not overwrite them.
+node harness.js --split frozen --jobs 4 --outdir results/frozen_phase6_20261231  # recorded Phase 6 command
+# Use a fresh output directory for a new run. Preserve every historical result directory.
 # Wide-suite current (Phase 5) commands are in ../generalization/README.md.
 npm run build:site                    # writes ../site/assets/atlas.json
 npm run measure:main                  # re-measure the main site (optional)
@@ -293,10 +316,14 @@ not the frozen result.
 - `vendor/site-logic/js/` — vendored main-site logic solvers (with the fixes noted above).
 - `vendor/rubik-solver/` — MIT `rubik-solver` 0.1.2 CJS bundle + license.
 - `harness.js`, `run_trial.js`, `make_seeds.js`, `SPEC.md`.
-- `seeds.json`, `SEEDS.sha256`, `results/frozen/`, `results/frozen_postfix/`,
-  `results/frozen_phase3/`, `results/frozen_phase4/`.
-- `../generalization/results_v1_clean/`, `results_v2_clean/` — current wide
-  results; `results_*_phase4/` are the preserved load-contended records.
+- `seeds.json`, `SEEDS.sha256`, historical `results/frozen*/` and current
+  `results/frozen_phase6_20261231/`.
+- `generalization/results_v1_phase6_20261231/`, `results_v2_phase6_20261231/`
+  hold the current wide results. `results_v1_clean/`, `results_v2_clean/` and
+  older records remain preserved.
+- `generalization/space/` holds the independent six-task space suite.
+- `generalization/validation_phase6_20261231/` records full-run logs, host
+  load, seed comparisons and raw-output verification.
 - `../generalization/` — separate wide suite (v1 51 tasks and v2 all 60), with
   its own manifests and results.
 - `scripts/` — site data builder, main-site code size measurement.
@@ -312,16 +339,20 @@ not the frozen result.
 - Phase 2 fixed correctness defects in seven solvers. Phase 3 reduced the v1
   wide timeouts from 77 to 39 (471/510 passes) and added v2. Phase 4 fixed the
   Ncells completeness bug. Phase 5 re-ran both suites without unrelated host
-  load: v1 **481/510 (29 timeouts)** and v2 **544/600 (56 timeouts)**, both with
-  zero correctness failures; the Phase 4 load-contended totals (465/510,
-  530/600) remain historical. Remaining timeout groups such as Onsen,
-  Haisu/HaisuSlow, Doppelblock, Skyscrapers, Stostone and Yajilin need further
-  solver work, not larger timeout budgets.
+  load: v1 **481/510 (29 timeouts)** and v2 **544/600 (56 timeouts)**. Phase 6 improves
+  these to **493/510 (17 timeouts)** and **577/600 (23 timeouts)**, with zero
+  correctness failures. Onsen, both Haisu variants, Doppelblock, Skyscrapers
+  and Yajilin pass all applicable wide seeds. Remaining groups include
+  Stostone, Numberlink, Nuribou, Nanro and Nurikabe. The Phase 4 and Phase 5
+  records remain preserved.
 - Logic tasks run vendored site solvers. The Phase 2, Phase 3 and Phase 4
   solver changes are recorded in the update blocks above; all were synced to
   the main site (latest version 20261231-05, PR #110).
-- Space: Cube uses a vendored third-party MIT solver (attribution in
-  `../THIRD_PARTY_NOTICES.md`); Square-1 is a full solve but not
-  step-optimal; Tangram only uses the square template.
+- Space has a new independent six-task, 60-trial suite under
+  `generalization/space/`, with unchanged solvers and verifiers. It passes
+  60/60. Reachable-state sampling and construction limits are documented in
+  `generalization/SPACE_AUDIT.md`. Tangram remains excluded from widening
+  because of its square-only target contract. Cube retains its vendored MIT
+  solver and Square-1 solutions retain their existing move quality.
 - Not Weng's official benchmark; results are not comparable to the community
   solved-JEPA controllers.

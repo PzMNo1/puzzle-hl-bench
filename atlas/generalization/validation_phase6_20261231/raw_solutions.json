@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-12-31T07:51:39.958Z",
+  "results": [
+    {
+      "suite": "frozen",
+      "id": "doppelblock",
+      "trials": 20,
+      "solutions_checked": 26,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 20.776818999999996
+    },
+    {
+      "suite": "frozen",
+      "id": "haisu",
+      "trials": 20,
+      "solutions_checked": 74,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.671309999999991
+    },
+    {
+      "suite": "frozen",
+      "id": "haisuslow",
+      "trials": 20,
+      "solutions_checked": 81,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.225252999999981
+    },
+    {
+      "suite": "frozen",
+      "id": "onsen",
+      "trials": 20,
+      "solutions_checked": 400,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 16.42798399999998
+    },
+    {
+      "suite": "frozen",
+      "id": "skyscrapers",
+      "trials": 20,
+      "solutions_checked": 22,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 1.4603179999999725
+    },
+    {
+      "suite": "frozen",
+      "id": "yajilin",
+      "trials": 20,
+      "solutions_checked": 33,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 3.422684000000004
+    },
+    {
+      "suite": "v1",
+      "id": "doppelblock",
+      "trials": 10,
+      "solutions_checked": 42,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 86.72105100000005
+    },
+    {
+      "suite": "v1",
+      "id": "haisu",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 5.987281000000053
+    },
+    {
+      "suite": "v1",
+      "id": "haisuslow",
+      "trials": 10,
+      "solutions_checked": 48,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 9.746037000000001
+    },
+    {
+      "suite": "v1",
+      "id": "skyscrapers",
+      "trials": 10,
+      "solutions_checked": 125,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 462.51371399999994
+    },
+    {
+      "suite": "v1",
+      "id": "yajilin",
+      "trials": 10,
+      "solutions_checked": 86,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 25.582692999999836
+    },
+    {
+      "suite": "v2",
+      "id": "doppelblock",
+      "trials": 10,
+      "solutions_checked": 60,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 97.71554100000003
+    },
+    {
+      "suite": "v2",
+      "id": "haisu",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 75.56153799999993
+    },
+    {
+      "suite": "v2",
+      "id": "haisuslow",
+      "trials": 10,
+      "solutions_checked": 50,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 10.298526999999922
+    },
+    {
+      "suite": "v2",
+      "id": "onsen",
+      "trials": 10,
+      "solutions_checked": 149,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 157.44235600000002
+    },
+    {
+      "suite": "v2",
+      "id": "skyscrapers",
+      "trials": 10,
+      "solutions_checked": 135,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 496.38457400000016
+    },
+    {
+      "suite": "v2",
+      "id": "yajilin",
+      "trials": 10,
+      "solutions_checked": 127,
+      "invalid_solutions": 0,
+      "timeouts": 0,
+      "max_solve_ms": 15.354800000000068
+    }
+  ],
+  "total_trials": 230,
+  "total_solutions_checked": 1558,
+  "total_invalid_solutions": 0
+}

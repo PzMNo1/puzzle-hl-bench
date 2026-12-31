@@ -1,0 +1,10 @@
+{
+  "baseline_commit": "24db30d296577b8f18184d86a750bb498bf453aa",
+  "protected_tracked_files_checked": 848,
+  "changed_protected_files": [],
+  "manifest_sha256": {
+    "atlas/generalization/seeds.json": "8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b",
+    "atlas/generalization/seeds_v2.json": "c4bb543962dfb375b580a23317c394cfabdb837cfded9d4eb4b69c537fc45e94",
+    "atlas/seeds.json": "6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6"
+  }
+}

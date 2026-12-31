@@ -1,24 +1,18 @@
-# Puzzle HL Atlas — logic generalization suite
+# Puzzle HL Atlas — logic and space generalization suites
 
-> **Status: Phase 5 (current) — clean-host rerun.** This is an independent
-> suite for the 60 logic puzzles. It does **not** replace the old 20-seed frozen
-> manifest or its results. Phase 5 changed no code; it re-ran both suites with
-> no unrelated host load (load average about 0.93 before the run; four workers
-> during it). Current results are v1 **481/510** (29 timeouts, 0 other) and v2
-> **544/600** (56 timeouts, 0 other), both with Ncells 10/10; frozen remains
-> 1,340/1,340. Phase 4 had fixed the Ncells solver completeness bug exposed by
-> v2; no verifier, rule or budget was changed in any phase. The v1/v2 manifests
-> and all historical results are preserved. Current raw results are in
-> `generalization/results_v1_clean/` and `generalization/results_v2_clean/`;
-> Phase 4 load-contended results are in `results_v1_phase4/` and
-> `results_v2_phase4/`; Phase 1–3 histories remain in `results/`,
-> `results_postfix/`, `results_v1_phase3/`, `results_v2/`, and the frozen runs
-> in `atlas/results/frozen*/`.
+> **Phase 6 is current.** Six vendored logic solver searches were improved
+> with unchanged independent verifiers, rules, budgets and historical
+> manifests. Full four-worker runs pass v1 **493/510** with **17 timeouts**
+> and v2 **577/600** with **23 timeouts**, zero other failures. The frozen
+> rerun passes **1,340/1,340**. The new separate space suite covers six tasks
+> with ten new seeds each and passes **60/60**. Tangram is explicitly
+> excluded by its unchanged square-only contract. See `SPACE_AUDIT.md` and
+> `space/README.md`. Phase 5 clean results and all older records are preserved.
 
 The old Atlas is a regression suite: its generators restrict sizes, clue
 densities and solution geometry around the abilities of the current site
 solvers. The 60 logic tasks still score 1,200/1,200 on that suite. This
-directory adds two versions of a deliberately wider suite to measure
+directory adds two logic versions and a separate space suite to measure
 generalization and failure honestly. Phase 1 measured the solvers as they
 were; Phase 2 fixed the correctness defects exposed by the 51-task suite;
 Phase 3 added the remaining nine tasks in v2 and reduced the remaining
@@ -27,23 +21,27 @@ removed the existing Ncells timeouts.
 
 | Suite | Manifest | Trials | Passed | Timeouts | Other |
 |---|---|---:|---:|---:|---:|
-| v1, same historical seed set | `atlas-generalization-v1` | 510 | 481 | 29 | 0 |
-| v2, all 60 logic tasks | `atlas-generalization-v2` | 600 | 544 | 56 | 0 |
+| v1, same historical seed set | `atlas-generalization-v1` | 510 | 493 | 17 | 0 |
+| v2, all 60 logic tasks | `atlas-generalization-v2` | 600 | 577 | 23 | 0 |
+| Space, 6 feasible tasks | `atlas-space-generalization-v1` | 60 | 60 | 0 | 0 |
 | Frozen, 67 tasks × 20 | `atlas/seeds.json` | 1,340 | 1,340 | 0 | 0 |
 
 The Phase 4 v1/v2 full reruns were made while unrelated jobs loaded the shared
 4-core host (load average roughly 7–14); those totals were 465/510 and 530/600.
-Phase 5 re-measured both suites without unrelated host load and is the current
-baseline: 481/510 and 544/600, both with zero correctness failures. Historical
-Phase 3 results remain 471/510 and 534/600 (the latter with 2 Ncells false
-no-solutions, fixed in Phase 4).
+Phase 5 re-measured both suites without unrelated host load and supplies the
+before-change baseline, 481/510 and 544/600. Phase 6 improves those measured
+totals by 12 and 33 passes respectively. Both current suites have zero
+correctness failures. V1 includes timing variation on unchanged Nanro and
+Slitherlink seeds, detailed below. Historical Phase 3 results remain 471/510
+and 534/600, with two Ncells false no-solutions in the latter fixed in Phase 4.
 
 - **V1 suite (same-seed comparison):** 51 logic tasks, 10 fixed seeds each →
   **510 trials**. Manifest `generalization/seeds.json`, version
   `atlas-generalization-v1`, SHA-256 `8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b`
   (`generalization/SEEDS.sha256`), unchanged. Current v1 results are
-  `generalization/results_v1_clean/` (481/510, 29 timeouts, 0
-  invalid/no-solution; Ncells 10/10). Phase 4 load-contended results are
+  `generalization/results_v1_phase6_20261231/` (493/510, 17 timeouts, zero
+  other failures). Phase 5 `results_v1_clean/` preserves the 481/510 baseline.
+  Phase 4 load-contended results are
   `results_v1_phase4/` (465/510, 45 timeouts); historical Phase 3 results are
   `results_v1_phase3/` (471/510, 39 timeouts), Phase 2 post-fix results
   `results_postfix/` (433/510), and Phase 1 pre-fix results `results/`
@@ -52,16 +50,18 @@ no-solutions, fixed in Phase 4).
   each → **600 trials**. Manifest `generalization/seeds_v2.json`, version
   `atlas-generalization-v2`, SHA-256 `c4bb543962dfb375b580a23317c394cfabdb837cfded9d4eb4b69c537fc45e94`
   (`generalization/SEEDS_v2.sha256`). Current raw results are
-  `generalization/results_v2_clean/` (544/600, 56 timeouts, 0 other failures;
-  Ncells 10/10). Phase 4 load-contended results are
+  `generalization/results_v2_phase6_20261231/` (577/600, 23 timeouts, zero
+  other failures). Phase 5 `results_v2_clean/` preserves the 544/600 baseline.
+  Phase 4 load-contended results are
   `results_v2_phase4/` (530/600, 70 timeouts); historical Phase 3 raw results
   are `results_v2/` (534/600, 64 timeouts, 2 Ncells false no-solutions). The
   v2 all-60 suite now has zero correctness failures.
 - **Generator audit:** [`AUDIT.md`](AUDIT.md) covers all 60 old generators,
   including the 19 that return one seed-invariant instance and the 4 files
   whose duplicate `generated()` definitions shadow the larger attempt.
-- **Frozen results:** latest frozen run at `atlas/results/frozen_phase4/`
-  (1,340/1,340; not re-run in Phase 5 because no solver changed since Phase 4);
+  `SPACE_AUDIT.md` covers all seven old space generators.
+- **Frozen results:** latest frozen run at `atlas/results/frozen_phase6_20261231/`
+  (1,340/1,340). Phase 4 `frozen_phase4/` and all earlier records are preserved;
   historical Phase 3 `frozen_phase3/`, Phase 2 `frozen_postfix/` and Phase 1
   pre-fix `frozen/` are also 1,340/1,340. The frozen manifest (`atlas/seeds.json`)
   is unchanged.
@@ -69,7 +69,93 @@ no-solutions, fixed in Phase 4).
   files and the Phase 4 Ncells fix were synced to the live main site (version
   `20261231-05`, PR #110). The Atlas repository remains the source copy.
 
-## Phase 5 (current): clean-host rerun
+## Phase 6 solver improvements and space coverage
+
+Date 2026-12-31. Six vendored searches changed, with no timeout or solution
+budget increases. All original task modules, independent verifiers, wide
+logic generators and historical manifests are unchanged. Work stayed in
+this repository. The live main site was not touched or pushed to.
+
+| Task | Retained algorithm | v1 before → after | v2 before → after |
+|---|---|---:|---:|
+| Doppelblock | complete line candidates, crossing-support propagation, MRV | 8/10 → 10/10 | 4/10 → 10/10 |
+| Haisu | exact region-boundary edge counts, degree propagation, cycle/connectivity pruning | 9/10 → 10/10 | 4/10 → 10/10 |
+| Haisu Slow | same edge constraints for its identical rule contract | 8/10 → 10/10 | 5/10 → 10/10 |
+| Onsen | labeled cell configurations, exact room counts/crossings, connectivity, MRV | outside v1 | 3/10 → 10/10 |
+| Skyscrapers | shared line permutations, visibility filtering, crossing support, MRV | 5/10 → 10/10 | 6/10 → 10/10 |
+| Yajilin | shaded/loop domains, arrow count bounds, degree and connectivity propagation | 7/10 → 10/10 | 5/10 → 10/10 |
+
+Skyscrapers also rejects fully fixed boards whose visibility clues disagree,
+which the old search could accept. Doppelblock's complete lines correctly
+handle prefilled black cells. Yajilin has strict clue validation, with a
+regression for numeric-string coercion. No independent verifier changed.
+
+| Suite | Phase 5 before | Phase 6 after | Timeout delta | Other failures |
+|---|---:|---:|---:|---:|
+| v1, 51 × 10 | 481/510, 29 timeouts | **493/510, 17 timeouts** | **-12** | 0 |
+| v2, 60 × 10 | 544/600, 56 timeouts | **577/600, 23 timeouts** | **-33** | 0 |
+| Frozen, 67 × 20 | 1,340/1,340 | **1,340/1,340** | 0 | 0 |
+| New space, 6 × 10 | no prior wide suite | **60/60** | 0 | 0 |
+
+The logic and frozen runs used four workers, sequentially, starting at load
+average 0.64 on the four-core host. One-minute load samples ranged
+0.64–3.90 during v1 and 3.75–4.99 during v2. No other development benchmark
+ran at the same time. `validation_phase6_20261231/` records the environment,
+five-second host-load samples, phase times, commands and complete logs.
+
+All changed tasks pass every applicable fixed wide seed. V1 gains 13 passes
+on those changed tasks, with one net timing loss on unchanged code. Nanro
+exchanges a pass and a timeout, retaining 7/10. Slitherlink seed 1241991326
+changes from a 4020.4 ms pass to a 4024.7 ms timeout. Both outcomes are kept
+in the measured total. V2 improves exactly the six changed task groups and
+has no lost baseline passes. Seed-level comparisons also confirm identical
+instance hashes on all 1,110 wide trials.
+
+The six task tests cover formerly failing seeds, raw returned solutions,
+small-board exhaustive comparisons and impossible clue/given combinations.
+`check_raw_solutions.js` separately checks **1,558 raw solutions across 230
+frozen and wide trials**, with zero invalid answers or timeouts. The timed
+harness checks every answer returned by the original adapters as before.
+The required runners pass all 67 original task files and all 60 logic
+generator files. The six new space-generator files and manifest checks also
+pass. Complete test logs are stored with the validation records.
+
+The remaining v1 timeouts are Nanro 3, Nurikabe 3, Numberlink 2,
+Slitherlink 2, and one each in Balance Loop, Battleship, Choco Banana,
+Fillomino, Gokigen, Magnets and Yin Yang. The remaining v2 timeouts are
+Stostone 4, Numberlink 3, Nuribou 3, Balance Loop 2, Magnets 2,
+Slitherlink 2, Statue Park 2, and one each in Fillomino, LITS, Nanro,
+Nurikabe and Tren. They still need solver work within the existing limits.
+
+The new line-permutation tables grow factorially, with validation through
+9×9 boards. Onsen and Yajilin still have worst-case exponential search.
+The wide constructors keep their documented distribution limits.
+
+### Independent space suite
+
+All seven old space generators were audited for seed invariance, duplicate
+definitions, construction limits and solver-driven restrictions. All seven
+vary serialized instances over the twenty frozen seeds, with no duplicate
+generator definitions. Pentomino reduces to four full tilings and shares a
+construction routine with its solver. Tangram varies starting scatter around
+one target and one answer. The audit is in `SPACE_AUDIT.md`.
+
+The separate `space/` suite covers Huarong Dao, Pentomino, Pyraminx,
+Rubik's Clock, Rubik's Cube and Square-1. It has six independent generators,
+ten new fixed seeds each, inherited independent verifiers/solvers/budgets,
+and SHA-256
+`6488815cc4a1ad4a186592dddfe83ba6249a1db7022c5dfb270d184db5d1b48d`.
+Its two-worker run passes 60/60. Generator tests verify references,
+determinism, variation, absence of solver calls and manifest separation.
+
+Tangram is explicitly excluded because its unchanged verifier accepts only
+the square target. Cube and Pyraminx change walk distributions within their
+existing models. Huarong Dao adds 5×5, Pentomino adds independently built
+full tilings, Clock samples all eighteen move coefficients, and Square-1
+includes initially unaligned cuts. See `space/README.md` for reproduction,
+raw results, sampling biases and construction limits.
+
+## Phase 5 (historical): clean-host rerun
 
 Date: 2026-12-31. No solver, verifier, manifest or harness code changed. The
 v1 and v2 suites were re-run on the same 4-core host with no known unrelated
@@ -648,14 +734,19 @@ From `atlas/generalization/` (Node 18+; stdlib only, no npm dependencies):
 node make_seeds.js                    # regenerate v1 seeds.json + SEEDS.sha256
 node make_seeds_v2.js                 # regenerate v2 seeds_v2.json + SEEDS_v2.sha256
 node tests/run_all.js                 # generator tests, all 60 task files
-node harness.js --jobs 4 --outdir results_v1_clean              # v1, 51 x 10 (current)
-node harness.js --manifest seeds_v2.json --jobs 4 --outdir results_v2_clean  # v2, 60 x 10 (current)
+node harness.js --jobs 4 --outdir results_v1_phase6_20261231              # recorded v1 command
+node harness.js --manifest seeds_v2.json --jobs 4 --outdir results_v2_phase6_20261231  # recorded v2 command
+node ../harness.js --split frozen --jobs 4 --outdir ../results/frozen_phase6_20261231
+node check_raw_solutions.js validation_phase6_20261231/raw_solutions.json
+node space/tests/run_all.js           # six space generators and manifest
+# Use a fresh output directory for a new run. Recorded directories are preserved.
 ```
 
 The v1 and v2 manifests are separate; `--manifest` selects the seed manifest
-and the harness records its SHA-256 in every result file. Do not point a rerun
-at `results/`, `results_postfix/`, `results_v1_phase3/`, `results_v2/`, or
-`atlas/results/frozen*` unless you intend to replace those historical records.
+and the harness records its SHA-256 in every result file. Always use a fresh
+output directory. Preserve `results_v1_clean/`, `results_v2_clean/`, all
+`results_*_phase*/` directories, earlier result directories and all frozen
+records. The commands above identify the recorded runs.
 
 `node tests/run_all.js akari cave` runs selected task tests. The generator
 tests check three development seeds (101, 202, 303) for: generated solution
@@ -674,9 +765,15 @@ succeed — requiring that would reintroduce solver-based filtering.
 - `results/` — historical Phase 1 pre-fix raw per-trial JSON + summary (preserved).
 - `results_postfix/` — historical Phase 2 post-fix raw per-trial JSON + summary (preserved).
 - `results_v1_phase3/`, `results_v2/` — historical Phase 3 raw results.
-- `results_v1_clean/`, `results_v2_clean/` — current Phase 5 clean-host raw results.
+- `results_v1_phase6_20261231/`, `results_v2_phase6_20261231/` — current full wide results.
+- `validation_phase6_20261231/` — environment, timing, comparison and test records.
+- `check_raw_solutions.js` — complete raw-output validation for the six changed solvers.
+- `space/` — independent six-task space suite with manifest, generators, tests and raw results.
+- `SPACE_AUDIT.md` — all seven original space generators and widening limits.
+- `results_v1_clean/`, `results_v2_clean/` — preserved Phase 5 clean-host baseline.
 - `results_v1_phase4/`, `results_v2_phase4/` — historical Phase 4 load-contended raw results.
-- `../results/frozen/`, `../results/frozen_postfix/`, `../results/frozen_phase3/`, `../results/frozen_phase4/` — Phase 1, 2, 3 and 4 frozen runs.
+- `../results/frozen_phase6_20261231/` — current frozen rerun.
+- `../results/frozen/`, `../results/frozen_postfix/`, `../results/frozen_phase3/`, `../results/frozen_phase4/` — preserved earlier frozen runs.
 - `tests/_solver_regressions.js` — wide-suite regression checks for the Phase 2 and Phase 3 solver fixes.
 - `../vendor/site-logic/js/` — vendored site solvers with the Phase 2/3/4 fixes; the Phase 3 five files and Phase 4 Ncells fix were synced to the main site (version `20261231-05`, PR #110).
 - `AUDIT.md` — all 60 old logic generators, restrictions, and wide-suite status.

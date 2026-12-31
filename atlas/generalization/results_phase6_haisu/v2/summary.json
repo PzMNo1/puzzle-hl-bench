@@ -1,0 +1,42 @@
+{
+  "suite": "atlas-generalization-v2",
+  "manifest_sha256": "c4bb543962dfb375b580a23317c394cfabdb837cfded9d4eb4b69c537fc45e94",
+  "generated_at": "2026-12-31T07:47:58.558Z",
+  "tasks": [
+    {
+      "id": "haisu",
+      "name": "Haisu",
+      "group": "logic",
+      "trials": 10,
+      "passed": 10,
+      "pass_rate": 1,
+      "timeouts": 0,
+      "generation_timeouts": 0,
+      "other_failures": 0,
+      "generated_failures": 0,
+      "solve_mean_ms": 38.7149438,
+      "solve_max_ms": 99.481621,
+      "failures": {}
+    },
+    {
+      "id": "haisuslow",
+      "name": "Haisu Slow",
+      "group": "logic",
+      "trials": 10,
+      "passed": 10,
+      "pass_rate": 1,
+      "timeouts": 0,
+      "generation_timeouts": 0,
+      "other_failures": 0,
+      "generated_failures": 0,
+      "solve_mean_ms": 29.8893102,
+      "solve_max_ms": 38.499143,
+      "failures": {}
+    }
+  ],
+  "total_passed": 20,
+  "total_trials": 20,
+  "total_timeouts": 0,
+  "total_generation_timeouts": 0,
+  "total_other_failures": 0
+}

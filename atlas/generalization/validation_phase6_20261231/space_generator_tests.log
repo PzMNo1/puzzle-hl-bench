@@ -1,0 +1,8 @@
+space manifest OK, 60 new fixed seeds, SHA-256 6488815cc4a1ad4a186592dddfe83ba6249a1db7022c5dfb270d184db5d1b48d
+huarongdao generator OK, 15 distinct instances and 15 reference solutions
+pentomino generator OK, 15 distinct instances and 15 reference solutions
+pyraminx generator OK, 15 distinct instances and 15 reference solutions
+rubiksclock generator OK, 15 distinct instances and 15 reference solutions
+rubikscube generator OK, 15 distinct instances and 15 reference solutions
+square1full generator OK, 15 distinct instances and 15 reference solutions
+All 6 space generalization generator test files passed

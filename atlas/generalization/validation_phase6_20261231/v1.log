@@ -1,0 +1,90 @@
+running 510 trials for 51 tasks (generalization, jobs=4)
+  ... 25/510
+  FAIL balanceloop seed=355193478: solve failed: balanceloop site solver timed out
+  ... 50/510
+  FAIL battleship seed=1759053347: solve failed: battleship site solver timed out
+  ... 75/510
+  ... 100/510
+  ... 125/510
+  ... 150/510
+  FAIL gokigen seed=1420273829: solve failed: Gokigen site solver timed out
+  FAIL fillomino seed=1073176916: solve failed: Fillomino site solver timed out
+  ... 175/510
+  FAIL chocobanana seed=741767662: timeout or killed in solve phase (SIGKILL)
+  ... 200/510
+  ... 225/510
+  ... 250/510
+  ... 275/510
+  FAIL magnets seed=1108064005: solve failed: site solver timed out
+  ... 300/510
+  FAIL nanro seed=1582565129: solve failed: nanro site solver timed out
+  FAIL nanro seed=616390434: solve failed: nanro site solver timed out
+  ... 325/510
+  FAIL nanro seed=2127445941: solve failed: nanro site solver timed out
+  FAIL numberlink seed=1540857012: solve failed: numberlink site solver timed out
+  FAIL numberlink seed=838701652: solve failed: numberlink site solver timed out
+  ... 350/510
+  FAIL nurikabe seed=101047031: solve failed: nurikabe site solver timed out
+  FAIL nurikabe seed=1792505892: solve failed: nurikabe site solver timed out
+  ... 375/510
+  FAIL nurikabe seed=696523138: timeout or killed in solve phase (SIGKILL)
+  ... 400/510
+  FAIL slitherlink seed=1241991326: solve failed: slitherlink site solver timed out
+  ... 425/510
+  FAIL slitherlink seed=1998418337: solve failed: slitherlink site solver timed out
+  ... 450/510
+  ... 475/510
+  ... 500/510
+  FAIL yinyang seed=520434194: solve failed: Yin Yang site solver timed out
+akari            10/10 timeouts=0 other_failures=0
+aquarium         10/10 timeouts=0 other_failures=0
+balanceloop      9/10 timeouts=1 other_failures=0
+battleship       9/10 timeouts=1 other_failures=0
+binairo          10/10 timeouts=0 other_failures=0
+castlewall       10/10 timeouts=0 other_failures=0
+cave             10/10 timeouts=0 other_failures=0
+chocobanana      9/10 timeouts=1 other_failures=0
+chocona          10/10 timeouts=0 other_failures=0
+countryroad      10/10 timeouts=0 other_failures=0
+doppelblock      10/10 timeouts=0 other_failures=0
+easyas           10/10 timeouts=0 other_failures=0
+fillomino        9/10 timeouts=1 other_failures=0
+gokigen          9/10 timeouts=1 other_failures=0
+haisu            10/10 timeouts=0 other_failures=0
+haisuslow        10/10 timeouts=0 other_failures=0
+hamle            10/10 timeouts=0 other_failures=0
+hashi            10/10 timeouts=0 other_failures=0
+heyawake         10/10 timeouts=0 other_failures=0
+hitori           10/10 timeouts=0 other_failures=0
+hotaru           10/10 timeouts=0 other_failures=0
+kakuro           10/10 timeouts=0 other_failures=0
+kuromasu         10/10 timeouts=0 other_failures=0
+kurotto          10/10 timeouts=0 other_failures=0
+lits             10/10 timeouts=0 other_failures=0
+magnets          9/10 timeouts=1 other_failures=0
+masyu            10/10 timeouts=0 other_failures=0
+minesweeper      10/10 timeouts=0 other_failures=0
+moonsun          10/10 timeouts=0 other_failures=0
+nagare           10/10 timeouts=0 other_failures=0
+nanro            7/10 timeouts=3 other_failures=0
+ncells           10/10 timeouts=0 other_failures=0
+norinori         10/10 timeouts=0 other_failures=0
+numberlink       8/10 timeouts=2 other_failures=0
+nuribou          10/10 timeouts=0 other_failures=0
+nurikabe         7/10 timeouts=3 other_failures=0
+nurimisaki       10/10 timeouts=0 other_failures=0
+shikaku          10/10 timeouts=0 other_failures=0
+skyscrapers      10/10 timeouts=0 other_failures=0
+slitherlink      8/10 timeouts=2 other_failures=0
+starbattle       10/10 timeouts=0 other_failures=0
+stostone         10/10 timeouts=0 other_failures=0
+sudoku           10/10 timeouts=0 other_failures=0
+tapa             10/10 timeouts=0 other_failures=0
+tatamibari       10/10 timeouts=0 other_failures=0
+tents            10/10 timeouts=0 other_failures=0
+tll              10/10 timeouts=0 other_failures=0
+tren             10/10 timeouts=0 other_failures=0
+yajilin          10/10 timeouts=0 other_failures=0
+yajisankazusan   10/10 timeouts=0 other_failures=0
+yinyang          9/10 timeouts=1 other_failures=0
+TOTAL 493/510 timeouts=17 other_failures=0

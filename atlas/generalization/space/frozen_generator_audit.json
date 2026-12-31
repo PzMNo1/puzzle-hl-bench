@@ -1,0 +1,68 @@
+{
+  "frozen_manifest_sha256": "6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6",
+  "tasks": [
+    {
+      "id": "huarongdao",
+      "frozen_seed_count": 20,
+      "distinct_serialized_instances": 20,
+      "distinct_reference_solutions": 20,
+      "distinct_target_keys": null,
+      "duplicate_named_function_definitions": [],
+      "source_sha256": "c9154da253479c68cce8624d2716da71ff080393badd46cf901a2aec1ae048d5"
+    },
+    {
+      "id": "pentomino",
+      "frozen_seed_count": 20,
+      "distinct_serialized_instances": 20,
+      "distinct_reference_solutions": 4,
+      "distinct_target_keys": null,
+      "duplicate_named_function_definitions": [],
+      "source_sha256": "f23a420e0dbea7fd5f5fca28bb1634520adfd7c87a30227c099bd81e2941f392"
+    },
+    {
+      "id": "pyraminx",
+      "frozen_seed_count": 20,
+      "distinct_serialized_instances": 20,
+      "distinct_reference_solutions": 20,
+      "distinct_target_keys": null,
+      "duplicate_named_function_definitions": [],
+      "source_sha256": "686da9d97c7efd31f7329118a893a0db2ea662656603f8584cc031a247f2275b"
+    },
+    {
+      "id": "rubiksclock",
+      "frozen_seed_count": 20,
+      "distinct_serialized_instances": 20,
+      "distinct_reference_solutions": 20,
+      "distinct_target_keys": null,
+      "duplicate_named_function_definitions": [],
+      "source_sha256": "be8756bae625832b333a1980fc99c161089cfef68138364d80af52cb09b064bc"
+    },
+    {
+      "id": "rubikscube",
+      "frozen_seed_count": 20,
+      "distinct_serialized_instances": 20,
+      "distinct_reference_solutions": 20,
+      "distinct_target_keys": null,
+      "duplicate_named_function_definitions": [],
+      "source_sha256": "1760fa9a009fd7ec7dc6bf2919b33025832c27e0ef51b4173bb44b62ee3c7fc4"
+    },
+    {
+      "id": "square1full",
+      "frozen_seed_count": 20,
+      "distinct_serialized_instances": 20,
+      "distinct_reference_solutions": 20,
+      "distinct_target_keys": null,
+      "duplicate_named_function_definitions": [],
+      "source_sha256": "6dae1abbc3f866bf3bb705b75048e8f6b22c03b2e0976d370bd311f831d08543"
+    },
+    {
+      "id": "tangram",
+      "frozen_seed_count": 20,
+      "distinct_serialized_instances": 20,
+      "distinct_reference_solutions": 1,
+      "distinct_target_keys": 1,
+      "duplicate_named_function_definitions": [],
+      "source_sha256": "9ca6366cc358c12bbdb8e0185c20e4ae6d9724d8105c5ec8272562125f1e842d"
+    }
+  ]
+}

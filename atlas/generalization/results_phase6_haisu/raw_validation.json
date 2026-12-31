@@ -1,0 +1,808 @@
+{
+  "generated_at": "2026-12-31T07:48:16.837Z",
+  "notes": "Every raw returned solution from all frozen, v1 and v2 Haisu/Haisu Slow seeds was checked with the unchanged independent verifier. Input instances are generated without passing references to the solver. Internal timeout is 3500 ms and solution limit is 5.",
+  "total_trials": 80,
+  "total_solutions": 353,
+  "trials": [
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 341425053,
+      "instance_sha256": "fc7029f4586edbcd82e2588f5a2d5d41f679706245e74a48c5bc9381a9ab5f24",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 25.252372
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 281262520,
+      "instance_sha256": "c72e6aec4f719af22daaede5f3060c8e7322381f317ab1b2f58d8ac9edf5baf7",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 6.518663999999987
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 749326359,
+      "instance_sha256": "ca69f6f9c3f520837b67d3bce4f72a223d887dd7efc1d54f4f9e57d5f2a26727",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.3094969999999932
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 491285469,
+      "instance_sha256": "f9547fc8fd955538ecdd2efd6a68696f51c4ab01b68fb2645a50ae9f71ea3461",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.749637000000007
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1045360017,
+      "instance_sha256": "9170ab5dabe47a3178fe567d652ef17db3aebd1334019cdfe16978380cec8a15",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.1560099999999949
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1995819613,
+      "instance_sha256": "dc5fe65ce0d691dffdf1fe667dfbe97f9f1ca8514c575027e96083e58d0f5f26",
+      "solutions": 1,
+      "verified": 1,
+      "timeout": false,
+      "solve_ms": 0.28091399999999567
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 589890448,
+      "instance_sha256": "da2757c8f60f71ee8be7aec7bc36ba60c4fac5b7515d370ce88a151c41e3c1aa",
+      "solutions": 2,
+      "verified": 2,
+      "timeout": false,
+      "solve_ms": 1.081148000000013
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 927827170,
+      "instance_sha256": "0f1736ef6e68f965828a40d0bb1426689574376854e2ac58038b9a405eb23c98",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.8656039999999905
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1897471923,
+      "instance_sha256": "83ce0a18fe17c689e20921ad90708c40c7a781fb78d753d2ec51dc4a2ffca5ba",
+      "solutions": 3,
+      "verified": 3,
+      "timeout": false,
+      "solve_ms": 0.7267339999999933
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 372676858,
+      "instance_sha256": "f6ae9950dffa925baeac7562a8044abbe8084adae274472ac8e0816da4bbf210",
+      "solutions": 3,
+      "verified": 3,
+      "timeout": false,
+      "solve_ms": 0.5790549999999968
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 559509926,
+      "instance_sha256": "72b378b958755bc211906011465aa6a743234e1950e321d438db0c2de451e07d",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.2675379999999876
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1820630242,
+      "instance_sha256": "f482cf5fdb9aa72c637c6c7b70445658a9535508d3a81165a55c6a8982fc12be",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.0973710000000096
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 7339528,
+      "instance_sha256": "d011db0f52660ee46991141dd3d80e89872690225a13781a82a0575952d21fe8",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.6486759999999947
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1065393396,
+      "instance_sha256": "d4001d7244c47785ece832d7553ba6fd0fd91bcbf069a59d8d7497bcdfe2caa9",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.064949999999996
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1376592822,
+      "instance_sha256": "db79f5e73dc0284558c9845fd7460216878fe361068845cd9293429042dd1d49",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.2282490000000053
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1544089979,
+      "instance_sha256": "a84e86f5cdcebf9ac8b5af585fbf6d265b0bd2ab8cb3624885f0352f7cb6053b",
+      "solutions": 1,
+      "verified": 1,
+      "timeout": false,
+      "solve_ms": 0.46371899999999755
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1066109690,
+      "instance_sha256": "308dbb3476ee25d290837c42779ac2fb40395cc856e994bc3d9158b782b0a447",
+      "solutions": 3,
+      "verified": 3,
+      "timeout": false,
+      "solve_ms": 0.8864149999999995
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 4527214,
+      "instance_sha256": "2e9801f884c9a94576ad6bd83e342f0c01d8fad595ef2c7442665ae10ff13026",
+      "solutions": 2,
+      "verified": 2,
+      "timeout": false,
+      "solve_ms": 0.641206000000011
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1685560607,
+      "instance_sha256": "e8d1ee8a27a163ed2ccfef992462f20dd706026ddec81542c4b127dc287b214c",
+      "solutions": 2,
+      "verified": 2,
+      "timeout": false,
+      "solve_ms": 0.1920069999999896
+    },
+    {
+      "id": "haisu",
+      "suite": "frozen",
+      "seed": 1560602883,
+      "instance_sha256": "35c82c9d242b324d992ca525f0e907f084627d4e87fd7091b7e13c48f36e3969",
+      "solutions": 2,
+      "verified": 2,
+      "timeout": false,
+      "solve_ms": 0.7745499999999907
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 1304146601,
+      "instance_sha256": "5a516374cce31cbf187c23c64b3603976b9a5396e79920c4d5f65df65932052b",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.226559999999992
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 482786334,
+      "instance_sha256": "9a552f693514a5662469eeeefd64b89f2599d85932829c751d9767ba17a50b1e",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.1206960000000095
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 552328060,
+      "instance_sha256": "eaae4bc942c360f5d6e90c78ee31b346d0d8fdc72e66d6729960e732cdd87401",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.591719000000012
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 729268721,
+      "instance_sha256": "71a4855a2d11d6b87d7e3c36b38588c2e9bfc48e4183baf91aa1ffa31067c945",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.585739000000018
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 531291400,
+      "instance_sha256": "8ca7df2d1550927b81cf6b80adf7efc4c57a73cecadb38f2150e70415ae7cda8",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.7278709999999933
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 224418776,
+      "instance_sha256": "1d9da1200d7a2eb229efedd047062aa7b2d7cfcc323803337810c5e6677b9743",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.204588000000001
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 198217975,
+      "instance_sha256": "4ccfba44ad92e01b404b20057a9fadda99fb1f587bd18adb93323b3333995501",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.560338999999999
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 351750917,
+      "instance_sha256": "c7a3470972d7a63a4f362954cc8ee9b4fa9af42a2260e4ff3586da6809d5d450",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.333102999999994
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 836136437,
+      "instance_sha256": "e6f2c5412b836c8442998a8d54960e9bcee9598651d7353ab726a70974a92137",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.9498379999999997
+    },
+    {
+      "id": "haisu",
+      "suite": "v1",
+      "seed": 633694586,
+      "instance_sha256": "f6a21e89e1c2dfa943641df66beb7b51918d2f80e751d40ab2c58a07d08a100a",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 4.282610000000005
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 1252628996,
+      "instance_sha256": "8e0846daa132494b4a1bc8832ad424edb9bd9fe9b8f46df607e225929248c331",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.195173000000011
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 47516856,
+      "instance_sha256": "9bad9db435615f54a535c79663c2c24b6c2bc47872982d2d92cfe4e711d4c717",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 5.714367999999979
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 361168334,
+      "instance_sha256": "ce14f5ba15856e4970e47261fa9b2af2249000ec1c56e36ba6120c47c0793237",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.2273639999999943
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 184411100,
+      "instance_sha256": "4cedfb325286580c7fab74f29d7858ec2bc79a063c0a3bf6a50d9eb3f8f4093a",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 3.0061749999999847
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 1444769831,
+      "instance_sha256": "f69e1e6cfd9465e9be3991d2f3a347a0620ee3d3da1a3f8c908459c86f29fd44",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.6943840000000137
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 1245990181,
+      "instance_sha256": "cca0ab1010138c5c85fd6d6368f279bd2c35868addb65d0b5ef366fc472ee3d4",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 58.67409900000001
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 160172629,
+      "instance_sha256": "030e259bfc766b93fd64856bccc2c19c307251dd1c5c4944e5f6a255f4ee0c2c",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 3.8850829999999803
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 1439220697,
+      "instance_sha256": "80a78d854aa2b001f198e396a9bd6e2bec4315977dc1b1ef2dc3251ca79854f8",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.2287509999999884
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 762208220,
+      "instance_sha256": "9c41971c28c1e1edc1dfaa2a09118ddee029ce1c165465fdcc927dd79965e932",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.6144409999999993
+    },
+    {
+      "id": "haisu",
+      "suite": "v2",
+      "seed": 1461783283,
+      "instance_sha256": "28aeaa8d6037fc6fcbf0785e26d2a185bf722210a92e859fe9ef4a13416b33ab",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.8096700000000112
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1823775884,
+      "instance_sha256": "b2daba00265dc41ba16245b68a34fbe639411802ff700fac9ad53482371b29ab",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 5.429415999999975
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 745214032,
+      "instance_sha256": "4e1d3bdd0dcc441cfa58f9b4fcf15aad8c538442fad82f73024960d86a90850f",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.7634289999999737
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1437462217,
+      "instance_sha256": "0195ae431e4389bfc25c11def5581e00a53b8799ee75f44897a2b0a0d2dbe3a7",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.0141669999999863
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1805460747,
+      "instance_sha256": "a799fd1a1382aa627a75c106df6436de67c61ea6a951bcac0d07047ae66551bb",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.848103999999978
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1077695027,
+      "instance_sha256": "cb3d72150ecb131fc16377449375d973e133cff5b770970c86cf9066e109babe",
+      "solutions": 1,
+      "verified": 1,
+      "timeout": false,
+      "solve_ms": 0.33776399999999285
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 94152739,
+      "instance_sha256": "07bc5bf38d83171621f3d4a18247d05b07f3401c7b0f734cb44fc5afaaab7415",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 3.2626640000000293
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 455829260,
+      "instance_sha256": "ce1f21c6a8adcf6af1407652abb15944a7f701dc36b5d5700d1e2ad38142df26",
+      "solutions": 2,
+      "verified": 2,
+      "timeout": false,
+      "solve_ms": 0.7967620000000011
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 112956282,
+      "instance_sha256": "1f27675db7ebbaab59410003076218f8232804a82846dc874548f570cf5e97d8",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.6538699999999835
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 797846756,
+      "instance_sha256": "7d6c0619689eb7cdba0816a80bb0561cedd53fd50f39b3f9154cf5511deafe7f",
+      "solutions": 2,
+      "verified": 2,
+      "timeout": false,
+      "solve_ms": 0.43276499999996076
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 385358289,
+      "instance_sha256": "d8be2b40b074d593891c408494486c63613fc300ce95592491162b4dc3182555",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.8190009999999575
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1829855232,
+      "instance_sha256": "84b2fb3ea10efadca2faccbb3d0ab5ce2928cb1ce1741a7fdb3de73a4a9b2ad0",
+      "solutions": 4,
+      "verified": 4,
+      "timeout": false,
+      "solve_ms": 2.660137999999961
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 2100248750,
+      "instance_sha256": "52dd52429765bb7c4dee72942bbf276a139c3017504ed068c9e56c2f11073920",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.9099489999999832
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 311902471,
+      "instance_sha256": "762574448f169f77cda6cbabc394e2cf5ac6376178201e9d30e001f37d906565",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.0727370000000178
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 729746247,
+      "instance_sha256": "ee0d53eb9226f644c4f455bf0590fc6bba01ff846630c2513de031cda43e39e3",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.7767460000000028
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1858185902,
+      "instance_sha256": "9696b4c0215e5c16d8a9ee2210459696d3856d641aa381f17fd4055124bf3546",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.8650589999999738
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1082554384,
+      "instance_sha256": "525483c9407a277f65146ed60dc1e6cdecf0d4b20e1aed8daa80ce76e0130ed6",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 3.6786659999999642
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 2090233307,
+      "instance_sha256": "6e7c739ddcff65b26dd3ed156b2c51fa49d644b6714e90a233866e53a06d2ec7",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.571879000000024
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 753483432,
+      "instance_sha256": "687883f77c6e716026459ee073e55cbb98dba59eda5c73a6abf2137a581da97b",
+      "solutions": 1,
+      "verified": 1,
+      "timeout": false,
+      "solve_ms": 1.909339999999986
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 1294954964,
+      "instance_sha256": "134625fef6b756e075e29ef4a87e8fad78136f9bb560d76b2309bf50496421eb",
+      "solutions": 3,
+      "verified": 3,
+      "timeout": false,
+      "solve_ms": 0.6678180000000111
+    },
+    {
+      "id": "haisuslow",
+      "suite": "frozen",
+      "seed": 636738406,
+      "instance_sha256": "a8f10f686203e46613d9fafc40cdcf9ca02f966131301bc5434ec1c87ff29e6e",
+      "solutions": 3,
+      "verified": 3,
+      "timeout": false,
+      "solve_ms": 1.0618139999999698
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 623697194,
+      "instance_sha256": "092aebfd7325367449b5941e39dcbec1976b3835b16cc31b30fcf5ac70a1896b",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.767136999999991
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 1136155737,
+      "instance_sha256": "4f5a71d869274282405d5c8464eecf2d46e38447a741b66475301841420bdee4",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.3219960000000128
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 2061056361,
+      "instance_sha256": "640bb9af05227df75ede1b7f7fc884a6d33d08341a53bdb27337739c95c3a0bd",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.3432469999999626
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 762473515,
+      "instance_sha256": "659fc4d539e0e6902a34951f998ddb07b9f77e282f30532b087ac08481a8bff5",
+      "solutions": 3,
+      "verified": 3,
+      "timeout": false,
+      "solve_ms": 1.6446880000000306
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 1534996658,
+      "instance_sha256": "cbd269ed7b9341944dfa1482d552b01e72aed7485a60eed2930379c35bb8ed62",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.6367909999999597
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 1796149947,
+      "instance_sha256": "58584a7e20f80610d3ff868b00fe2a962340c9c712104ac8e8b782d564d97360",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.4341269999999895
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 405075891,
+      "instance_sha256": "1428edbb5027cfef2814629a4268e8d519a3fa6a3e6065a5210db12bcfc20a11",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.4269969999999716
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 847756268,
+      "instance_sha256": "fff6a64dac159961882c65e2fd67f58344484abc9683e52f846104fa0b2b0ea2",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.2356989999999541
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 1693213319,
+      "instance_sha256": "df3ba5b81e8145de14935ee25631c11b6896c40f089cbdb52a8b8b32c4025341",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 3.155471000000034
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v1",
+      "seed": 1439485129,
+      "instance_sha256": "80b28189098459258406822640494c7af880066625a97827befcd72dc99becb9",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.9912970000000314
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 1587144480,
+      "instance_sha256": "ed244cf253365d3686225573bd8746d9fcac20e2949149e31c0ebf70776721fd",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.819800999999984
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 1703969907,
+      "instance_sha256": "de6a915ec78351124ca68ff873a98eff409d7e8d0fb5ff707693d3cfaf296d47",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.8548420000000192
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 1883994159,
+      "instance_sha256": "3319bf63ff926754ca96642f8a1c89a2aa78c61b1d7045da25f4e15cf2f5e4fd",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.232276000000013
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 1300140455,
+      "instance_sha256": "4cf5e461914eac16e7414c7c019eaecf79a24d6654aa4c159af52b457e6d2e59",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.6532829999999876
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 555117208,
+      "instance_sha256": "2dd523932a65be2e1ae6505102e4c64eb3bcc7342c1a7e4e72614f87742b0450",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 1.182961999999975
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 651491315,
+      "instance_sha256": "8167a41d28446e3fc8408198fb944f89a9fbd4e71883f99d45f898583db989a9",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.9340839999999844
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 2082283037,
+      "instance_sha256": "bd17f7450d67b7eb5d6686342d9d49b1f92efe1fc3121b759aaca6278200201a",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.1241050000000428
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 1832035186,
+      "instance_sha256": "bdb46e93264922c8d7a038ba07c4b1c022644871dba75a97a962a1f0a1ff5a74",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 3.905883000000017
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 1273748782,
+      "instance_sha256": "ca7be3526c975c1176e1d43b5d1f2530cfe239a991640e04e6bef117046ce59c",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 2.284657999999979
+    },
+    {
+      "id": "haisuslow",
+      "suite": "v2",
+      "seed": 624895652,
+      "instance_sha256": "a409ddee0b24de22db36dbe692dbdb928c69ea743b9488e7f624d131cd47f202",
+      "solutions": 5,
+      "verified": 5,
+      "timeout": false,
+      "solve_ms": 0.6138809999999921
+    }
+  ]
+}
