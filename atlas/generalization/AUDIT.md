@@ -226,3 +226,63 @@ NODE
 ```
 
 The old frozen results and the old manifest were not modified.
+
+## Phase 2 solver audit (2026-12-31)
+
+After the Phase 1 audit and wide run, the vendored site solvers (the source copy
+under `atlas/vendor/site-logic/js/`) were fixed. The task verifiers were **not**
+modified. The wide generators and the v1 seed manifest were also unchanged.
+
+### Correctness defects fixed in the solvers
+
+- **LITS**: the incremental 2x2 check only caught a block when the newly placed
+  tetromino supplied the final cell. It now checks every 2x2 containing the
+  newly placed cells after the whole tetromino is placed.
+- **Nuribou**: equal-size black components were compared only for adjacent
+  directions around a white cell. The solver now compares all pairs.
+- **Castlewall**: directional/colour hint triggers were skipped at clue cells;
+  a final all-hints check was added.
+- **Heyawake**: the old white-run prune counted borders from the board edge and
+  missed the second black cell's border. It was replaced by the exact
+  black-pair rule used by the independent verifier.
+- **Yajisan-Kazusan**: undecided cells shared the 0 (unshaded) value, so clues
+  were forced before shade status was known. The solver now uses an explicit
+  undecided state and only forces known-white arrows.
+- **Nurimisaki**: the clue lower bound counted known white cells beyond
+  undecided cells. The lower bound now stops at the first undecided cell.
+- **Country Road**: the isolated-empty branch restored `regionRemaining`
+  twice; the Int16 counter overflowed after many backtracks and caused false
+  pruning. The duplicate restore was removed.
+- **Yin Yang**: the known fixed-cell monochrome-square defect was already fixed
+  in commit `0dbc097`; the Phase 2 wide run produced no invalid Yin Yang
+  output. No additional correctness change was needed.
+
+### Performance changes kept
+
+- **Cave**: clue lower/upper feasibility and potential cave/wall connectivity
+  pruning.
+- **Haisu / Haisu Slow**: Warnsdorff ordering, early goal-entry skip, and
+  region leave/complete feasibility pruning.
+- **Yin Yang**: potential-connectivity pruning for both colours.
+- Forward-checking for Skyscrapers and symbol-feasibility pruning for Moonsun
+  were tried and reverted (no improvement). No internal solver timeout or
+  manifest timeout was raised.
+
+### Results and remaining limitations
+
+- Wide suite (51 tasks x 10): **364/510 (71.4%) pre-fix → 433/510 (84.9%)
+  post-fix**. Pre-fix had 41 correctness failures (15 invalid, 26 false
+  no-solution); post-fix has **0** correctness failures and 77 timeouts.
+- Frozen suite (67 tasks x 20): **1,340/1,340** both before and after.
+- 29 of the 51 wide tasks pass 10/10 after the fixes. The remaining 0/10 task
+  is Moonsun.
+- The largest remaining timeout groups after Phase 2 are Moonsun (10),
+  Masyu (8), Balance Loop (7), Nagare (7), Tren (7), Skyscrapers (5), and
+  Haisu Slow (4). These need algorithmic redesign rather than a budget change.
+- The 9 logic tasks listed above still have no natural wide generator:
+  aqre, aquapelago, heteromino, onsen, rippleeffect, shakashaka, shimaguni,
+  spiralgalaxies, statuepark. They remain outside the wide result.
+- The pre-fix wide results remain at `generalization/results/`; post-fix
+  results are at `generalization/results_postfix/`. Pre-fix frozen results
+  remain at `atlas/results/frozen/`; post-fix results are at
+  `atlas/results/frozen_postfix/`.

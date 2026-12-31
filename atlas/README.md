@@ -17,6 +17,18 @@
 > pass (Haisu's 3.5 s timeout guard now works and needs a serial run under load).
 > Main-site report: https://www.paomian233.com/puzzlehl-56c7d81e/solvers.html
 
+> **2026-12-31 Phase 2 update — generalization-driven solver fixes.** The
+> separate wide generalization suite (51 logic tasks, 10 seeds each, in
+> `../generalization/`) exposed seven correctness defects in the vendored
+> solver copies (LITS, Nuribou, Castlewall, Heyawake, Yajisan-Kazusan,
+> Nurimisaki, Country Road). Those copies were fixed; verifiers were not
+> changed and the main site was not touched. The wide suite went from
+> 364/510 to 433/510 and now has zero invalid/no-solution results. A post-fix
+> frozen rerun is recorded separately at `results/frozen_postfix/`; the
+> historical pre-fix record remains at `results/frozen/`. Both frozen runs are
+> 1,340/1,340. Details and remaining timeouts: `../generalization/README.md`
+> and `../generalization/AUDIT.md`.
+
 This directory extends the repository's Heuristic Learning protocol to the
 remaining puzzles of the PzMCiphertool site (sibling `../` holds the original
 Nonogram/Skewb pilot). It covers **60 logic puzzles** (all logic puzzles except
@@ -25,7 +37,8 @@ Skewb, the pilot). Every task has a deterministic generator, an independent
 verifier, a solver adapter and its own Node test; frozen seeds are 20 per task.
 
 The main PzMCiphertool site is **not modified**. Its logic solvers are copied
-verbatim into `vendor/site-logic/js/` and run headlessly here.
+into `vendor/site-logic/js/` and run headlessly here; this repository's copy is
+the source used by the benchmark and has the Phase 2 fixes noted above.
 
 ## Protocol
 
@@ -39,8 +52,8 @@ verbatim into `vendor/site-logic/js/` and run headlessly here.
 - **verify(instance, solution)** independently checks the rules; it never
   compares against the generator's reference answer.
 - **Frozen seeds:** `node make_seeds.js` writes `seeds.json` (20 SHA-256-derived
-  seeds per task) and `SEEDS.sha256`. The frozen evaluation was run once after
-  the solver code was frozen; results are in `results/frozen/`.
+  seeds per task) and `SEEDS.sha256`. The historical pre-fix evaluation is in
+  `results/frozen/`; the post-fix rerun is in `results/frozen_postfix/`.
 - **Trial isolation:** `harness.js` spawns one Node child per (task, seed);
   the parent enforces `timeout_ms` and records timeout/crash as failure.
 - **Budgets:** per-task `timeoutMs` (default 10 s; Cube 20 s). Some site
@@ -50,14 +63,17 @@ verbatim into `vendor/site-logic/js/` and run headlessly here.
 
 ## Results
 
-- **Frozen run: 1,340 / 1,340 trials passed (100%) across 67 tasks** —
-  logic 60 tasks (1,200/1,200), space 7 tasks (140/140). Every task has 20
-  frozen seeds; no timeouts or solver failures were recorded.
+- **Historical pre-fix frozen run: 1,340 / 1,340 trials passed (100%)** across
+  67 tasks (`results/frozen/`).
+- **Post-fix frozen rerun (current): 1,340 / 1,340** across the same 67 tasks
+  (`results/frozen_postfix/`). The wide-suite solver fixes did not regress the
+  frozen suite.
 - Frozen manifest: `seeds.json` (67 tasks × 20 seeds = 1,340), SHA-256
   `6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6`
   (`SEEDS.sha256`).
-- Raw trial records: `results/frozen/<task>.json`; aggregate:
-  `results/frozen/summary.json`; public table: `/atlas.html`.
+- Raw trial records: historical `results/frozen/`, current
+  `results/frozen_postfix/`; aggregates are `summary.json` in each. Public
+  table: `/atlas.html`.
 - **Read this with the difficulty caveat:** the generators intentionally keep
   instances in the range where the original site solvers are reliable (size,
   clue density, allowed bug patterns). 100% here is *not* a proof that the
@@ -65,7 +81,9 @@ verbatim into `vendor/site-logic/js/` and run headlessly here.
   benchmark exposed failures that were fixed or avoided: Balanceloop 8×8
   timeouts (site timeout check only runs at `idx % 256 == 0`), Castlewall's
   `-1` empty-cell output format, Choco Banana site-solver misses on
-  checkerboard forms, Cave 7×7 hangs, and more (see module notes).
+  checkerboard forms, Cave 7×7 hangs, and more (see module notes). The separate
+  wide suite (`../generalization/`) exists to measure this gap: its post-fix
+  result is 433/510 with 77 timeouts and no correctness failures.
 
 ## Solver provenance and findings
 
@@ -170,7 +188,8 @@ site measurements in `code-size-main-site.json`.
 cd atlas
 npm test                              # all task tests (or: node tests/<id>.test.js)
 node make_seeds.js                    # generates seeds.json + SEEDS.sha256
-npm run bench:frozen                  # 20 frozen seeds per task -> results/frozen/
+node harness.js --split frozen --jobs 4 --outdir results/frozen_postfix  # post-fix rerun
+# The historical pre-fix record is results/frozen/; do not overwrite it.
 npm run build:site                    # writes ../site/assets/atlas.json
 npm run measure:main                  # re-measure the main site (optional)
 ```
@@ -194,7 +213,12 @@ not the frozen result.
 ## Limits
 
 - Frozen seeds: 20 per task; logic instances are generator-constrained (see
-  above), not an exhaustive proof for arbitrary puzzles.
+  above), not an exhaustive proof for arbitrary puzzles. The wide suite
+  (`../generalization/`) is the broader measurement and still has its own
+  generator constructors and 9 unimplemented tasks.
+- Phase 2 fixed correctness defects in seven solvers; the wide suite still has
+  77 solver timeouts on 22 tasks and Moonsun is 0/10. These remaining failures
+  need algorithmic solver work, not larger timeout budgets.
 - Logic tasks reuse original site solvers; this Atlas does not rewrite them.
 - Space: Cube uses a vendored third-party MIT solver (attribution in
   `../THIRD_PARTY_NOTICES.md`); Square-1 is a full solve but not
