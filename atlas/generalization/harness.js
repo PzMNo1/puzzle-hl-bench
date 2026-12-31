@@ -12,13 +12,14 @@ const { spawn } = require('child_process');
 const { listPuzzleIds, loadPuzzle } = require('./lib/contract');
 
 function parseArgs(argv) {
-  const args = { jobs: 4, outdir: path.join(__dirname, 'results'), ids: null, seedLimit: null };
+  const args = { jobs: 4, outdir: path.join(__dirname, 'results'), ids: null, seedLimit: null, manifest: 'seeds.json' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--jobs') args.jobs = Number(argv[++i]);
     else if (a === '--outdir') args.outdir = argv[++i];
     else if (a === '--id' || a === '--puzzle') args.ids = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--limit') args.seedLimit = Number(argv[++i]);
+    else if (a === '--manifest') args.manifest = argv[++i];
     else throw new Error(`unknown argument: ${a}`);
   }
   if (!Number.isInteger(args.jobs) || args.jobs < 1) throw new Error('--jobs must be a positive integer');
@@ -26,9 +27,9 @@ function parseArgs(argv) {
   return args;
 }
 
-function readManifest() {
-  const p = path.join(__dirname, 'seeds.json');
-  if (!fs.existsSync(p)) throw new Error('generalization/seeds.json is missing; run node make_seeds.js first');
+function readManifest(manifestFile) {
+  const p = path.resolve(__dirname, manifestFile);
+  if (!fs.existsSync(p)) throw new Error(`${p} is missing; run the corresponding make_seeds script first`);
   const text = fs.readFileSync(p, 'utf8');
   return { manifest: JSON.parse(text), sha256: crypto.createHash('sha256').update(text).digest('hex') };
 }
@@ -114,7 +115,7 @@ function isTimeout(result) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const { manifest, sha256 } = readManifest();
+  const { manifest, sha256 } = readManifest(args.manifest);
   let ids = Object.keys(manifest.tasks);
   if (args.ids) ids = ids.filter((id) => args.ids.includes(id));
   if (!ids.length) throw new Error('no matching generalization tasks');

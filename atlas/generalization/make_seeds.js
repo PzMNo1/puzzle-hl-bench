@@ -7,9 +7,11 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { listPuzzleIds, loadPuzzle } = require('./lib/contract');
-const { wideSeeds, SEED_COUNT } = require('./lib/seeds');
+const { wideSeeds, SEED_COUNT, V2_ONLY_IDS } = require('./lib/seeds');
 
-const ids = listPuzzleIds();
+// Keep v1 at its historical 51 tasks. The nine v2-only wide generators are
+// added to the separate v2 manifest by make_seeds_v2.js.
+const ids = listPuzzleIds().filter((id) => !V2_ONLY_IDS.includes(id));
 const manifest = {
   version: 'atlas-generalization-v1',
   protocol: 'Separate generalization suite: each task has 10 fixed seeds; generators construct wide instances without consulting a solver; the solver receives only the instance; the independent task verifier decides success.',
