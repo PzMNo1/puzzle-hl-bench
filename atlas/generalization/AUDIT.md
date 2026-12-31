@@ -5,6 +5,13 @@ pre-generalization branch state (commit `8f683a8`). The audit was done by
 reading every generator and helper, the module `notes`, and by measuring the
 number of distinct instances produced by the 20 frozen seeds in `seeds.json`.
 
+> **Phase 3 note.** The v1 wide suite covers 51 tasks. Phase 3 added the
+> remaining nine wide generators in the separate v2 manifest, so all 60 logic
+> tasks now have wide modules. Statements in the historical Phase 1/Phase 2
+> sections about the nine tasks without a generator describe that earlier
+> state. The new modules, solver changes, v2 results and remaining blockers
+> are recorded in the Phase 3 sections.
+
 ## Headline findings
 
 1. **19 of the 60 generators produce one seed-invariant instance.** Their
@@ -33,8 +40,9 @@ number of distinct instances produced by the 20 frozen seeds in `seeds.json`.
 5. The new generalization suite keeps the same verifier contract but uses
    independently written wide generators. It does not call a solver while
    generating and does not discard candidates because a solver fails them.
-   The 9 tasks with no wide generator yet are listed at the end; their frozen
-   results remain narrow-distribution results.
+   The v1 manifest covers 51 tasks; Phase 3 added the other nine in a separate
+   v2 manifest, so all 60 logic tasks now have wide generators. The original
+   frozen results for the nine remain narrow-distribution results.
 
 Tags used below: **S** = a restriction stated or strongly implied to be for
 site-solver reliability/speed; **C** = a construction/stub limitation (fixed
@@ -106,10 +114,13 @@ instances among the 20 frozen seeds.
 | yajisankazusan | 20 | **S** 6x6/7x7, 20-26% shaded, 31-37% clues; clues on shaded cells are strongly biased toward forward rays/particular values (a fallback can still use other directions). Notes: the site can discard branches when an undecided arrow points back. | yes |
 | yinyang | 20 | **S** 6x6 only; top-row split from {1,3,5}; clue placement skips pairs that create the site's missed monochrome-square pattern; returned site solutions are re-filtered by the verifier in the adapter. | yes |
 
-## What the 51 wide generators do differently
+## What the wide generators do differently
 
 The wide generators are new files under `generalization/puzzles/`; the old
-`puzzles/*.js` are untouched and the old frozen manifest is unchanged.
+`puzzles/*.js` are untouched and the old frozen manifest is unchanged. The
+first 51 modules were written in Phases 1/2; Phase 3 added the remaining nine
+modules for the v2 manifest (see the table under “Tasks added in v2” below).
+The bullets in this section describe the original 51 modules.
 
 - **No solver filtering.** A generation attempt is accepted based on the
   constructor and the task's independent verifier, never on whether the site
@@ -152,7 +163,8 @@ output-format normalization.
 ## Construction limitations of the wide generators
 
 These are generator-distribution limits, not solver-driven filtering. They
-should be read when interpreting the new pass rate.
+should be read when interpreting the new pass rate. The nine Phase 3 modules
+have their own construction limits in the “Tasks added in v2” table below.
 
 - **Balanceloop, Castlewall, Yajilin, Masyu, MoonSun, Nagare, Hotaru:
   arbitrary cell loops** are grown from a 2x2 square by 2-cell detours. This
@@ -187,25 +199,29 @@ should be read when interpreting the new pass rate.
 - **Slitherlink:** loops are boundaries of random simply connected
   polyominoes; this is a valid but restricted loop family.
 
-## Tasks not in the new suite (9)
+## Tasks added in v2 (9)
 
-These remain on their old frozen generators and are **not** validated by the
-generalization run:
+These nine tasks were outside the v1 51-task suite and the Phase 2 wide
+results. Phase 3 added the wide modules below; they are part of the v2
+manifest and the v2 result. The v1 manifest and its results remain historical
+and do not include them.
 
-| Task | Why no wide generator yet | Old generator status |
-|---|---|---|
-| aqre | Needs a random connected black solution avoiding 4-runs plus a random region partition; the frozen code uses one fixed 8x8 pattern and one total clue. | solver-oriented (notes about upper-bound counts) |
-| aquapelago | Needs random diagonal islands with water constraints; frozen code only shifts a checkerboard. | fixed-family |
-| heteromino | Needs a random tromino tiling with adjacent-shape differences; frozen code has two fixed tilings. | fixed-family |
-| onsen | Needs several disjoint loops that each visit every room; frozen code fixes one perimeter loop and two rooms. | fixed-family |
-| rippleeffect | Needs a room partition whose value sets are exactly 1..roomSize with distance constraints; frozen code fixes column rooms and a cyclic Latin square. | construction-limited |
-| shakashaka | Needs random triangle/rectangle solutions; frozen code uses one 4x4 pattern. | fixed-family |
-| shimaguni | Needs a joint room/shading search with per-room connectivity and adjacent-count constraints; frozen code fixes four rooms. | fixed-family |
-| spiralgalaxies | Needs a symmetric region partition around arbitrary dots; frozen code has two 2x4 rectangles. | fixed-family |
-| statuepark | Needs a random placement of every shape-set piece with non-touching and connected-empty constraints; frozen code fixes all five placements and makes every piece cell a black clue. | fixed-family |
+| Task | Previous blocker | V2 construction | V2 result |
+|---|---|---|---|
+| aqre | random connected black solution avoiding 4-runs plus a random region partition; frozen code has one fixed 8x8 pattern and one total clue | connected black growth hitting every 4-window; random guillotine regions; one exact clue per region; optional prefilled black cells | 9/10, 1 timeout |
+| aquapelago | random diagonal islands with water constraints; frozen code only shifts a checkerboard | mandatory parity lattice plus random diagonal connectors, with water connectivity checked; one clue per island | 10/10 |
+| heteromino | random tromino tiling with adjacent-shape differences; frozen code has two fixed tilings | random black cells plus exact-cover search over the six oriented straight/L trominoes; adjacency check | 10/10 |
+| onsen | several disjoint loops that each visit every room; frozen code fixes one perimeter loop and two rooms | **one** random loop; rooms grown from equal-length loop arcs; one clue | 3/10, 7 timeouts |
+| rippleeffect | a room partition whose value set is exactly 1..roomSize with distance constraints; frozen code fixes column rooms and a cyclic Latin square | random rooms (guillotine or grown), boards 5x5..7x7; MRV value search; random clue subset | 10/10 |
+| shakashaka | random triangle/rectangle solutions; frozen code uses one 4x4 pattern | local-rule backtracking over 4x4..9x9 boards; requires a black clue and a triangle; many black clues | 10/10 |
+| shimaguni | a joint room/shading search with per-room connectivity and adjacent-count constraints; frozen code fixes four rooms | random rooms, adjacency colouring for counts, connected shading candidates per room solved by CSP; clue subset | 10/10 |
+| spiralgalaxies | a symmetric region partition around arbitrary dots; frozen code has two 2x4 rectangles | random guillotine rectangle partition; **galaxies are rectangular only** | 10/10 |
+| statuepark | random placement of every shape-set piece with non-touching and connected-empty constraints; frozen code fixes all five placements and marks every piece cell | randomized min-domain packing, no touching, connected empty cells checked; tetrominoes 6x7..8x9, pentominoes 13x13..14x14; random clue subsets | 8/10, 2 timeouts |
 
-All other 51 logic tasks have a wide module named
-`generalization/puzzles/<id>.js` and appear in `generalization/seeds.json`.
+All original 51 logic tasks have a wide module named
+`generalization/puzzles/<id>.js` and appear in `generalization/seeds.json`;
+all 60 appear in `generalization/seeds_v2.json`. The v2 generator test registry
+has 60 files.
 
 ## Reproducing the audit numbers
 
@@ -279,10 +295,88 @@ modified. The wide generators and the v1 seed manifest were also unchanged.
 - The largest remaining timeout groups after Phase 2 are Moonsun (10),
   Masyu (8), Balance Loop (7), Nagare (7), Tren (7), Skyscrapers (5), and
   Haisu Slow (4). These need algorithmic redesign rather than a budget change.
-- The 9 logic tasks listed above still have no natural wide generator:
-  aqre, aquapelago, heteromino, onsen, rippleeffect, shakashaka, shimaguni,
-  spiralgalaxies, statuepark. They remain outside the wide result.
+- As of Phase 2, the 9 logic tasks listed above had no natural wide
+  generator: aqre, aquapelago, heteromino, onsen, rippleeffect, shakashaka,
+  shimaguni, spiralgalaxies, statuepark. Phase 3 added them in v2; the v1
+  result still excludes them.
 - The pre-fix wide results remain at `generalization/results/`; post-fix
   results are at `generalization/results_postfix/`. Pre-fix frozen results
   remain at `atlas/results/frozen/`; post-fix results are at
   `atlas/results/frozen_postfix/`.
+
+## Phase 3 solver audit (2026-12-31)
+
+Phase 3 added the nine wide modules above and reduced the remaining v1
+timeouts. The v1 manifest (`seeds.json`) and its results were not modified.
+The independent verifiers were **not** modified, and no task or internal
+solver timeout budget was raised.
+
+### Solver changes
+
+- **Moonsun**: replaced raw edge enumeration with branch-and-propagate. Regions
+  choose one symbol type; all symbols of that type are forced onto the loop
+  and the other type is forced off. Local degree propagation, MRV cell
+  completion, early rejection of closed cycles that cannot be the single loop,
+  and a final independent check keep the search small. v1 wide: 0/10 -> 10/10;
+  frozen: 20/20.
+- **Masyu**: replaced the edge search with local-pair propagation and MRV
+  cell branching. Circle configurations now enforce straight/turn shapes and
+  the white/black neighbour-turn rules during the search, not only at the
+  leaf. v1 wide: 2/10 -> 10/10; frozen: 20/20.
+- **Balance Loop**: added incremental clue pruning. For every already-assigned
+  clue, the two arms have a current run length and a maximum possible run
+  length; colour and sum constraints are checked against those intervals. v1
+  wide: 3/10 -> 9/10 (one timeout remains); frozen: 20/20.
+- **Nagare**: replaced directed-edge enumeration with per-cell flow
+  configurations. Black cells are unused, path clues fix the outgoing
+  direction, and wind-ray requirements are precomputed per cell and enforced
+  as flow-direction constraints. v1 wide: 3/10 -> 10/10; frozen: 20/20.
+- **Tren**: added a sound empty-space interval for every placed vehicle that
+  carries a clue: cells already assigned before/above the vehicle are fixed,
+  later cells can still become empty or vehicles. A clue outside the interval,
+  or two disagreeing clues on one vehicle, prunes the branch. v1 wide:
+  3/10 -> 10/10; frozen: 20/20.
+
+Regression checks for previously failing wide seeds were added to the task
+tests. Old tests: 67/67; generalization generator tests: 60/60.
+
+### Results
+
+- **v1 wide (51 tasks x 10, same seeds):** 433/510 (84.9%) in Phase 2 ->
+  **471/510 (92.4%)** in Phase 3, with timeouts **77 -> 39** and still zero
+  correctness failures. 33 of 51 tasks pass 10/10.
+- **v2 wide (all 60 tasks x 10, new seed namespace):** **534/600 (89.0%)**
+  passed, 64 timeouts, 2 non-timeout failures (both Ncells false no-solution),
+  0 invalid solutions; 38 of 60 tasks pass 10/10. The nine new modules
+  contribute 80/90 (10 timeouts, 0 other failures).
+- **Frozen (67 tasks x 20):** **1,340/1,340** before and after Phase 3. The
+  current record is `atlas/results/frozen_phase3/`; `frozen/` and
+  `frozen_postfix/` remain historical records.
+- Historical v1 records: `generalization/results/` (Phase 1 pre-fix) and
+  `generalization/results_postfix/` (Phase 2). Current records:
+  `generalization/results_v1_phase3/` (v1) and `generalization/results_v2/`
+  (v2).
+
+### Remaining findings and blockers
+
+- **Ncells solver completeness (new in v2):** the site solver's row-major
+  region search only attaches a cell to an already adjacent region. The wide
+  generator's Hamiltonian-path regions can be U-shaped, so two v2 seeds
+  (920146654 and 1622457773) have valid reference partitions that the solver
+  cannot represent and it reports “no solution” despite the reference solution
+  verifying. This is a solver completeness bug, not a generator failure.
+  Fixing it requires allowing cells to join a region before its eventual
+  connectivity is established (or a redesign); it was not changed in this
+  pass.
+- **Timeouts greater than 1 in v1:** Haisu 3, Haisu Slow 4, Skyscrapers 5,
+  Nanro 4, Nurikabe 3, Yajilin 3, plus 2 each for Battleship, Doppelblock,
+  Ncells, Numberlink, Slitherlink, and single timeouts elsewhere (39 total on
+  18 tasks). In v2 the largest groups are Onsen 7, Doppelblock 6, Haisu 6,
+  Haisu Slow 5, Stostone 5, Yajilin 5, Skyscrapers 4, Nuribou 4, and smaller
+  groups (64 total on 22 tasks).
+- **New generator limits:** the v2 additions are valid constructors but still
+  restricted families; see the “Tasks added in v2” table above (one-loop
+  Onsen, rectangular Spiral Galaxies, parity-lattice Aquapelago, etc.).
+  None is solver-filtered.
+- The frozen suite remains 1,340/1,340; the v1 and v2 wide suites now have
+  separate manifests, seeds and raw result records.

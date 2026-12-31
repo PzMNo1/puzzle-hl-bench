@@ -1,38 +1,235 @@
 # Puzzle HL Atlas — logic generalization suite
 
-> **Status: Phase 2 (current).** This is an independent suite for the 60 logic
+> **Status: Phase 3 (current).** This is an independent suite for the 60 logic
 > puzzles. It does **not** replace the old 20-seed frozen manifest or its
-> results, and the main site was not modified. Phase 2 fixed the vendored site
-> solvers exposed by the wide suite. Pre-fix results are preserved in
-> `generalization/results/` and `atlas/results/frozen/`; current results are in
-> `generalization/results_postfix/` and `atlas/results/frozen_postfix/`.
+> results, and the main site was not modified. Phase 3 adds the nine missing
+> wide generators and a separately versioned v2 manifest covering all 60 logic
+> tasks. The v1 manifest and all historical results are preserved. Current
+> results are in `generalization/results_v1_phase3/` (v1 seed set),
+> `generalization/results_v2/` (all 60 tasks) and `atlas/results/frozen_phase3/`;
+> Phase 1/2 histories remain in `results/`, `results_postfix/`,
+> `atlas/results/frozen/` and `atlas/results/frozen_postfix/`.
 
 The old Atlas is a regression suite: its generators restrict sizes, clue
 densities and solution geometry around the abilities of the current site
 solvers. The 60 logic tasks still score 1,200/1,200 on that suite. This
-directory adds a second, deliberately wider suite to measure generalization
-and failure honestly. Phase 1 measured the solvers as they were; Phase 2 fixed
-the correctness defects the wide suite exposed and then re-ran both suites.
+directory adds two versions of a deliberately wider suite to measure
+generalization and failure honestly. Phase 1 measured the solvers as they
+were; Phase 2 fixed the correctness defects exposed by the 51-task suite;
+Phase 3 adds the remaining nine tasks in v2 and reduces the remaining
+timeouts with algorithmic search/pruning changes (no verifier or budget
+changes).
 
-- **Suite:** 51 of the 60 logic tasks, 10 fixed seeds each → **510 trials**.
-- **Manifest:** `generalization/seeds.json`, version `atlas-generalization-v1`,
-  SHA-256 `8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b`
-  (`generalization/SEEDS.sha256`). The old `atlas/seeds.json` and
-  `atlas/SEEDS.sha256` are untouched.
+| Suite | Manifest | Trials | Passed | Timeouts | Other |
+|---|---|---:|---:|---:|---:|
+| v1, same seed set as Phase 2 | `atlas-generalization-v1` | 510 | 471 | 39 | 0 |
+| v2, all 60 logic tasks | `atlas-generalization-v2` | 600 | 534 | 64 | 2 (Ncells false no-solution) |
+| Frozen, 67 tasks x 20 | `atlas/seeds.json` | 1,340 | 1,340 | 0 | 0 |
+
+- **V1 suite (same-seed comparison):** 51 logic tasks, 10 fixed seeds each →
+  **510 trials**. Manifest `generalization/seeds.json`, version
+  `atlas-generalization-v1`, SHA-256 `8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b`
+  (`generalization/SEEDS.sha256`), byte-identical to Phase 2. Current v1
+  results are `generalization/results_v1_phase3/` (471/510, 39 timeouts,
+  0 invalid/no-solution). Historical Phase 1 pre-fix results are in
+  `results/` (364/510) and Phase 2 post-fix results in `results_postfix/`
+  (433/510).
+- **V2 suite (current all-60 coverage):** all 60 logic tasks, 10 fixed seeds
+  each → **600 trials**. Manifest `generalization/seeds_v2.json`, version
+  `atlas-generalization-v2`, SHA-256 `c4bb543962dfb375b580a23317c394cfabdb837cfded9d4eb4b69c537fc45e94`
+  (`generalization/SEEDS_v2.sha256`). Seeds use a separate v2 namespace
+  (`puzzle-hl-atlas-generalization-v2:<id>:wide:<i>`). Raw results are
+  `generalization/results_v2/` (534/600, 64 timeouts, 2 Ncells false
+  no-solution, 0 invalid/no-solution elsewhere).
 - **Generator audit:** [`AUDIT.md`](AUDIT.md) covers all 60 old generators,
   including the 19 that return one seed-invariant instance and the 4 files
   whose duplicate `generated()` definitions shadow the larger attempt.
-- **Raw results (current, post-fix):** `generalization/results_postfix/<task>.json`
-  (one record per trial) and `generalization/results_postfix/summary.json`.
-  Historical pre-fix raw data is kept at `generalization/results/`.
-- **Frozen results:** post-fix at `atlas/results/frozen_postfix/`; historical
-  pre-fix at `atlas/results/frozen/` (both 1,340/1,340).
-- **Scope:** 51 wide generators are in `generalization/puzzles/`; the 9 tasks
-  without one yet are listed in `AUDIT.md` (and in the manifest's
-  `not_included`) and are not part of the 510-trial result. They remain on
-  their old constrained generators in the frozen suite.
+- **Frozen results:** current Phase 3 rerun at
+  `atlas/results/frozen_phase3/` (1,340/1,340); historical Phase 2
+  `frozen_postfix/` and Phase 1 pre-fix `frozen/` are also 1,340/1,340. The
+  frozen manifest (`atlas/seeds.json`) is unchanged.
+- **Scope:** all 60 logic tasks now have wide modules in
+  `generalization/puzzles/`. The nine added in Phase 3 are listed in the
+  Phase 3 section and in AUDIT. The frozen suite remains the regression suite.
 
-## Phase 2 (current): solver fixes and post-fix results
+## Phase 3 (current): v2 coverage and timeout reductions
+
+Date: 2026-12-31. The v1 51-task manifest and its historical results were not
+modified. Phase 3 adds the nine missing wide generators in a separately
+hashed v2 manifest and reduces the remaining v1 timeouts with algorithmic
+search/pruning changes. No independent verifier was changed and no manifest
+or internal solver timeout was raised.
+
+### V2 manifest and coverage
+
+- **Manifest:** `seeds_v2.json` / `SEEDS_v2.sha256`, version
+  `atlas-generalization-v2`, all 60 logic tasks × 10 seeds = **600 trials**,
+  SHA-256 `c4bb543962dfb375b580a23317c394cfabdb837cfded9d4eb4b69c537fc45e94`.
+- The v1 manifest remains the 51-task `seeds.json` (`8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b`), byte-identical
+  after the v1 seed builder was pinned to the original 51 task ids. The nine
+  v2-only modules are excluded from v1 and included only in v2.
+- All 60 generator test files pass. In both the v1 and v2 harness runs every
+  generated reference solution verified (`generated_verify`), so generation
+  failures are zero. The generators never call a site solver.
+- The nine new modules are all in `generalization/puzzles/`; no logic task is
+  now left without a wide generator. Their construction families and limits
+  are also described in [`AUDIT.md`](AUDIT.md).
+
+| Task | Construction family | v2 passed | v2 timeouts | v2 other |
+|---|---|---:|---:|---:|
+| aqre | connected black growth hitting every 4-window; random guillotine regions | 9/10 | 1 | 0 |
+| aquapelago | parity lattice + diagonal connectors; one clue per island | 10/10 | 0 | 0 |
+| heteromino | random black cells; exact-cover I/L tromino tiling | 10/10 | 0 | 0 |
+| onsen | one random loop; rooms grown from equal-length loop arcs | 3/10 | 7 | 0 |
+| rippleeffect | random rooms; MRV value search with room/row/column constraints | 10/10 | 0 | 0 |
+| shakashaka | local rule backtracking over 4x4..9x9 boards | 10/10 | 0 | 0 |
+| shimaguni | random rooms; adjacency colouring + connected shading candidates | 10/10 | 0 | 0 |
+| spiralgalaxies | random guillotine rectangle partition | 10/10 | 0 | 0 |
+| statuepark | randomized non-touching placement of every piece; connected empties | 8/10 | 2 | 0 |
+
+### Solver changes (Phase 3)
+
+No independent verifier was changed, no rule was weakened, and the solver
+timeout/solution limits were not raised.
+
+| Task | Change | v1 Phase 2 | v1 Phase 3 |
+|---|---|---:|---:|
+| moonsun | region/symbol propagation + MRV cell branching | 0/10, 10 timeouts | 10/10, 0 timeouts |
+| masyu | local-pair propagation + MRV; circle-neighbour rules | 2/10, 8 timeouts | 10/10, 0 timeouts |
+| balanceloop | incremental clue arm-length intervals | 3/10, 7 timeouts | 9/10, 1 timeout |
+| nagare | directed cell configs + precomputed wind-ray requirements | 3/10, 7 timeouts | 10/10, 0 timeouts |
+| tren | incremental vehicle travel-distance bounds | 3/10, 7 timeouts | 10/10, 0 timeouts |
+
+- Moonsun now uses region-type/symbol propagation and MRV cell branching
+  instead of raw edge enumeration.
+- Masyu now uses local-pair propagation and MRV cell branching, including the
+  white/black circle neighbour rules missing from the old end-of-search check.
+- Balance Loop now prunes with feasible arm-length intervals for every
+  already-assigned clue.
+- Nagare now chooses directed local flow configurations and precomputes the
+  wind-ray requirements per cell.
+- Tren now prunes with the sound empty-space interval around each placed
+  clue-bearing vehicle.
+
+The affected solvers were also checked against the 20 frozen seeds of each
+task, and regression checks for previously failing wide seeds were added to
+the task tests. Old tests: **67/67**. Generalization generator tests: **60/60**.
+
+### V1 result (same 51-task seed set as Phase 2)
+
+- Phase 2: **433/510 (84.9%)**, 77 timeouts, 0 correctness failures.
+- Phase 3: **471/510 (92.4%)**, **39 timeouts**, **0 correctness failures**.
+  Delta: **+38 passes and -38 timeouts**. **33 of 51** tasks pass 10/10.
+  The five changed tasks are the ones in the table above; all other v1 task
+  counts are unchanged.
+- Remaining v1 timeouts (18 tasks, 39): balanceloop:1, battleship:2, chocobanana:1, doppelblock:2, fillomino:1, gokigen:1, haisu:3, haisuslow:4, kurotto:1, magnets:1, nanro:4, ncells:2, numberlink:2, nurikabe:3, skyscrapers:5, slitherlink:2, yajilin:3, yinyang:1.
+- Current raw results: `results_v1_phase3/`. Phase 1 pre-fix `results/` and
+  Phase 2 `results_postfix/` remain as historical records.
+
+### V2 result (all 60 logic tasks)
+
+**534/600 (89.0%) passed, 64 timeouts, 2 non-timeout failures (both Ncells
+"found no solution"), 0 invalid solutions. 38 of 60 tasks pass 10/10.** The
+nine new modules contribute **80/90** (10 timeouts, 0
+other failures). Raw results are in `results_v2/`.
+
+| Task | Passed | Timeouts | Other |
+|---|---:|---:|---:|
+| akari | 10/10 | 0 | 0 |
+| aqre | 9/10 | 1 | 0 |
+| aquapelago | 10/10 | 0 | 0 |
+| aquarium | 10/10 | 0 | 0 |
+| balanceloop | 8/10 | 2 | 0 |
+| battleship | 10/10 | 0 | 0 |
+| binairo | 10/10 | 0 | 0 |
+| castlewall | 10/10 | 0 | 0 |
+| cave | 10/10 | 0 | 0 |
+| chocobanana | 9/10 | 1 | 0 |
+| chocona | 10/10 | 0 | 0 |
+| countryroad | 10/10 | 0 | 0 |
+| doppelblock | 4/10 | 6 | 0 |
+| easyas | 10/10 | 0 | 0 |
+| fillomino | 8/10 | 2 | 0 |
+| gokigen | 10/10 | 0 | 0 |
+| haisu | 4/10 | 6 | 0 |
+| haisuslow | 5/10 | 5 | 0 |
+| hamle | 10/10 | 0 | 0 |
+| hashi | 10/10 | 0 | 0 |
+| heteromino | 10/10 | 0 | 0 |
+| heyawake | 10/10 | 0 | 0 |
+| hitori | 10/10 | 0 | 0 |
+| hotaru | 9/10 | 1 | 0 |
+| kakuro | 10/10 | 0 | 0 |
+| kuromasu | 10/10 | 0 | 0 |
+| kurotto | 10/10 | 0 | 0 |
+| lits | 9/10 | 1 | 0 |
+| magnets | 8/10 | 2 | 0 |
+| masyu | 10/10 | 0 | 0 |
+| minesweeper | 10/10 | 0 | 0 |
+| moonsun | 10/10 | 0 | 0 |
+| nagare | 10/10 | 0 | 0 |
+| nanro | 9/10 | 1 | 0 |
+| ncells | 7/10 | 1 | 2 |
+| norinori | 10/10 | 0 | 0 |
+| numberlink | 7/10 | 3 | 0 |
+| nuribou | 6/10 | 4 | 0 |
+| nurikabe | 8/10 | 2 | 0 |
+| nurimisaki | 10/10 | 0 | 0 |
+| onsen | 3/10 | 7 | 0 |
+| rippleeffect | 10/10 | 0 | 0 |
+| shakashaka | 10/10 | 0 | 0 |
+| shikaku | 10/10 | 0 | 0 |
+| shimaguni | 10/10 | 0 | 0 |
+| skyscrapers | 6/10 | 4 | 0 |
+| slitherlink | 8/10 | 2 | 0 |
+| spiralgalaxies | 10/10 | 0 | 0 |
+| starbattle | 10/10 | 0 | 0 |
+| statuepark | 8/10 | 2 | 0 |
+| stostone | 5/10 | 5 | 0 |
+| sudoku | 10/10 | 0 | 0 |
+| tapa | 10/10 | 0 | 0 |
+| tatamibari | 10/10 | 0 | 0 |
+| tents | 10/10 | 0 | 0 |
+| tll | 10/10 | 0 | 0 |
+| tren | 9/10 | 1 | 0 |
+| yajilin | 5/10 | 5 | 0 |
+| yajisankazusan | 10/10 | 0 | 0 |
+| yinyang | 10/10 | 0 | 0 |
+
+- Remaining v2 timeouts (22 tasks, 64): aqre:1, balanceloop:2, chocobanana:1, doppelblock:6, fillomino:2, haisu:6, haisuslow:5, hotaru:1, lits:1, magnets:2, nanro:1, ncells:1, numberlink:3, nuribou:4, nurikabe:2, onsen:7, skyscrapers:4, slitherlink:2, statuepark:2, stostone:5, tren:1, yajilin:5.
+- The two non-timeout failures are Ncells seeds 920146654 and 1622457773.
+  Their generated reference solutions verify. The site solver's row-major
+  region search only attaches a cell to an already adjacent region; the wide
+  generator's Hamiltonian-path regions can be U-shaped, so the solver's
+  "no solution" is a completeness bug. Fixing it requires allowing a cell to
+  join a region before its eventual connectivity is established (or a
+  redesign); it was not changed in this pass. This is a solver limitation,
+  not a generator failure.
+
+### Frozen result
+
+- Current Phase 3 rerun: **1,340/1,340** (`atlas/results/frozen_phase3/`).
+- Phase 2 `atlas/results/frozen_postfix/` and Phase 1 pre-fix
+  `atlas/results/frozen/` are also 1,340/1,340 and are preserved.
+- The frozen manifest (`atlas/seeds.json`, SHA-256
+  `6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6`) was not
+  changed.
+
+### Remaining limitations and blockers
+
+- **Ncells solver completeness:** the two v2 false no-solutions described
+  above are a pre-existing solver limitation. They need a solver redesign;
+  the wide generator is valid and its reference partition verifies.
+- **Timeouts:** Haisu/HaisuSlow (3/4 v1 timeouts), Skyscrapers (5), and other
+  unchanged tasks still need further solver work. Onsen's new generator is
+  valid but the site solver times out on 7 of 10 v2 seeds; Statue Park adds 2
+  and Aqre 1. These are recorded honestly rather than filtered.
+- **Construction limits:** the new generators are real constructors but still
+  restricted families (one-loop Onsen, rectangular Spiral Galaxies, a parity
+  lattice for Aquapelago, random local-rule boards for Shakashaka, etc.).
+  They are not solver-filtered; the detailed limits are in `AUDIT.md`.
+
+## Phase 2 (historical): solver fixes and post-fix results
 
 Date: 2026-12-31. The 51 wide generators and the v1 seed manifest are
 unchanged. The vendored site solvers under `atlas/vendor/site-logic/js/` were
@@ -318,10 +515,17 @@ The wide generators follow the same contract as `atlas/SPEC.md`:
 From `atlas/generalization/` (Node 18+; stdlib only, no npm dependencies):
 
 ```bash
-node make_seeds.js                    # regenerate seeds.json + SEEDS.sha256
-node tests/run_all.js                 # generator tests (dev seeds + tamper checks)
-node harness.js --jobs 4 --outdir results   # 51 x 10 generalization trials
+node make_seeds.js                    # regenerate v1 seeds.json + SEEDS.sha256
+node make_seeds_v2.js                 # regenerate v2 seeds_v2.json + SEEDS_v2.sha256
+node tests/run_all.js                 # generator tests, all 60 task files
+node harness.js --jobs 4 --outdir results_v1_phase3              # v1, 51 x 10
+node harness.js --manifest seeds_v2.json --jobs 4 --outdir results_v2  # v2, 60 x 10
 ```
+
+The v1 and v2 manifests are separate; `--manifest` selects the seed manifest
+and the harness records its SHA-256 in every result file. Do not point a rerun
+at the historical `results/`, `results_postfix/`, or `atlas/results/frozen*`
+directories unless you intend to replace those records.
 
 `node tests/run_all.js akari cave` runs selected task tests. The generator
 tests check three development seeds (101, 202, 303) for: generated solution
@@ -332,22 +536,27 @@ succeed — requiring that would reintroduce solver-based filtering.
 
 ## Files
 
-- `puzzles/<id>.js` — wide generator plus inherited solver adapter/verifier metadata.
+- `puzzles/<id>.js` — wide generator plus inherited solver adapter/verifier metadata (60 modules).
 - `tests/<id>.test.js` — generator test wrapper; `tests/_runner.js` is the shared body.
-- `seeds.json`, `SEEDS.sha256` — new fixed 10-seed manifest.
-- `harness.js`, `run_trial.js` — isolated trial harness.
-- `results/` — historical pre-fix raw per-trial JSON + summary (preserved).
-- `results_postfix/` — current post-fix raw per-trial JSON + summary.
-- `../results/frozen/` and `../results/frozen_postfix/` — historical and current frozen runs.
-- `tests/_solver_regressions.js` — wide-suite regression checks for the solver fixes.
-- `../vendor/site-logic/js/` — fixed vendored site solvers (source copy; main site untouched).
+- `seeds.json`, `SEEDS.sha256` — v1 fixed 10-seed manifest for the original 51 tasks.
+- `seeds_v2.json`, `SEEDS_v2.sha256` — v2 fixed 10-seed manifest for all 60 tasks.
+- `make_seeds.js`, `make_seeds_v2.js` — manifest builders; `harness.js`, `run_trial.js` — isolated trial harness.
+- `results/` — historical Phase 1 pre-fix raw per-trial JSON + summary (preserved).
+- `results_postfix/` — historical Phase 2 post-fix raw per-trial JSON + summary (preserved).
+- `results_v1_phase3/` — current Phase 3 v1 (51-task) raw results.
+- `results_v2/` — current v2 (all 60 tasks) raw results.
+- `../results/frozen/`, `../results/frozen_postfix/`, `../results/frozen_phase3/` — historical pre-fix, Phase 2 and Phase 3 frozen runs.
+- `tests/_solver_regressions.js` — wide-suite regression checks for the Phase 2 and Phase 3 solver fixes.
+- `../vendor/site-logic/js/` — vendored site solvers with the Phase 2/3 fixes (main site untouched in Phase 3).
 - `AUDIT.md` — all 60 old logic generators, restrictions, and wide-suite status.
 - `lib/` — loader, seed derivation, construction helpers.
 
-## Excluded from the wide suite (9)
+## Previously excluded tasks (now in v2)
 
-`aqre`, `aquapelago`, `heteromino`, `onsen`, `rippleeffect`, `shakashaka`,
-`shimaguni`, `spiralgalaxies`, `statuepark`. Each needs a richer solution
-constructor before a natural instance distribution is possible; the audit
-gives the specific blocker for each. They remain old-generator-only tasks and
-should not be cited as generalization evidence.
+The nine tasks that v1 left out — `aqre`, `aquapelago`, `heteromino`, `onsen`,
+`rippleeffect`, `shakashaka`, `shimaguni`, `spiralgalaxies`, `statuepark` —
+now have wide generators in `generalization/puzzles/` and are part of the v2
+result. They are not part of the v1 510-trial result because v1 is preserved
+as a historical seed set. Their v2 outcomes and construction limits are in the
+Phase 3 section and in `AUDIT.md`. No logic task is left without a wide
+generator.
