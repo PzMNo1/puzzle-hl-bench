@@ -18,8 +18,9 @@
 > The seven-task space audit adds an independent six-task wide suite with
 > **60/60** passes, a separate manifest, generator tests and documented
 > construction limits. Tangram is excluded by the unchanged square-only
-> contract. No live main-site file was touched and nothing was pushed.
-> Current raw logic results are `generalization/results_v1_phase6_20261231/`
+> contract. The six changed solver files were subsequently synced to the live
+> main site (version `20261231-06`, PR #110). Current raw logic results are
+> `generalization/results_v1_phase6_20261231/`
 > and `generalization/results_v2_phase6_20261231/`, frozen results are
 > `results/frozen_phase6_20261231/`, and space results are
 > `generalization/space/results_v1/`. Details and remaining timeout groups
@@ -117,9 +118,9 @@ verifier, a solver adapter and its own Node test; frozen seeds are 20 per task.
 Phase 6 changed only this benchmark repository. The main PzMCiphertool site
 was **not modified by the Atlas-side phases themselves**. Its logic solvers are copied into `vendor/site-logic/js/` and
 run headlessly here. The fixes were later synced to the live main site:
-Phase 2 fixes, the five Phase 3 solver files (version 20261231-04), and the
-Phase 4 Ncells fix (latest version 20261231-05, PR #110). See the update
-blocks above.
+Phase 2 fixes, the five Phase 3 solver files (version 20261231-04), the
+Phase 4 Ncells fix (version 20261231-05), and the six Phase 6 solver files
+(latest version 20261231-06, PR #110). See the update blocks above.
 
 ## Protocol
 
@@ -345,9 +346,9 @@ not the frozen result.
   and Yajilin pass all applicable wide seeds. Remaining groups include
   Stostone, Numberlink, Nuribou, Nanro and Nurikabe. The Phase 4 and Phase 5
   records remain preserved.
-- Logic tasks run vendored site solvers. The Phase 2, Phase 3 and Phase 4
-  solver changes are recorded in the update blocks above; all were synced to
-  the main site (latest version 20261231-05, PR #110).
+- Logic tasks run vendored site solvers. The Phase 2, Phase 3, Phase 4 and
+  Phase 6 solver changes are recorded in the update blocks above; all were
+  synced to the main site (latest version 20261231-06, PR #110).
 - Space has a new independent six-task, 60-trial suite under
   `generalization/space/`, with unchanged solvers and verifiers. It passes
   60/60. Reachable-state sampling and construction limits are documented in
