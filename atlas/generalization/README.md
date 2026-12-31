@@ -73,9 +73,9 @@ Ncells false no-solutions in the latter fixed in Phase 4.
   pre-fix `frozen/` are also 1,340/1,340. The frozen manifest (`atlas/seeds.json`)
   is unchanged.
 - **Scope:** all 60 logic tasks have wide modules. The five Phase 3 solver
-  files, the Phase 4 Ncells fix, and the six Phase 6 solver files were synced
-  to the live main site (latest version `20261231-06`, PR #110). The Atlas
-  repository remains the source copy. Phase 8 changes remain Atlas-only.
+  files, the Phase 4 Ncells fix, the six Phase 6 solver files, and the 17
+  Phase 8 solver files were synced to the live main site (latest version
+  `20261231-07`, PR #110). The Atlas repository remains the source copy.
 
 ## Phase 8 final validation
 
@@ -124,8 +124,8 @@ square arrangement. The reproducible contract audit remains in
 Date 2026-12-31. Six vendored searches changed, with no timeout or solution
 budget increases. All original task modules, independent verifiers, wide
 logic generators and historical manifests are unchanged. Work was developed
-in this repository; the six changed solver files were later synced to the live
-main site (version `20261231-06`, PR #110).
+in this repository; the 17 changed Phase 8 solver files were later synced to
+the live main site (version `20261231-07`, PR #110).
 
 | Task | Retained algorithm | v1 before → after | v2 before → after |
 |---|---|---:|---:|
@@ -829,7 +829,7 @@ succeed — requiring that would reintroduce solver-based filtering.
 - `../results/frozen_phase6_20261231/` — preserved Phase 6 frozen rerun.
 - `../results/frozen/`, `../results/frozen_postfix/`, `../results/frozen_phase3/`, `../results/frozen_phase4/` — preserved earlier frozen runs.
 - `tests/_solver_regressions.js` — wide-suite regression checks for the Phase 2 and Phase 3 solver fixes.
-- `../vendor/site-logic/js/` — vendored site solvers with the Phase 2/3/4/6 fixes; the Phase 3 five files, Phase 4 Ncells fix and six Phase 6 files were synced to the main site (latest version `20261231-06`, PR #110).
+- `../vendor/site-logic/js/` — vendored site solvers with the Phase 2/3/4/6/8 fixes; the Phase 3 five files, Phase 4 Ncells fix, six Phase 6 files and 17 Phase 8 files were synced to the main site (latest version `20261231-07`, PR #110).
 - `AUDIT.md` — all 60 old logic generators, restrictions, and wide-suite status.
 - `lib/` — loader, seed derivation, construction helpers.
 

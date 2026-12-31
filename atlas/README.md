@@ -20,8 +20,9 @@
 > `generalization/results_v1_phase8_20261231/`,
 > `generalization/results_v2_phase8_20261231/`,
 > `results/frozen_phase8_20261231/` and
-> `generalization/space/results_v1_phase8_20261231/`. Phase 8 changes remain
-> Atlas-only. They were not pushed or synced to the live site.
+> `generalization/space/results_v1_phase8_20261231/`. The 17 changed Phase 8
+> solver files were subsequently synced to the live main site (version
+> `20261231-07`, PR #110), and this branch was merged into Atlas main.
 
 > **2026-12-31 Phase 6 update — solver search and space generalization.**
 > Six vendored solver searches changed in this repository only. Full
@@ -136,8 +137,9 @@ Phase 6 changed only this benchmark repository. The main PzMCiphertool site
 was **not modified by the Atlas-side phases themselves**. Its logic solvers are copied into `vendor/site-logic/js/` and
 run headlessly here. The fixes were later synced to the live main site:
 Phase 2 fixes, the five Phase 3 solver files (version 20261231-04), the
-Phase 4 Ncells fix (version 20261231-05), and the six Phase 6 solver files
-(latest version 20261231-06, PR #110). See the update blocks above.
+Phase 4 Ncells fix (version 20261231-05), the six Phase 6 solver files
+(version 20261231-06), and the 17 Phase 8 solver files (latest version
+20261231-07, PR #110). See the update blocks above.
 
 ## Protocol
 
@@ -366,9 +368,9 @@ not the frozen result.
   and Yajilin pass all applicable wide seeds. Remaining groups include
   Stostone, Numberlink, Nuribou, Nanro and Nurikabe. The Phase 4 and Phase 5
   records remain preserved.
-- Logic tasks run vendored site solvers. The Phase 2, Phase 3, Phase 4 and
-  Phase 6 solver changes were synced to the main site (latest version
-  20261231-06, PR #110). Phase 8 changes remain Atlas-only pending review.
+- Logic tasks run vendored site solvers. The Phase 2, Phase 3, Phase 4, Phase
+  6 and Phase 8 solver changes were synced to the main site (latest version
+  20261231-07, PR #110).
 - Space has a new independent six-task, 60-trial suite under
   `generalization/space/`, with unchanged solvers and verifiers. It passes
   60/60 in the latest Phase 8 run. Reachable-state sampling and construction limits are documented in
