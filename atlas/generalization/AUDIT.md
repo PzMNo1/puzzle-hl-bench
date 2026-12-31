@@ -12,12 +12,13 @@ number of distinct instances produced by the 20 frozen seeds in `seeds.json`.
 > state. The new modules, solver changes, v2 results and remaining blockers
 > are recorded in the Phase 3 sections.
 >
-> **Phase 4 note (current).** Phase 4 fixed the Ncells completeness bug
-> described in the Phase 3 section. The Ncells task is now 10/10 in both the v1
-> and v2 wide suites, and the v2 suite has zero non-timeout/correctness
-> failures. The Phase 4 full-suite reruns were load-contended; the Ncells fix
-> and the Ncells-specific results are unaffected. See the Phase 4 solver audit
-> at the end.
+> **Phase 5 note (current).** Phase 4 fixed the Ncells completeness bug
+> described in the Phase 3 section; Ncells is 10/10 in both wide suites and v2
+> has zero correctness failures. Phase 5 changed no code and re-measured both
+> suites without unrelated host load: v1 481/510 (29 timeouts) and v2 544/600
+> (56 timeouts), zero other failures. Phase 4's load-contended totals
+> (465/510, 530/600) are historical. See the Phase 4 solver audit and Phase 5
+> clean-rerun section at the end.
 
 ## Headline findings
 
@@ -470,3 +471,23 @@ baseline.
   frozen and wide instances (region sizes 3-9) within the unchanged limit.
 - The Phase 4 full-suite totals are load-contended as described above; the
   Ncells correctness fix and zero-correctness-failure v2 state are not.
+
+## Phase 5 clean-host rerun (2026-12-31)
+
+No solver, verifier, manifest or harness changed after Phase 4. The v1 and v2
+wide suites were re-run without unrelated host load (load average 0.93 before
+starting; the run's own four Node workers took it to about 4-4.9). The frozen
+suite was unchanged and not re-run.
+
+| Suite | Phase 4 (load-contended) | Phase 5 (clean) | Timeouts | Other failures |
+|---|---:|---:|---:|---:|
+| v1 wide (51 x 10) | 465/510, 45 timeouts | **481/510 (94.3%)** | 29 | 0 |
+| v2 wide (60 x 10) | 530/600, 70 timeouts | **544/600 (90.7%)** | 56 | 0 |
+| Frozen (67 x 20) | 1,340/1,340 | 1,340/1,340 (not re-run) | 0 | 0 |
+
+Ncells is 10/10 in both wide suites. No invalid solution or false no-solution
+appeared in either current run (generation failures 0). The remaining v2
+timeouts are Onsen 7, Doppelblock 6, Haisu 6, Haisu Slow 5, Yajilin 5,
+Skyscrapers 4, Stostone 4, Numberlink 3, Nuribou 3 and smaller groups; the
+remaining v1 timeouts are Skyscrapers 5, Nanro 3, Nurikabe 3, Yajilin 3 and
+smaller groups. Raw results: `results_v1_clean/` and `results_v2_clean/`.
