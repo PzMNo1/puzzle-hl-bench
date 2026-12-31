@@ -1,0 +1,11 @@
+{
+  "name": "puzzle-hl-atlas-generalization",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Separate generalization benchmark for the 60 logic puzzles of the Puzzle HL Atlas",
+  "scripts": {
+    "test": "node tests/run_all.js",
+    "seeds": "node make_seeds.js",
+    "bench": "node harness.js --jobs 4 --outdir results"
+  }
+}

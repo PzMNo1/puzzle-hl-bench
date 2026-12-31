@@ -1,0 +1,228 @@
+# Logic-generator audit (60 tasks)
+
+Date: 2026-12-31. Scope: the 60 logic modules in `atlas/puzzles/` on the
+pre-generalization branch state (commit `8f683a8`). The audit was done by
+reading every generator and helper, the module `notes`, and by measuring the
+number of distinct instances produced by the 20 frozen seeds in `seeds.json`.
+
+## Headline findings
+
+1. **19 of the 60 generators produce one seed-invariant instance.** Their
+   frozen "20/20" result means the solver is run 20 times on the same board.
+   The seed only advances the RNG; none of the returned instance data changes.
+   These tasks are marked `CONSTANT` below (unique instances / 20 frozen
+   seeds).
+2. **Four files define `generated()` twice.** The second definition wins:
+   `nanro`, `ncells`, `norinori`, `numberlink`. In all four cases the winning
+   definition is a trivial constant board, not the more ambitious first
+   definition.
+3. Several other generators vary only because clues are sampled, while the
+   solution geometry is fixed or drawn from 2-4 templates: `akari` (fixed
+   checkerboard), `aqre` (8 symmetries of one 8x8 pattern), `aquapelago`
+   (4 checkerboard shifts), `battleship` (4 rotations of one fleet),
+   `castlewall` (4 rectangles), `cave` (9 squares), `chocobanana` (13 block
+   positions), `heteromino` (2 tilings), `onsen` (clue cell only),
+   `shakashaka` (2 observed transforms), `shimaguni` (room counts only),
+   `slitherlink` (2 outer borders), `spiralgalaxies` (2 splits),
+   `statuepark` (fixed piece placements; only white clues vary).
+4. The verifiers accept **any** valid solution; the benchmark does not require
+   uniqueness and the generator's reference solution is never passed to the
+   solver. Therefore an old `passed` verdict means "some valid solution was
+   found", not "the intended or unique solution was found". The old suite's
+   100% result is a regression result for the narrow distributions below.
+5. The new generalization suite keeps the same verifier contract but uses
+   independently written wide generators. It does not call a solver while
+   generating and does not discard candidates because a solver fails them.
+   The 9 tasks with no wide generator yet are listed at the end; their frozen
+   results remain narrow-distribution results.
+
+Tags used below: **S** = a restriction stated or strongly implied to be for
+site-solver reliability/speed; **C** = a construction/stub limitation (fixed
+template or absent constructor), not necessarily solver-driven; **U** = unique
+instances among the 20 frozen seeds.
+
+## All 60 logic generators
+
+| Task | U | Frozen generator and restriction | Wide? |
+|---|---:|---|---|
+| akari | 20 | **S/C** fixed 8x8 alternating floor/wall checkerboard; bulbs only on one parity; only wall cells are clues, 38% of walls numbered. Arbitrary wall patterns and bulb layouts are never produced. | yes |
+| aqre | 20 | **S/C** one fixed 8x8 solution pattern under its 8 dihedral transforms; only one total-black clue plus up to four prefilled black cells; no regional partition (`edgeIds: {}`). Notes: the solver treats regional counts as upper bounds, so the generator adds a total-black clue and the verifier checks exact counts. | no |
+| aquapelago | 4 | **C** 8x8 checkerboard islands on one parity, every clue is 1; no larger/varied islands. | no |
+| aquarium | 20 | **S/C** fixed 6x6 layout of six regions (three height-2 bands split at column 2), all row/column clues always given. | yes |
+| balanceloop | 4 | **S** 5x5 board, only a 3x3 rectangular loop (four placements), clue on every loop cell. Notes: brute-force site search. | yes |
+| battleship | 4 | **C** one fixed 10x10 fleet placement rotated four ways; no random fleet placement. | yes |
+| binairo | 20 | **S** only n=6 or 8; clue density 42-62%. | yes |
+| castlewall | 4 | **S** 6x6 board with only a 3x3 rectangular loop (four placements); every non-loop cell carries a colour clue; no numbered/directional clues. Notes: speed. | yes |
+| cave | 9 | **S** 4x4 board, only 2x2/3x3 square caves, every cave cell is clued. Notes: the site timeout check is at `idx % 256`, so 7x7 searches can hang. | yes |
+| chocobanana | 13 | **S** 4x4/5x5, exactly one 2x2 chocolate block plus one chocolate and one banana clue. Notes: the site solver misses checkerboard-like instances. | yes |
+| chocona | 20 | **S** 7x7, rooms from 2-3-row bands with shuffled 2/3/4-wide columns; shaded cells are non-touching bars (no solid 2x2). Notes: the site search was treated as prematurely rejecting solid 2x2 blocks. | yes |
+| countryroad | 20 | **S/C** 6x6 only, loop length 18/20, rooms are consecutive loop visits of length 2-4 (or a short remainder), every room clued. | yes |
+| doppelblock | 20 | **S** n=5/6, cyclic Latin solution; at most one side clue per row/column; one row and possibly one column wholly unclued; prefilled numbers only. Notes: site solver checks a sum too early with prefilled black cells. | yes |
+| easyas | 20 | **S** n=5/6, K=3/4 letters; only edge clues plus blank markers; no prefilled letters. Notes: prefilled letters trigger missing `checkIncrementalValidity`. | yes |
+| fillomino | 20 | **S** 4x4/5x5, regions ≤7 cells, 45% of cells hidden. Notes: site solver handled sizes above nine only up to the largest given. | yes |
+| gokigen | 20 | **S** 5x5/6x6, vertex clue density 35-50%; solution built in row order by union-find; `/` is used only when it cannot close a loop, otherwise `\`. The solution family is deliberately acyclic. | yes |
+| haisu | 20 | **S** 5x5/6x6, room count area/6..area/4, every room (except S/G-only) clued. | yes |
+| haisuslow | 20 | **S** shares the Haisu generator; the two tasks differ only in which site solver is called. | yes |
+| hamle | 20 | **S** 5-7 square, black destinations 18-23% of cells. | yes |
+| hashi | 20 | **S** 6-8 square, n+1..n+2 islands, double bridges with probability 40%. | yes |
+| heteromino | 2 | **C** exactly two fixed 3x4 tilings. | no |
+| heyawake | 1 | **C** fixed 4x4 board, no internal room borders (one room), fixed shading, one clue. | yes |
+| hitori | 1 | **C** fixed 4x4 clue grid and fixed shading. | yes |
+| hotaru | 1 | **C** fixed 4x4 perimeter loop with four dots. | yes |
+| kakuro | 1 | **C** fixed 3x3 board. | yes |
+| kuromasu | 1 | **C** fixed 3x3 board. | yes |
+| kurotto | 1 | **C** fixed 3x3 board. | yes |
+| lits | 1 | **C** fixed 4x6 board, no room borders (one room), one L tetromino. | yes |
+| magnets | 1 | **C** fixed 4x4 horizontal-domino tiling, full checkerboard of +/-, no neutral dominoes, all clues computed. | yes |
+| masyu | 1 | **C** fixed 4x4 loop and fixed circles. | yes |
+| minesweeper | 20 | **S** fixed 5x5, exactly four mines, three hidden safe cells; site solver is a DFS. | yes |
+| moonsun | 1 | **C** fixed 4x4 perimeter loop, one horizontal room split, two fixed symbols. | yes |
+| nagare | 1 | **C** fixed 4x4 perimeter loop with four black cells. | yes |
+| nanro | 1 | **C** duplicate `generated()` shadows the first; final board is 3x3 with one shaded cell. | yes |
+| ncells | 1 | **C** duplicate `generated()`; final board is 3x3 with `regionSize: 9`, i.e. one region, making the region constraint vacuous. | yes |
+| norinori | 1 | **C** duplicate `generated()`; final board is 3x3 with one region carrying one domino. | yes |
+| numberlink | 1 | **C** duplicate `generated()`; final board is 3x3 with two clues and `useAll:false`. | yes |
+| nuribou | 1 | **C** fixed 4x4, one white island (clue 12), black bottom row. | yes |
+| nurikabe | 1 | **C** fixed 4x4. | yes |
+| nurimisaki | 1 | **C** fixed 3x3. | yes |
+| onsen | 11 | **C** fixed 4x4, two vertical rooms, perimeter loop; only the single clue cell varies. | no |
+| rippleeffect | 20 | **C** fixed 6x6 with six vertical-column rooms and a cyclic Latin solution; 15 fixed-number clues. | no |
+| shakashaka | 2 | **C** fixed 4x4 base solution with rotations/reflections; no variable board geometry. | no |
+| shikaku | 20 | **S** 4x4..6x6 random rectangle tiling, exactly one clue per rectangle. | yes |
+| shimaguni | 13 | **C** fixed 8x8, four 4x4 rooms, shading only in 2x2 corners, shaded counts a permutation of 1..4. | no |
+| skyscrapers | 20 | **S** n=4/5, all perimeter clues always given, 1-2 fixed cells, cyclic Latin solution. | yes |
+| slitherlink | 2 | **S** 3x3/4x4, the only loop is the outer border, clues only at corners and two midpoints. | yes |
+| spiralgalaxies | 2 | **C** fixed 4x4 with two 2x4 galaxies, split vertically or horizontally only. | no |
+| starbattle | 1 | **C** constant instance: 5x5, stars=1, all regions are single cells, so the region rule is vacuous. Only the stored solution varies. | yes |
+| statuepark | 20 | **C** fixed 8x8 placement of the five tetrominoes; every piece cell is a black clue and only seven white clues vary. | no |
+| stostone | 20 | **S** 6x6 only, 5-9 rooms, stones ≤7 cells. | yes |
+| sudoku | 20 | **S** 9x9, 31-38 clues, solutions drawn from one band/stack-permuted pattern, diagonal mode 30%. | yes |
+| tapa | 20 | **S** 5x5..7x7, shaded fraction 40-55%, clues on 26-34% of cells. | yes |
+| tatamibari | 20 | **S** 6x6/7x7, 8-12 rectangles. | yes |
+| tents | 20 | **S** 8x8/9x9, 10-13 tents, all row/column clues given. | yes |
+| tll | 20 | **S** 5x5/6x6, loops grown from rectangles by detours, clues only size..size+2. | yes |
+| tren | 20 | **S** 4x4..5x4, every vehicle clued, at least two distinct clue values, both orientations present. Notes: the site enumerates full boards before checking movement. | yes |
+| yajilin | 20 | **S** 5x5/5x6/6x5, near-perimeter loops; arrow directions filtered to ray span ≥2 and preferentially positive; about 40% of off-loop cells shaded. Notes: the site branches on every non-clue cell. | yes |
+| yajisankazusan | 20 | **S** 6x6/7x7, 20-26% shaded, 31-37% clues; clues on shaded cells are strongly biased toward forward rays/particular values (a fallback can still use other directions). Notes: the site can discard branches when an undecided arrow points back. | yes |
+| yinyang | 20 | **S** 6x6 only; top-row split from {1,3,5}; clue placement skips pairs that create the site's missed monochrome-square pattern; returned site solutions are re-filtered by the verifier in the adapter. | yes |
+
+## What the 51 wide generators do differently
+
+The wide generators are new files under `generalization/puzzles/`; the old
+`puzzles/*.js` are untouched and the old frozen manifest is unchanged.
+
+- **No solver filtering.** A generation attempt is accepted based on the
+  constructor and the task's independent verifier, never on whether the site
+  solver solves it or times out. Constructors do retry when a random
+  construction fails (for example, a loop family cannot reach the target size
+  or a bounded search runs out of budget); none of those retries inspects a
+  solver result.
+- Previously avoided patterns are explicitly included: prefilled letters
+  (Easy as ABC), prefilled black cells (Doppelblock), solid 2x2 shaded blocks
+  (Chocona), clue pairs with fixed bottom colours (Yin Yang), larger-than-7
+  Fillomino regions and unclued >9 regions, non-rectangular loops (Balance
+  Loop/Castle Wall/Yajilin), arbitrary shaded arrows (Yajisan-Kazusan), etc.
+- New instance sizes, clue densities and clue omissions are listed in each
+  generator header and in the table above.
+- For the 19 constant tasks, the wide modules are real constructors rather
+  than fixed boards (random Hitori Latin squares with forced duplicates,
+  random Heyawake rooms/shading, random Hotaru cycles, random Kakuro/Kuromasu/
+  Kurotto boards, random LITS tetromino clusters and rooms, random Magnets
+  domino tilings/poles, random Masyu loops/circles, random MoonSun room/loop
+  symbols, random Nagare directed loops and clues, random Nanro rooms and
+  shade searches, random Ncells equal-size regions, random Norinori domino
+  seeds/rooms, random Numberlink path covers, random Nuribou straight-black
+  segment boards, random Nurikabe black growth and islands, random
+  Nurimisaki white regions from a no-monochrome two-colouring, random Star
+  Battle star sets and regions).
+
+## Adapter / solution-format note (Hotaru)
+
+The site Hotaru solver labels corner path tiles by their two grid-edge
+directions (for example `dl`), while the frozen verifier's `nextDirs()`
+expects travel directions (incoming/outgoing). The old frozen 4x4 loop had no
+intermediate corner, so this was latent. The wide Hotaru adapter re-labels
+those corner marks before verification (the path is unchanged, the solver is
+unchanged, and the unchanged independent verifier still checks the rules).
+Without that normalization the wide Hotaru run would show 10/10
+`solver solution rejected: invalid path mark`; with it Hotaru passes 10/10.
+The old frozen Hotaru result is untouched. No other wide task needed an
+output-format normalization.
+
+## Construction limitations of the wide generators
+
+These are generator-distribution limits, not solver-driven filtering. They
+should be read when interpreting the new pass rate.
+
+- **Balanceloop, Castlewall, Yajilin, Masyu, MoonSun, Nagare, Hotaru:
+  arbitrary cell loops** are grown from a 2x2 square by 2-cell detours. This
+  produces a broad but not uniform family of simple loops. For Hotaru the
+  dot paths form a single cycle (the site solver requires one connected
+  network); for Nagare all non-loop cells are black; for MoonSun rooms are
+  grown from loop-cell seeds.
+- **Binairo, Doppelblock, Easy as ABC, Sudoku, Skyscrapers, Hitori:**
+  solutions come from a cyclic/Latin-square (or circulant binary) construction
+  with row/column/symbol permutations. This is a restricted solution family,
+  not a solver condition. Binairo moved from row-permutation backtracking to
+  a fast circulant constructor because the 14x14 backtracking construction
+  could take minutes for some fixed seeds; the manifest was not changed.
+- **Chocona, Choco Banana:** reference solutions use non-touching rectangles
+  (Chocona) or a packing of separated chocolate rectangles with banana
+  components checked to be non-rectangular. Touching/merged shaded rectangles
+  are valid in Chocona but not produced.
+- **Fillomino:** regions are grown only up to 13 cells; the constructor's
+  growth order limits the region-shape family.
+- **Ncells:** equal-size regions are contiguous segments of a random
+  Hamiltonian path, so region shapes are path-shaped.
+- **Nanro:** rooms are guillotine rectangles; counts are a proper colouring
+  of the room-adjacency graph, and shading is found by a bounded connected
+  growth search.
+- **Norinori, LITS:** rooms are grown around non-touching dominoes or
+  tetrominoes, so every room has exactly one such seed object by
+  construction.
+- **Nuribou:** black components are placed as straight segments; white
+  islands are the components of the complement (one clue each).
+- **Nurimisaki:** the white region is taken from a Yin-Yang-style two-colouring
+  (both colours connected, no monochrome 2x2); every white leaf is clued.
+- **Slitherlink:** loops are boundaries of random simply connected
+  polyominoes; this is a valid but restricted loop family.
+
+## Tasks not in the new suite (9)
+
+These remain on their old frozen generators and are **not** validated by the
+generalization run:
+
+| Task | Why no wide generator yet | Old generator status |
+|---|---|---|
+| aqre | Needs a random connected black solution avoiding 4-runs plus a random region partition; the frozen code uses one fixed 8x8 pattern and one total clue. | solver-oriented (notes about upper-bound counts) |
+| aquapelago | Needs random diagonal islands with water constraints; frozen code only shifts a checkerboard. | fixed-family |
+| heteromino | Needs a random tromino tiling with adjacent-shape differences; frozen code has two fixed tilings. | fixed-family |
+| onsen | Needs several disjoint loops that each visit every room; frozen code fixes one perimeter loop and two rooms. | fixed-family |
+| rippleeffect | Needs a room partition whose value sets are exactly 1..roomSize with distance constraints; frozen code fixes column rooms and a cyclic Latin square. | construction-limited |
+| shakashaka | Needs random triangle/rectangle solutions; frozen code uses one 4x4 pattern. | fixed-family |
+| shimaguni | Needs a joint room/shading search with per-room connectivity and adjacent-count constraints; frozen code fixes four rooms. | fixed-family |
+| spiralgalaxies | Needs a symmetric region partition around arbitrary dots; frozen code has two 2x4 rectangles. | fixed-family |
+| statuepark | Needs a random placement of every shape-set piece with non-touching and connected-empty constraints; frozen code fixes all five placements and makes every piece cell a black clue. | fixed-family |
+
+All other 51 logic tasks have a wide module named
+`generalization/puzzles/<id>.js` and appear in `generalization/seeds.json`.
+
+## Reproducing the audit numbers
+
+The "U" column was produced with:
+
+```bash
+cd atlas
+node - <<'NODE'
+const fs = require('fs');
+const { loadPuzzle } = require('./lib/contract');
+const m = JSON.parse(fs.readFileSync('seeds.json', 'utf8'));
+for (const [id, e] of Object.entries(m.tasks)) {
+  const p = loadPuzzle(id);
+  if (p.group !== 'logic') continue;
+  console.log(id, new Set(e.seeds.map((s) => JSON.stringify(p.generate(s).instance))).size + '/20');
+}
+NODE
+```
+
+The old frozen results and the old manifest were not modified.

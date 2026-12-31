@@ -1,0 +1,987 @@
+{
+  "version": "atlas-generalization-v1",
+  "protocol": "Separate generalization suite: each task has 10 fixed seeds; generators construct wide instances without consulting a solver; the solver receives only the instance; the independent task verifier decides success.",
+  "seed_count": 10,
+  "not_included": [
+    "aqre",
+    "aquapelago",
+    "heteromino",
+    "onsen",
+    "rippleeffect",
+    "shakashaka",
+    "shimaguni",
+    "spiralgalaxies",
+    "statuepark"
+  ],
+  "tasks": {
+    "akari": {
+      "id": "akari",
+      "name": "Akari",
+      "group": "logic",
+      "seeds": [
+        1094118150,
+        1791979745,
+        605241868,
+        1449052443,
+        1992194040,
+        335571405,
+        1778518540,
+        1008400372,
+        1201623812,
+        1245597142
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/akari.js"
+    },
+    "aquarium": {
+      "id": "aquarium",
+      "name": "Aquarium",
+      "group": "logic",
+      "seeds": [
+        880074028,
+        246057913,
+        1592223460,
+        802398342,
+        2043509456,
+        1638560144,
+        1352548545,
+        1633878827,
+        958802930,
+        1250982454
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/aquarium.js"
+    },
+    "balanceloop": {
+      "id": "balanceloop",
+      "name": "Balance Loop",
+      "group": "logic",
+      "seeds": [
+        1897463317,
+        662172868,
+        1666464798,
+        1175251390,
+        1474997569,
+        1290664338,
+        1786628247,
+        13722600,
+        1552943195,
+        355193478
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/balanceloop.js"
+    },
+    "battleship": {
+      "id": "battleship",
+      "name": "Battleship",
+      "group": "logic",
+      "seeds": [
+        1759053347,
+        2091039675,
+        1361455026,
+        323353057,
+        1657344189,
+        1221302800,
+        124271470,
+        1942759573,
+        1061121578,
+        893688793
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/battleship.js"
+    },
+    "binairo": {
+      "id": "binairo",
+      "name": "Binairo",
+      "group": "logic",
+      "seeds": [
+        279522826,
+        554257372,
+        376094288,
+        10846477,
+        1970512093,
+        505484146,
+        451738432,
+        1646503600,
+        1641374954,
+        835026064
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/binairo.js"
+    },
+    "castlewall": {
+      "id": "castlewall",
+      "name": "Castle Wall",
+      "group": "logic",
+      "seeds": [
+        895642129,
+        180809725,
+        2137173704,
+        1787685374,
+        1451152490,
+        278185175,
+        946821802,
+        1291837472,
+        1111714621,
+        1121919053
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/castlewall.js"
+    },
+    "cave": {
+      "id": "cave",
+      "name": "Cave",
+      "group": "logic",
+      "seeds": [
+        723606551,
+        1543063443,
+        499139746,
+        1211237272,
+        442798661,
+        1748913891,
+        892505603,
+        1973336932,
+        113191521,
+        1816331742
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/cave.js"
+    },
+    "chocobanana": {
+      "id": "chocobanana",
+      "name": "Chocobanana",
+      "group": "logic",
+      "seeds": [
+        973121653,
+        468005809,
+        789801821,
+        1835597192,
+        1937780125,
+        1650187700,
+        741767662,
+        1790857836,
+        1869150673,
+        1886148054
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/chocobanana.js"
+    },
+    "chocona": {
+      "id": "chocona",
+      "name": "Chocona",
+      "group": "logic",
+      "seeds": [
+        1334123156,
+        1976520838,
+        933837145,
+        885888719,
+        841048531,
+        2036162242,
+        1934629920,
+        1652079090,
+        455871625,
+        1945442834
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/chocona.js"
+    },
+    "countryroad": {
+      "id": "countryroad",
+      "name": "Country Road",
+      "group": "logic",
+      "seeds": [
+        2040230875,
+        1463829652,
+        634123804,
+        452867081,
+        445152845,
+        577293974,
+        1852405610,
+        1367169949,
+        1482074154,
+        1671096312
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/countryroad.js"
+    },
+    "doppelblock": {
+      "id": "doppelblock",
+      "name": "Doppelblock",
+      "group": "logic",
+      "seeds": [
+        1375672952,
+        1272133553,
+        1362067506,
+        1264816029,
+        1958875533,
+        269503461,
+        988162530,
+        1570112540,
+        752819039,
+        1717990534
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/doppelblock.js"
+    },
+    "easyas": {
+      "id": "easyas",
+      "name": "Easy as ABC",
+      "group": "logic",
+      "seeds": [
+        2140108938,
+        1368465993,
+        1900310666,
+        1023346761,
+        1730322763,
+        585016610,
+        982150122,
+        505854216,
+        2028295187,
+        282132746
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/easyas.js"
+    },
+    "fillomino": {
+      "id": "fillomino",
+      "name": "Fillomino",
+      "group": "logic",
+      "seeds": [
+        1776496910,
+        1060029482,
+        1301889642,
+        951374558,
+        1073176916,
+        1068356964,
+        1989204213,
+        884689871,
+        793941278,
+        1525283324
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/fillomino.js"
+    },
+    "gokigen": {
+      "id": "gokigen",
+      "name": "Gokigen",
+      "group": "logic",
+      "seeds": [
+        1798654842,
+        1754425400,
+        163294552,
+        177206119,
+        517828821,
+        238278377,
+        1420273829,
+        1870322574,
+        1682227472,
+        1909566763
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/gokigen.js"
+    },
+    "haisu": {
+      "id": "haisu",
+      "name": "Haisu",
+      "group": "logic",
+      "seeds": [
+        1304146601,
+        482786334,
+        552328060,
+        729268721,
+        531291400,
+        224418776,
+        198217975,
+        351750917,
+        836136437,
+        633694586
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/haisu.js"
+    },
+    "haisuslow": {
+      "id": "haisuslow",
+      "name": "Haisu Slow",
+      "group": "logic",
+      "seeds": [
+        623697194,
+        1136155737,
+        2061056361,
+        762473515,
+        1534996658,
+        1796149947,
+        405075891,
+        847756268,
+        1693213319,
+        1439485129
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/haisuslow.js"
+    },
+    "hamle": {
+      "id": "hamle",
+      "name": "Hamle",
+      "group": "logic",
+      "seeds": [
+        1206422570,
+        1852293645,
+        254789771,
+        150103630,
+        327273303,
+        1285893648,
+        42951086,
+        89548199,
+        1716687275,
+        1325112824
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/hamle.js"
+    },
+    "hashi": {
+      "id": "hashi",
+      "name": "Hashi",
+      "group": "logic",
+      "seeds": [
+        1463267122,
+        1584773228,
+        512858644,
+        1579107941,
+        1529904856,
+        579468365,
+        444468854,
+        1953846500,
+        839555467,
+        764779367
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/hashi.js"
+    },
+    "heyawake": {
+      "id": "heyawake",
+      "name": "Heyawake",
+      "group": "logic",
+      "seeds": [
+        776035424,
+        441334788,
+        783107429,
+        799869821,
+        1066112426,
+        420985253,
+        644947000,
+        1349412008,
+        243465846,
+        289378105
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/heyawake.js"
+    },
+    "hitori": {
+      "id": "hitori",
+      "name": "Hitori",
+      "group": "logic",
+      "seeds": [
+        1057969032,
+        1569588991,
+        406714998,
+        465920833,
+        606802442,
+        369950594,
+        1759595503,
+        1246552821,
+        1499402756,
+        157416541
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/hitori.js"
+    },
+    "hotaru": {
+      "id": "hotaru",
+      "name": "Hotaru",
+      "group": "logic",
+      "seeds": [
+        1902157823,
+        2133900002,
+        569618010,
+        1858410092,
+        1599127996,
+        1714809815,
+        1968999016,
+        671376852,
+        1499706640,
+        1939535260
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/hotaru.js"
+    },
+    "kakuro": {
+      "id": "kakuro",
+      "name": "Kakuro",
+      "group": "logic",
+      "seeds": [
+        384371350,
+        106194991,
+        749090933,
+        1240486160,
+        1847697650,
+        175769599,
+        1974448520,
+        44791860,
+        680681539,
+        108021298
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/kakuro.js"
+    },
+    "kuromasu": {
+      "id": "kuromasu",
+      "name": "Kuromasu",
+      "group": "logic",
+      "seeds": [
+        748016691,
+        1093895967,
+        268456375,
+        569117618,
+        241465758,
+        1718995885,
+        1142588502,
+        1478881776,
+        848958663,
+        438133617
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/kuromasu.js"
+    },
+    "kurotto": {
+      "id": "kurotto",
+      "name": "Kurotto",
+      "group": "logic",
+      "seeds": [
+        727566251,
+        633947572,
+        254803395,
+        2025675500,
+        1829010576,
+        744738856,
+        1205671621,
+        1926559683,
+        90979118,
+        880514267
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/kurotto.js"
+    },
+    "lits": {
+      "id": "lits",
+      "name": "LITS",
+      "group": "logic",
+      "seeds": [
+        1458713062,
+        1612882942,
+        1241803465,
+        1924278476,
+        1149953115,
+        240132167,
+        1761438048,
+        1585432285,
+        1737001556,
+        1517076093
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/lits.js"
+    },
+    "magnets": {
+      "id": "magnets",
+      "name": "Magnets",
+      "group": "logic",
+      "seeds": [
+        1108064005,
+        558209882,
+        2038013176,
+        1325715603,
+        911953927,
+        438551557,
+        91219089,
+        48268722,
+        1161516030,
+        2126771484
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/magnets.js"
+    },
+    "masyu": {
+      "id": "masyu",
+      "name": "Masyu",
+      "group": "logic",
+      "seeds": [
+        1914134823,
+        1285248391,
+        711644495,
+        1654023294,
+        850171016,
+        1217574315,
+        1384923670,
+        2062890911,
+        1057429284,
+        1606275739
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/masyu.js"
+    },
+    "minesweeper": {
+      "id": "minesweeper",
+      "name": "Minesweeper",
+      "group": "logic",
+      "seeds": [
+        115645678,
+        690976069,
+        1311424954,
+        493167851,
+        743170891,
+        1377536444,
+        2000569064,
+        1464782603,
+        1507228452,
+        1914752671
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/minesweeper.js"
+    },
+    "moonsun": {
+      "id": "moonsun",
+      "name": "MoonSun",
+      "group": "logic",
+      "seeds": [
+        132372405,
+        1042573028,
+        1675122236,
+        1700739498,
+        2964035,
+        1998645586,
+        721947826,
+        1453604784,
+        35930749,
+        2025866993
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/moonsun.js"
+    },
+    "nagare": {
+      "id": "nagare",
+      "name": "Nagare",
+      "group": "logic",
+      "seeds": [
+        1327971367,
+        1535963152,
+        1633410760,
+        2069711516,
+        550857590,
+        1204234219,
+        1246138573,
+        1071855003,
+        396152040,
+        1441372150
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/nagare.js"
+    },
+    "nanro": {
+      "id": "nanro",
+      "name": "Nanro",
+      "group": "logic",
+      "seeds": [
+        1916526352,
+        1054813381,
+        1610332222,
+        1582565129,
+        616390434,
+        709291868,
+        1797221762,
+        76520620,
+        2127445941,
+        969109768
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/nanro.js"
+    },
+    "ncells": {
+      "id": "ncells",
+      "name": "Ncells",
+      "group": "logic",
+      "seeds": [
+        1958035162,
+        1377596957,
+        1538801894,
+        313024353,
+        955001887,
+        1730033800,
+        1684645571,
+        1910286472,
+        949160332,
+        578184494
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/ncells.js"
+    },
+    "norinori": {
+      "id": "norinori",
+      "name": "Norinori",
+      "group": "logic",
+      "seeds": [
+        1540223226,
+        1526684408,
+        620828663,
+        1895051037,
+        930254159,
+        66672884,
+        193241860,
+        1460131226,
+        385812521,
+        1620867807
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/norinori.js"
+    },
+    "numberlink": {
+      "id": "numberlink",
+      "name": "Numberlink",
+      "group": "logic",
+      "seeds": [
+        1540857012,
+        1732098511,
+        2139308928,
+        1178662729,
+        331470402,
+        838701652,
+        142673787,
+        1813814113,
+        1968939039,
+        1780471829
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/numberlink.js"
+    },
+    "nuribou": {
+      "id": "nuribou",
+      "name": "Nuribou",
+      "group": "logic",
+      "seeds": [
+        700782004,
+        655025902,
+        1045726729,
+        1051640318,
+        302389573,
+        1952601933,
+        1491718155,
+        150402764,
+        453475905,
+        220336340
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/nuribou.js"
+    },
+    "nurikabe": {
+      "id": "nurikabe",
+      "name": "Nurikabe",
+      "group": "logic",
+      "seeds": [
+        101047031,
+        1792505892,
+        2025517779,
+        1715825974,
+        1070095420,
+        1798709254,
+        714175813,
+        696523138,
+        418823883,
+        422695459
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/nurikabe.js"
+    },
+    "nurimisaki": {
+      "id": "nurimisaki",
+      "name": "Nurimisaki",
+      "group": "logic",
+      "seeds": [
+        117389193,
+        1719584392,
+        1664716863,
+        454903983,
+        495575355,
+        1313357852,
+        982535238,
+        1426320881,
+        489850593,
+        684329437
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/nurimisaki.js"
+    },
+    "shikaku": {
+      "id": "shikaku",
+      "name": "Shikaku",
+      "group": "logic",
+      "seeds": [
+        1089829040,
+        956814572,
+        1747163420,
+        1860841712,
+        1210171837,
+        1356907262,
+        1611574647,
+        1835286717,
+        1300940834,
+        1048768044
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/shikaku.js"
+    },
+    "skyscrapers": {
+      "id": "skyscrapers",
+      "name": "Skyscrapers",
+      "group": "logic",
+      "seeds": [
+        1825085680,
+        1917124279,
+        707573581,
+        1732691267,
+        1270260813,
+        2107776820,
+        710680960,
+        2237927,
+        405952022,
+        592644752
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/skyscrapers.js"
+    },
+    "slitherlink": {
+      "id": "slitherlink",
+      "name": "Slitherlink",
+      "group": "logic",
+      "seeds": [
+        1241991326,
+        1795704255,
+        1782316141,
+        1998418337,
+        983629182,
+        1368799733,
+        704930474,
+        302018273,
+        2140709935,
+        1254982649
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/slitherlink.js"
+    },
+    "starbattle": {
+      "id": "starbattle",
+      "name": "Star Battle",
+      "group": "logic",
+      "seeds": [
+        243831019,
+        1840668957,
+        1484573893,
+        685064103,
+        256542305,
+        630347981,
+        1181352969,
+        2147223518,
+        148560580,
+        529696733
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/starbattle.js"
+    },
+    "stostone": {
+      "id": "stostone",
+      "name": "Stostone",
+      "group": "logic",
+      "seeds": [
+        910802168,
+        1250263053,
+        756363731,
+        967256358,
+        1022938104,
+        969068511,
+        844416777,
+        993778837,
+        916098347,
+        943853160
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/stostone.js"
+    },
+    "sudoku": {
+      "id": "sudoku",
+      "name": "Sudoku",
+      "group": "logic",
+      "seeds": [
+        1194707691,
+        806264719,
+        913974413,
+        1868101112,
+        881789324,
+        885845852,
+        1835163149,
+        370512484,
+        1027187741,
+        1375829854
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/sudoku.js"
+    },
+    "tapa": {
+      "id": "tapa",
+      "name": "Tapa",
+      "group": "logic",
+      "seeds": [
+        1623660789,
+        350553095,
+        518204227,
+        935749206,
+        110754543,
+        351059318,
+        1166014575,
+        1133047227,
+        144352677,
+        1158420321
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/tapa.js"
+    },
+    "tatamibari": {
+      "id": "tatamibari",
+      "name": "Tatamibari",
+      "group": "logic",
+      "seeds": [
+        19570214,
+        1612720019,
+        1855357978,
+        1303348546,
+        262591135,
+        1683131606,
+        2058034883,
+        15409116,
+        925353363,
+        744548993
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/tatamibari.js"
+    },
+    "tents": {
+      "id": "tents",
+      "name": "Tents",
+      "group": "logic",
+      "seeds": [
+        797401175,
+        2145476167,
+        1319117739,
+        1055493010,
+        914717073,
+        1793802470,
+        489632732,
+        609575146,
+        198909466,
+        885714645
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/tents.js"
+    },
+    "tll": {
+      "id": "tll",
+      "name": "Tapa Like Loop",
+      "group": "logic",
+      "seeds": [
+        1925278467,
+        393973662,
+        176466520,
+        944279169,
+        1187854523,
+        253668214,
+        58698140,
+        948898438,
+        791951643,
+        916480623
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/tll.js"
+    },
+    "tren": {
+      "id": "tren",
+      "name": "Tren",
+      "group": "logic",
+      "seeds": [
+        810966939,
+        100878543,
+        1145392116,
+        1190725256,
+        1024181353,
+        997977385,
+        1471959280,
+        2089694001,
+        1416031913,
+        498934343
+      ],
+      "timeout_ms": 8000,
+      "generator": "generalization/puzzles/tren.js"
+    },
+    "yajilin": {
+      "id": "yajilin",
+      "name": "Yajilin",
+      "group": "logic",
+      "seeds": [
+        143823738,
+        1078705586,
+        71131530,
+        1763319101,
+        565139292,
+        981837353,
+        790368704,
+        125148203,
+        2113987456,
+        1394035164
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/yajilin.js"
+    },
+    "yajisankazusan": {
+      "id": "yajisankazusan",
+      "name": "Yajisan-Kazusan",
+      "group": "logic",
+      "seeds": [
+        978934223,
+        13802378,
+        101947201,
+        1616039013,
+        1607266208,
+        864074038,
+        714352061,
+        2061895924,
+        667492433,
+        218827838
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/yajisankazusan.js"
+    },
+    "yinyang": {
+      "id": "yinyang",
+      "name": "Yin Yang",
+      "group": "logic",
+      "seeds": [
+        666333317,
+        2096377920,
+        424653316,
+        1657744595,
+        337363972,
+        520434194,
+        1849941593,
+        1325209321,
+        671379251,
+        343986556
+      ],
+      "timeout_ms": 10000,
+      "generator": "generalization/puzzles/yinyang.js"
+    }
+  }
+}
