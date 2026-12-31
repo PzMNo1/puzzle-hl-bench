@@ -4,6 +4,7 @@ const assert = require('assert');
 const puzzle = require('../puzzles/tren');
 const { DEV_SEEDS } = require('../lib/seeds');
 const { clone, deepFreeze, assertVerification } = require('../lib/util');
+const site = require('../lib/site');
 
 for (const seed of DEV_SEEDS) {
   const { instance, solution } = deepFreeze(puzzle.generate(seed));
@@ -39,4 +40,42 @@ assert.strictEqual(puzzle.verify(square, [[2, 2, 0], [2, 0, 0], [0, 0, 0]]).ok, 
 assert.strictEqual(puzzle.verify(square, [[2, 0, 2], [0, 0, 0], [0, 0, 0]]).ok, false);
 assert.throws(() => puzzle.solve({ ...square, clues: { '0,0': 2 } }), /no solution/i);
 require('./_solver_regressions').checkWideSolvable(puzzle, 'tren', [810966939]);
+
+const hard = require('../generalization/puzzles/tren').generate(1894722605);
+const solved = site.solver('solveTren')(clone(hard.instance));
+assert.strictEqual(solved.timeout, false);
+assert.strictEqual(solved.solutions.length, 20);
+for (const s of solved.solutions) assertVerification(puzzle.verify(hard.instance, s));
+
+// Every packing of six cells uses at most three vehicles. Enumerate all
+// labelings, then compare solutions up to a permutation of vehicle IDs.
+function canonical(s) {
+  const ids = new Map([[0, 0]]);
+  return s.flat().map(v => {
+    if (!ids.has(v)) ids.set(v, ids.size);
+    return ids.get(v);
+  }).join('');
+}
+for (const [rows, cols] of [[1, 6], [2, 3], [3, 2], [6, 1]]) {
+  const blank = { rows, cols, clues: {} };
+  const packings = new Map();
+  for (let labels = 0; labels < 4096; labels++) {
+    const s = Array.from({ length: rows }, (_, r) => Array.from({ length: cols },
+      (_, c) => (labels >> (2 * (r * cols + c))) & 3));
+    if (puzzle.verify(blank, s).ok) packings.set(canonical(s), s);
+  }
+  for (const val of [0, 1, 2, 3, 4]) for (const extra of [null, 0, 1, val]) {
+    const clues = { '0,0': val };
+    if (extra !== null) clues[cols === 1 ? '1,0' : '0,1'] = extra;
+    const instance = { rows, cols, clues };
+    const expected = new Set([...packings.keys()].filter(k => puzzle.verify(instance, packings.get(k)).ok));
+    const result = site.solver('solveTren')(clone(instance));
+    assert.strictEqual(result.timeout, false);
+    assert.strictEqual(result.solutions.length, Math.min(20, expected.size));
+    for (const s of result.solutions) {
+      assertVerification(puzzle.verify(instance, s));
+      assert.ok(expected.delete(canonical(s)));
+    }
+  }
+}
 console.log('tren tests OK');
