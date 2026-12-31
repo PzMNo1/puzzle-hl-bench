@@ -1,14 +1,16 @@
 # Puzzle HL Atlas — logic generalization suite
 
-> **Status: Phase 3 (current).** This is an independent suite for the 60 logic
+> **Status: Phase 4 (current).** This is an independent suite for the 60 logic
 > puzzles. It does **not** replace the old 20-seed frozen manifest or its
-> results, and the main site was not modified. Phase 3 adds the nine missing
-> wide generators and a separately versioned v2 manifest covering all 60 logic
-> tasks. The v1 manifest and all historical results are preserved. Current
-> results are in `generalization/results_v1_phase3/` (v1 seed set),
-> `generalization/results_v2/` (all 60 tasks) and `atlas/results/frozen_phase3/`;
-> Phase 1/2 histories remain in `results/`, `results_postfix/`,
-> `atlas/results/frozen/` and `atlas/results/frozen_postfix/`.
+> results. Phase 4 fixed the Ncells solver completeness bug exposed by v2; no
+> verifier, rule or budget was changed. The v1/v2 manifests and all historical
+> results are preserved. Current results are in
+> `generalization/results_v1_phase4/` (v1 seed set),
+> `generalization/results_v2_phase4/` (all 60 tasks) and
+> `atlas/results/frozen_phase4/`; Phase 1–3 histories remain in `results/`,
+> `results_postfix/`, `results_v1_phase3/`, `results_v2/`,
+> `atlas/results/frozen/`, `atlas/results/frozen_postfix/` and
+> `atlas/results/frozen_phase3/`.
 
 The old Atlas is a regression suite: its generators restrict sizes, clue
 densities and solution geometry around the abilities of the current site
@@ -16,43 +18,143 @@ solvers. The 60 logic tasks still score 1,200/1,200 on that suite. This
 directory adds two versions of a deliberately wider suite to measure
 generalization and failure honestly. Phase 1 measured the solvers as they
 were; Phase 2 fixed the correctness defects exposed by the 51-task suite;
-Phase 3 adds the remaining nine tasks in v2 and reduces the remaining
-timeouts with algorithmic search/pruning changes (no verifier or budget
-changes).
+Phase 3 added the remaining nine tasks in v2 and reduced the remaining
+timeouts; Phase 4 fixed the Ncells completeness bug exposed by v2 and also
+removed the existing Ncells timeouts.
 
 | Suite | Manifest | Trials | Passed | Timeouts | Other |
 |---|---|---:|---:|---:|---:|
-| v1, same seed set as Phase 2 | `atlas-generalization-v1` | 510 | 471 | 39 | 0 |
-| v2, all 60 logic tasks | `atlas-generalization-v2` | 600 | 534 | 64 | 2 (Ncells false no-solution) |
-| Frozen, 67 tasks x 20 | `atlas/seeds.json` | 1,340 | 1,340 | 0 | 0 |
+| v1, same historical seed set | `atlas-generalization-v1` | 510 | 465 | 45 | 0 |
+| v2, all 60 logic tasks | `atlas-generalization-v2` | 600 | 530 | 70 | 0 |
+| Frozen, 67 tasks × 20 | `atlas/seeds.json` | 1,340 | 1,340 | 0 | 0 |
+
+The Phase 4 v1/v2 full reruns were made while unrelated jobs loaded the shared
+4-core host (load average roughly 7–14). The Ncells task itself is 10/10 in
+both suites; seven unchanged tasks each lost borderline timeout seeds. See the
+Phase 4 section for the Ncells-specific result and the measured full-suite
+totals.
 
 - **V1 suite (same-seed comparison):** 51 logic tasks, 10 fixed seeds each →
   **510 trials**. Manifest `generalization/seeds.json`, version
   `atlas-generalization-v1`, SHA-256 `8b9f549d1e59521042fb97a447bf6b81c4cd714c44b06c7197f56abdeac1031b`
-  (`generalization/SEEDS.sha256`), byte-identical to Phase 2. Current v1
-  results are `generalization/results_v1_phase3/` (471/510, 39 timeouts,
-  0 invalid/no-solution). Historical Phase 1 pre-fix results are in
-  `results/` (364/510) and Phase 2 post-fix results in `results_postfix/`
-  (433/510).
+  (`generalization/SEEDS.sha256`), unchanged. Current v1 results are
+  `generalization/results_v1_phase4/` (465/510, 45 timeouts, 0
+  invalid/no-solution; Ncells 10/10). Historical Phase 3 results are
+  `results_v1_phase3/` (471/510, 39 timeouts), Phase 2 post-fix results
+  `results_postfix/` (433/510), and Phase 1 pre-fix results `results/`
+  (364/510).
 - **V2 suite (current all-60 coverage):** all 60 logic tasks, 10 fixed seeds
   each → **600 trials**. Manifest `generalization/seeds_v2.json`, version
   `atlas-generalization-v2`, SHA-256 `c4bb543962dfb375b580a23317c394cfabdb837cfded9d4eb4b69c537fc45e94`
-  (`generalization/SEEDS_v2.sha256`). Seeds use a separate v2 namespace
-  (`puzzle-hl-atlas-generalization-v2:<id>:wide:<i>`). Raw results are
-  `generalization/results_v2/` (534/600, 64 timeouts, 2 Ncells false
-  no-solution, 0 invalid/no-solution elsewhere).
+  (`generalization/SEEDS_v2.sha256`). Current raw results are
+  `generalization/results_v2_phase4/` (530/600, 70 timeouts, 0 other failures;
+  Ncells 10/10). Historical Phase 3 raw results are `results_v2/` (534/600,
+  64 timeouts, 2 Ncells false no-solutions). The v2 all-60 suite now has zero
+  correctness failures.
 - **Generator audit:** [`AUDIT.md`](AUDIT.md) covers all 60 old generators,
   including the 19 that return one seed-invariant instance and the 4 files
   whose duplicate `generated()` definitions shadow the larger attempt.
-- **Frozen results:** current Phase 3 rerun at
-  `atlas/results/frozen_phase3/` (1,340/1,340); historical Phase 2
-  `frozen_postfix/` and Phase 1 pre-fix `frozen/` are also 1,340/1,340. The
-  frozen manifest (`atlas/seeds.json`) is unchanged.
-- **Scope:** all 60 logic tasks now have wide modules in
-  `generalization/puzzles/`. The nine added in Phase 3 are listed in the
-  Phase 3 section and in AUDIT. The frozen suite remains the regression suite.
+- **Frozen results:** current Phase 4 rerun at
+  `atlas/results/frozen_phase4/` (1,340/1,340); historical Phase 3
+  `frozen_phase3/`, Phase 2 `frozen_postfix/` and Phase 1 pre-fix `frozen/`
+  are also 1,340/1,340. The frozen manifest (`atlas/seeds.json`) is unchanged.
+- **Scope:** all 60 logic tasks have wide modules. The lead synced the five
+  Phase 3 solver files to the live main site; the Phase 4 Ncells fix is in this
+  repository's vendored copy and the main site was not modified in Phase 4.
 
-## Phase 3 (current): v2 coverage and timeout reductions
+## Phase 4 (current): Ncells completeness fix
+
+Date: 2026-12-31. Phase 4 changes only the vendored Ncells solver and its
+regression tests. The v1/v2 manifests, independent verifiers and all other
+solver files are unchanged. No rule was weakened and no timeout or solution
+budget was raised.
+
+### The bug and the fix
+
+The old Ncells solver filled regions in row-major order and could only attach a
+cell to an already adjacent existing region. A valid partition whose region
+contains a cell with no earlier (above/left) same-region neighbour — for
+example a U-shaped region from the wide generator's Hamiltonian-path family —
+cannot be represented. The old solver falsely reported “no solution” for v2
+seeds 920146654 and 1622457773 despite valid reference partitions, and was
+near or over the timeout for other seeds.
+
+The replacement is an exact-cover solver:
+
+- A region candidate is a connected set of `regionSize` cells. For a clue cell
+  `p` inside a candidate `C`, the number of `p`'s orthogonal neighbours in a
+  DIFFERENT region is exactly `degree(p) - |neighbors(p) ∩ C|`: every neighbour
+  outside `C` must belong to another region. The clue condition therefore
+  depends only on the candidate.
+- All connected candidates are generated level by level and pruned with that
+  local clue condition. The board is then exact-covered with dynamic-MRV
+  backtracking. This is complete for arbitrary connected region shapes.
+- The timeout (3,500 ms) and solution (20) limits are unchanged.
+
+Regression tests in `../tests/ncells.test.js` cover the two exact v2 seeds
+(920146654, 1622457773), two further v2 U-shape seeds (1232550134, the previous
+v2 timeout, and 1713233677, a previous near-timeout pass), and the v1 U-shape
+seed 313024353. For each seed the test asserts that the reference partition
+actually contains a cell with no earlier same-region neighbour, that the solver
+does not time out, and that every returned solution verifies. All 67 original
+task tests and all 60 generalization generator tests pass.
+
+| Ncells task | Phase 3 | Phase 4 |
+|---|---:|---:|
+| v1 wide (10 seeds) | 8/10, 2 timeouts | **10/10, 0 timeouts** |
+| v2 wide (10 seeds) | 7/10, 1 timeout, 2 false no-solutions | **10/10, 0 timeouts** |
+| Frozen (20 seeds) | 20/20 | 20/20 |
+
+The two exact v2 false-no-solution seeds now solve in about 104 ms and 73 ms;
+the previous v2 timeout seed 1232550134 solves in about 99 ms. The v2 suite now
+has zero correctness failures.
+
+### Full-suite result and environment caveat
+
+The Phase 4 v1/v2/frozen reruns were made while unrelated jobs on the same
+4-core host used most CPU (load average roughly 7–14). The frozen suite was
+unaffected (1,340/1,340). In the v1/v2 runs, the unchanged tasks listed below
+each lost borderline timeout seeds that had passed near the internal limit in
+Phase 3; no solver code for those tasks changed:
+
+- v1 (eight seeds): balanceloop, battleship, heyawake, kurotto, lits (two
+  seeds), skyscrapers, yajilin.
+- v2 (seven seeds): battleship, haisuslow, heyawake, lits, nanro, skyscrapers,
+  yajilin.
+
+The full-suite totals are therefore not a clean apples-to-apples performance
+comparison with Phase 3, while the Ncells task result is decisive. The
+recorded runs are:
+
+| Suite | Phase 3 | Phase 4 (measured) |
+|---|---:|---:|
+| v1 wide (51 × 10) | 471/510, 39 timeouts, 0 other | **465/510, 45 timeouts, 0 other** |
+| v2 wide (60 × 10) | 534/600, 64 timeouts, 2 other | **530/600, 70 timeouts, 0 other** |
+| Frozen (67 × 20) | 1,340/1,340 | **1,340/1,340** |
+
+The Ncells task itself improved from 8/10 (2 timeouts) to 10/10 in v1 and
+from 7/10 (1 timeout, 2 false no-solutions) to 10/10 in v2. The full-suite
+timeout totals include the environment effect above; they should be re-measured
+on a quiet host before being used for a clean performance comparison.
+
+### Remaining limitations
+
+- No additional timeout solver work was attempted in Phase 4; the large
+  remaining v2 timeout groups (clean Phase 3 baseline) are Onsen 7, Doppelblock
+  6, Haisu 6, Haisu Slow 5, Stostone 5, Yajilin 5, Skyscrapers 4, Nuribou 4,
+  and smaller groups.
+- The Ncells solver enumerates connected region candidates. Candidate counts
+  can grow quickly for very large `regionSize`/boards; it completes quickly on
+  the frozen and wide instances (region sizes 3–9) within the unchanged time
+  limit.
+- The Phase 4 full-suite numbers were affected by external host load; the
+  Ncells-specific improvements and the zero-correctness-failure state are
+  unaffected.
+
+> Historical Phase 3 note: the Ncells completeness bug and the two v2 false
+> no-solutions recorded in the Phase 3 section below were fixed in Phase 4.
+
+## Phase 3 (historical): v2 coverage and timeout reductions
 
 Date: 2026-12-31. The v1 51-task manifest and its historical results were not
 modified. Phase 3 adds the nine missing wide generators in a separately
@@ -123,7 +225,7 @@ the task tests. Old tests: **67/67**. Generalization generator tests: **60/60**.
   The five changed tasks are the ones in the table above; all other v1 task
   counts are unchanged.
 - Remaining v1 timeouts (18 tasks, 39): balanceloop:1, battleship:2, chocobanana:1, doppelblock:2, fillomino:1, gokigen:1, haisu:3, haisuslow:4, kurotto:1, magnets:1, nanro:4, ncells:2, numberlink:2, nurikabe:3, skyscrapers:5, slitherlink:2, yajilin:3, yinyang:1.
-- Current raw results: `results_v1_phase3/`. Phase 1 pre-fix `results/` and
+- Phase 3 raw results: `results_v1_phase3/`. Phase 1 pre-fix `results/` and
   Phase 2 `results_postfix/` remain as historical records.
 
 ### V2 result (all 60 logic tasks)
@@ -518,14 +620,14 @@ From `atlas/generalization/` (Node 18+; stdlib only, no npm dependencies):
 node make_seeds.js                    # regenerate v1 seeds.json + SEEDS.sha256
 node make_seeds_v2.js                 # regenerate v2 seeds_v2.json + SEEDS_v2.sha256
 node tests/run_all.js                 # generator tests, all 60 task files
-node harness.js --jobs 4 --outdir results_v1_phase3              # v1, 51 x 10
-node harness.js --manifest seeds_v2.json --jobs 4 --outdir results_v2  # v2, 60 x 10
+node harness.js --jobs 4 --outdir results_v1_phase4              # v1, 51 x 10 (current)
+node harness.js --manifest seeds_v2.json --jobs 4 --outdir results_v2_phase4  # v2, 60 x 10 (current)
 ```
 
 The v1 and v2 manifests are separate; `--manifest` selects the seed manifest
 and the harness records its SHA-256 in every result file. Do not point a rerun
-at the historical `results/`, `results_postfix/`, or `atlas/results/frozen*`
-directories unless you intend to replace those records.
+at `results/`, `results_postfix/`, `results_v1_phase3/`, `results_v2/`, or
+`atlas/results/frozen*` unless you intend to replace those historical records.
 
 `node tests/run_all.js akari cave` runs selected task tests. The generator
 tests check three development seeds (101, 202, 303) for: generated solution
@@ -543,11 +645,11 @@ succeed — requiring that would reintroduce solver-based filtering.
 - `make_seeds.js`, `make_seeds_v2.js` — manifest builders; `harness.js`, `run_trial.js` — isolated trial harness.
 - `results/` — historical Phase 1 pre-fix raw per-trial JSON + summary (preserved).
 - `results_postfix/` — historical Phase 2 post-fix raw per-trial JSON + summary (preserved).
-- `results_v1_phase3/` — current Phase 3 v1 (51-task) raw results.
-- `results_v2/` — current v2 (all 60 tasks) raw results.
-- `../results/frozen/`, `../results/frozen_postfix/`, `../results/frozen_phase3/` — historical pre-fix, Phase 2 and Phase 3 frozen runs.
+- `results_v1_phase3/`, `results_v2/` — historical Phase 3 raw results.
+- `results_v1_phase4/`, `results_v2_phase4/` — current Phase 4 raw results.
+- `../results/frozen/`, `../results/frozen_postfix/`, `../results/frozen_phase3/`, `../results/frozen_phase4/` — Phase 1, 2, 3 and 4 frozen runs.
 - `tests/_solver_regressions.js` — wide-suite regression checks for the Phase 2 and Phase 3 solver fixes.
-- `../vendor/site-logic/js/` — vendored site solvers with the Phase 2/3 fixes (main site untouched in Phase 3).
+- `../vendor/site-logic/js/` — vendored site solvers with the Phase 2/3/4 fixes; the Phase 3 five files were synced to the main site, while the Phase 4 Ncells fix is repository-only.
 - `AUDIT.md` — all 60 old logic generators, restrictions, and wide-suite status.
 - `lib/` — loader, seed derivation, construction helpers.
 

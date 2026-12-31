@@ -35,11 +35,11 @@
 > with wide generators added for the nine tasks that had none. The v1 51-task
 > manifest, its results and all frozen records were left untouched. Five more
 > vendored solvers were changed (Moonsun, Masyu, Balance Loop, Nagare, Tren);
-> verifiers and timeout/solution budgets were not changed. Current results:
+> verifiers and timeout/solution budgets were not changed. Phase 3 results:
 > v1 wide (same seeds) 471/510 (92.4%) with 39 timeouts and 0 correctness
 > failures (Phase 2: 433/510, 77 timeouts); v2 wide (all 60) 534/600 (89.0%)
 > with 64 timeouts, 2 Ncells false no-solution results and 0 invalid
-> solutions; frozen 1,340/1,340. Current records are
+> solutions; frozen 1,340/1,340. Phase 3 records are
 > `../generalization/results_v1_phase3/`, `../generalization/results_v2/` and
 > `results/frozen_phase3/`. Details, per-task tables and the new Ncells
 > finding: `../generalization/README.md` and
@@ -48,6 +48,32 @@
 > The Phase 3 solver changes are in this repository's vendored copies only;
 > the main site was not modified in Phase 3.
 
+> **2026-12-31 Phase 4 update — Ncells completeness fix.** The vendored Ncells
+> solver now uses exact cover over locally valid connected region candidates,
+> making it complete for arbitrary connected region shapes (including U-shaped
+> and Hamiltonian-path regions). This fixes the two v2 false "no solution"
+> results and removes the remaining Ncells timeouts. Verifiers, rules,
+> timeout/solution budgets and both wide manifests were not changed.
+> Regression tests cover the two exact v2 seeds plus three further U-shape
+> cases. Tests: 67/67 original task files and 60/60 generalization generator
+> files pass. Current results: v1 wide 465/510 (45 timeouts, 0 correctness failures;
+> Ncells 10/10), v2 wide 530/600 (70 timeouts, 0 correctness failures; Ncells
+> 10/10), frozen 1,340/1,340. The v1/v2 full reruns were made while unrelated
+> jobs loaded the shared 4-core host (load average roughly 7-14); seven
+> unchanged tasks lost borderline timeout seeds, so the full-suite totals are
+> not a clean performance comparison with Phase 3. Ncells itself is 10/10 in
+> both suites and the v2 suite now has zero correctness failures. Current
+> records are `../generalization/results_v1_phase4/`,
+> `../generalization/results_v2_phase4/` and `results/frozen_phase4/`;
+> historical Phase 3 records remain at `../generalization/results_v1_phase3/`,
+> `../generalization/results_v2/` and `results/frozen_phase3/`. Details and
+> remaining timeouts: `../generalization/README.md` and
+> `../generalization/AUDIT.md`.
+>
+> The five Phase 3 solver files were subsequently synced to the live main site
+> (version 20261231-04); the Phase 4 Ncells fix is in this repository's vendor
+> copy and is not yet on the main site.
+
 This directory extends the repository's Heuristic Learning protocol to the
 remaining puzzles of the PzMCiphertool site (sibling `../` holds the original
 Nonogram/Skewb pilot). It covers **60 logic puzzles** (all logic puzzles except
@@ -55,11 +81,12 @@ Nonogram, which is the pilot) and **7 space puzzles** (all space puzzles except
 Skewb, the pilot). Every task has a deterministic generator, an independent
 verifier, a solver adapter and its own Node test; frozen seeds are 20 per task.
 
-The main PzMCiphertool site was **not modified in Phase 3**. Its logic
-solvers were copied into `vendor/site-logic/js/` and run headlessly here; the
-Phase 2 fixes were also copied back to the site, while the additional Phase 3
-solver changes are confined to this repository's vendor copy. See the update
-blocks above.
+The main PzMCiphertool site was **not modified by the Phase 3 or Phase 4
+work itself**. Its logic solvers are copied into `vendor/site-logic/js/` and
+run headlessly here. The lead later synced the Phase 2 fixes and the five
+Phase 3 solver files to the live main site (version 20261231-04); the Phase 4
+Ncells fix is in this repository's vendor copy only. See the update blocks
+above.
 
 ## Protocol
 
@@ -75,7 +102,8 @@ blocks above.
 - **Frozen seeds:** `node make_seeds.js` writes `seeds.json` (20 SHA-256-derived
   seeds per task) and `SEEDS.sha256`. The historical pre-fix evaluation is in
   `results/frozen/`; the Phase 2 rerun is in `results/frozen_postfix/`; the
-  current Phase 3 rerun is in `results/frozen_phase3/`.
+  Phase 3 rerun is in `results/frozen_phase3/`; the current Phase 4 rerun is in
+  `results/frozen_phase4/`.
 - **Trial isolation:** `harness.js` spawns one Node child per (task, seed);
   the parent enforces `timeout_ms` and records timeout/crash as failure.
 - **Budgets:** per-task `timeoutMs` (default 10 s; Cube 20 s). Some site
@@ -89,15 +117,18 @@ blocks above.
   67 tasks (`results/frozen/`).
 - **Phase 2 frozen rerun: 1,340 / 1,340** across the same 67 tasks
   (`results/frozen_postfix/`).
-- **Current Phase 3 frozen rerun: 1,340 / 1,340** across the same 67 tasks
-  (`results/frozen_phase3/`). The Phase 2 and Phase 3 wide-suite solver changes
-  did not regress the frozen suite.
+- **Phase 3 frozen rerun: 1,340 / 1,340** across the same 67 tasks
+  (`results/frozen_phase3/`).
+- **Current Phase 4 frozen rerun: 1,340 / 1,340** across the same 67 tasks
+  (`results/frozen_phase4/`). The Ncells solver rewrite did not regress the
+  frozen suite.
 - Frozen manifest: `seeds.json` (67 tasks × 20 seeds = 1,340), SHA-256
   `6c48cae491476f28f7bd6839cb846d83fa38f06dd8b20c172eb02e1c238b5bf6`
   (`SEEDS.sha256`).
 - Raw trial records: historical `results/frozen/`, Phase 2
-  `results/frozen_postfix/`, current Phase 3 `results/frozen_phase3/`;
-  aggregates are `summary.json` in each. Public table: `/atlas.html`.
+  `results/frozen_postfix/`, Phase 3 `results/frozen_phase3/`, current Phase 4
+  `results/frozen_phase4/`; aggregates are `summary.json` in each. Public
+  table: `/atlas.html`.
 - **Read this with the difficulty caveat:** the generators intentionally keep
   instances in the range where the original site solvers are reliable (size,
   clue density, allowed bug patterns). 100% here is *not* a proof that the
@@ -107,9 +138,11 @@ blocks above.
   `-1` empty-cell output format, Choco Banana site-solver misses on
   checkerboard forms, Cave 7×7 hangs, and more (see module notes). The separate
   wide suite (`../generalization/`) exists to measure this gap: Phase 1
-  pre-fix was 364/510, Phase 2 was 433/510, and the current Phase 3 v1 result
-  is 471/510 with 39 timeouts and no correctness failures. The v2 all-60
-  suite is 534/600 with 64 timeouts and 2 Ncells false no-solution results.
+  pre-fix was 364/510, Phase 2 was 433/510, Phase 3 v1 was 471/510, and the
+  current Phase 4 v1 rerun is 465/510 with 45 timeouts. The current v2 all-60
+  suite is 530/600 with 70 timeouts and zero correctness failures. The Phase 4
+  v1/v2 full reruns were load-contended by unrelated jobs; Ncells itself is
+  10/10 in both after the completeness fix.
 
 ## Solver provenance and findings
 
@@ -144,16 +177,16 @@ resulting bug reports:
   rules. Generator sizes/clue densities were chosen so the site solvers run
   reliably; this Atlas is not a coverage proof for arbitrary site puzzles.
 
-**Phase 3 wide-suite finding (not fixed in Phase 3):**
+**Phase 3 wide-suite finding (fixed in Phase 4):**
 
-- **Ncells completeness:** the site solver's row-major region search only
-  attaches a cell to an already adjacent region. The wide v2 generator's
-  Hamiltonian-path regions can be U-shaped, so two v2 seeds have valid
-  reference partitions that the solver cannot represent and it reports
+- **Ncells completeness:** the old site solver's row-major region search only
+  attached a cell to an already adjacent region. The wide v2 generator's
+  Hamiltonian-path regions can be U-shaped, so two v2 seeds had valid
+  reference partitions that the solver could not represent and it reported
   "no solution" although the independent verifier accepts the reference
-  solution. Fixing this requires allowing a cell to join a region before its
-  eventual connectivity is established (or a solver redesign). The wide
-  generator is valid; this is a solver limitation.
+  solution. Phase 4 replaced the search with exact cover over locally valid
+  connected region candidates (see the Phase 4 update above). The wide
+  generator was valid; this was a solver limitation.
 
 ### Space (new solvers)
 
@@ -228,8 +261,8 @@ site measurements in `code-size-main-site.json`.
 cd atlas
 npm test                              # all task tests (or: node tests/<id>.test.js)
 node make_seeds.js                    # generates seeds.json + SEEDS.sha256
-node harness.js --split frozen --jobs 4 --outdir results/frozen_phase3  # current Phase 3 rerun
-# Historical records are results/frozen/ and results/frozen_postfix/; do not overwrite them.
+node harness.js --split frozen --jobs 4 --outdir results/frozen_phase4  # current Phase 4 rerun
+# Historical records are results/frozen/, results/frozen_postfix/ and results/frozen_phase3/; do not overwrite them.
 npm run build:site                    # writes ../site/assets/atlas.json
 npm run measure:main                  # re-measure the main site (optional)
 ```
@@ -247,7 +280,7 @@ not the frozen result.
 - `vendor/rubik-solver/` — MIT `rubik-solver` 0.1.2 CJS bundle + license.
 - `harness.js`, `run_trial.js`, `make_seeds.js`, `SPEC.md`.
 - `seeds.json`, `SEEDS.sha256`, `results/frozen/`, `results/frozen_postfix/`,
-  `results/frozen_phase3/`.
+  `results/frozen_phase3/`, `results/frozen_phase4/`.
 - `../generalization/` — separate wide suite (v1 51 tasks and v2 all 60), with
   its own manifests and results.
 - `scripts/` — site data builder, main-site code size measurement.
@@ -261,14 +294,17 @@ not the frozen result.
   and v2 (all 60 tasks) manifests. The v2 generators are still restricted
   constructors, not exhaustive distributions.
 - Phase 2 fixed correctness defects in seven solvers. Phase 3 reduced the v1
-  wide timeouts from 77 to 39 (471/510 passes) and added v2, which has 64
-  timeouts and our new Ncells completeness finding (2 false no-solution
-  results). Moonsun is now 10/10; remaining timeout groups such as
-  Haisu/HaisuSlow, Skyscrapers and several others need further solver work,
-  not larger timeout budgets.
-- Logic tasks run vendored site solvers. Phase 2 and Phase 3 solver changes
-  are recorded in the update blocks above; the main site was not modified in
-  Phase 3.
+  wide timeouts from 77 to 39 (471/510 passes) and added v2. Phase 4 fixed the
+  Ncells completeness bug: Ncells is now 10/10 in both wide suites and v2 has
+  zero correctness failures. The Phase 4 full v1/v2 reruns were load-contended
+  by unrelated host jobs, so their totals (465/510 and 530/600) include
+  borderline timeout noise; the Ncells task result itself is 10/10 in both.
+  Remaining timeout groups such as Onsen, Haisu/HaisuSlow, Doppelblock and
+  Skyscrapers need further solver work, not larger timeout budgets.
+- Logic tasks run vendored site solvers. The Phase 2, Phase 3 and Phase 4
+  solver changes are recorded in the update blocks above; the Phase 3 five
+  files were synced to the main site, while the Phase 4 Ncells fix is
+  repository-only.
 - Space: Cube uses a vendored third-party MIT solver (attribution in
   `../THIRD_PARTY_NOTICES.md`); Square-1 is a full solve but not
   step-optimal; Tangram only uses the square template.

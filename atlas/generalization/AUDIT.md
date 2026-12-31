@@ -11,6 +11,13 @@ number of distinct instances produced by the 20 frozen seeds in `seeds.json`.
 > sections about the nine tasks without a generator describe that earlier
 > state. The new modules, solver changes, v2 results and remaining blockers
 > are recorded in the Phase 3 sections.
+>
+> **Phase 4 note (current).** Phase 4 fixed the Ncells completeness bug
+> described in the Phase 3 section. The Ncells task is now 10/10 in both the v1
+> and v2 wide suites, and the v2 suite has zero non-timeout/correctness
+> failures. The Phase 4 full-suite reruns were load-contended; the Ncells fix
+> and the Ncells-specific results are unaffected. See the Phase 4 solver audit
+> at the end.
 
 ## Headline findings
 
@@ -304,7 +311,7 @@ modified. The wide generators and the v1 seed manifest were also unchanged.
   remain at `atlas/results/frozen/`; post-fix results are at
   `atlas/results/frozen_postfix/`.
 
-## Phase 3 solver audit (2026-12-31)
+## Phase 3 solver audit (historical, 2026-12-31)
 
 Phase 3 added the nine wide modules above and reduced the remaining v1
 timeouts. The v1 manifest (`seeds.json`) and its results were not modified.
@@ -367,7 +374,8 @@ tests. Old tests: 67/67; generalization generator tests: 60/60.
   verifying. This is a solver completeness bug, not a generator failure.
   Fixing it requires allowing cells to join a region before its eventual
   connectivity is established (or a redesign); it was not changed in this
-  pass.
+  pass. **Phase 4 fixed this with an exact-cover solver; see the Phase 4
+  solver audit.**
 - **Timeouts greater than 1 in v1:** Haisu 3, Haisu Slow 4, Skyscrapers 5,
   Nanro 4, Nurikabe 3, Yajilin 3, plus 2 each for Battleship, Doppelblock,
   Ncells, Numberlink, Slitherlink, and single timeouts elsewhere (39 total on
@@ -380,3 +388,85 @@ tests. Old tests: 67/67; generalization generator tests: 60/60.
   None is solver-filtered.
 - The frozen suite remains 1,340/1,340; the v1 and v2 wide suites now have
   separate manifests, seeds and raw result records.
+
+## Phase 4 solver audit (2026-12-31)
+
+Phase 4 changes only the vendored Ncells solver and its tests. The v1/v2
+manifests, independent verifiers, all other solver files and all historical
+results were unchanged. No rule was weakened and no manifest or internal
+solver timeout/solution limit was raised.
+
+### Ncells completeness fix
+
+The old solver filled cells in row-major order and only allowed a cell to join
+an already adjacent existing region. Valid partitions with a region cell that
+has no earlier (above/left) same-region neighbour — e.g. U-shaped regions from
+the wide generator's Hamiltonian-path family — were not representable. It
+returned false “no solution” for v2 seeds 920146654 and 1622457773 despite
+valid reference partitions.
+
+The new solver uses exact cover over connected region candidates:
+
+- For a clue cell `p` inside candidate `C`, the number of neighbours in a
+  DIFFERENT region is exactly `degree(p) - |neighbors(p) ∩ C|`, because every
+  neighbour outside `C` is necessarily in another region. Candidate validity is
+  therefore local.
+- It generates all connected `regionSize`-cell candidates level by level,
+  prunes them with the local clue condition, and exact-covers the board with
+  dynamic-MRV backtracking. This is complete for arbitrary connected region
+  shapes.
+- The 3,500 ms timeout and 20-solution limit are unchanged.
+
+Regression tests in `tests/ncells.test.js` cover the two exact v2 seeds
+(920146654, 1622457773), the additional v2 U-shape seeds 1232550134 (previous
+v2 timeout) and 1713233677 (previous near-timeout pass), and the v1 U-shape
+seed 313024353. Each test asserts that the reference partition really has a
+non-monotone region, that the solver does not time out, and that every returned
+solution passes the independent verifier. All 67 original task tests and all 60
+generalization generator tests pass.
+
+### Results
+
+| Ncells task | Phase 3 | Phase 4 |
+|---|---:|---:|
+| v1 wide (10 seeds) | 8/10, 2 timeouts | 10/10, 0 timeouts |
+| v2 wide (10 seeds) | 7/10, 1 timeout, 2 false no-solutions | 10/10, 0 timeouts |
+| Frozen (20 seeds) | 20/20 | 20/20 |
+
+The two exact v2 seeds now solve in about 104 ms and 73 ms; the previous v2
+timeout seed 1232550134 solves in about 99 ms. All generated reference
+solutions still verify (0 generation failures).
+
+The full-suite reruns were made while unrelated jobs loaded the shared 4-core
+host (load average roughly 7-14). Frozen was unaffected (1,340/1,340). Seven
+unchanged tasks in each wide suite lost borderline timeout seeds that had
+passed near the internal limit in Phase 3:
+
+- v1: balanceloop, battleship, heyawake, kurotto, lits (two seeds),
+  skyscrapers, yajilin (eight seeds total).
+- v2: battleship, haisuslow, heyawake, lits, nanro, skyscrapers, yajilin.
+
+No solver code for those tasks changed. The measured totals are:
+
+| Suite | Phase 3 | Phase 4 (measured) |
+|---|---:|---:|
+| v1 wide (51 × 10) | 471/510, 39 timeouts, 0 other | 465/510, 45 timeouts, 0 other |
+| v2 wide (60 × 10) | 534/600, 64 timeouts, 2 other | 530/600, 70 timeouts, 0 other |
+| Frozen (67 × 20) | 1,340/1,340 | 1,340/1,340 |
+
+The Ncells-specific improvement is unambiguous, but the full-suite totals are
+not a clean performance comparison with Phase 3 because of the external load.
+They should be re-measured on a quiet host before being used as a performance
+baseline.
+
+### Remaining limitations
+
+- No additional timeout solver work was attempted in Phase 4. On the clean
+  Phase 3 baseline the largest remaining v2 timeout groups were Onsen 7,
+  Doppelblock 6, Haisu 6, Haisu Slow 5, Stostone 5, Yajilin 5, Skyscrapers 4,
+  Nuribou 4 and smaller groups.
+- The Ncells solver enumerates connected candidates; candidate counts can grow
+  quickly for very large `regionSize`/boards. It completes quickly on the
+  frozen and wide instances (region sizes 3-9) within the unchanged limit.
+- The Phase 4 full-suite totals are load-contended as described above; the
+  Ncells correctness fix and zero-correctness-failure v2 state are not.
