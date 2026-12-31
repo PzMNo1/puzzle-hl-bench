@@ -9,6 +9,8 @@
         const gridData = puzzle.grid;
         const startTime = performance.now();
         const TIMEOUT_MS = 5000;
+        let deadline = startTime + TIMEOUT_MS;
+        let clueOnly = true;
         const MAX_SOLUTIONS = 5;
         let timedOut = false;
         const grid = new Int32Array(N);
@@ -25,6 +27,21 @@
             }
         }
         const maxVal = N;
+        // Values present in clues are overwhelmingly the useful candidates. Keep
+        // the complete 1..N domain for rule completeness, but try clue sizes first
+        // so row-major search reaches a valid partition without exploring large
+        // impossible sizes at every blank cell.
+        const clueValues = [];
+        const clueSeen = new Uint8Array(maxVal + 1);
+        for (let i = 0; i < N; i++) {
+            const v = gridData[(i / C) | 0][i % C].value;
+            if (Number.isInteger(v) && v > 0 && v <= maxVal && !clueSeen[v]) {
+                clueSeen[v] = 1;
+                clueValues.push(v);
+            }
+        }
+        const valueOrder = clueValues.slice();
+        for (let v = 1; v <= maxVal; v++) if (!clueSeen[v]) valueOrder.push(v);
         const adj = new Array(N);
         for (let i = 0; i < N; i++) {
             const r = (i / C) | 0, c2 = i % C, a = [];
@@ -115,7 +132,7 @@
         /* ── main backtracker ── */
         function solve(idx) {
             if (solutions.length >= MAX_SOLUTIONS || timedOut) return;
-            if ((++ticks & 4095) === 0 && performance.now() - startTime > TIMEOUT_MS) {
+            if ((++ticks & 4095) === 0 && performance.now() > deadline) {
                 timedOut = true; return;
             }
 
@@ -149,6 +166,7 @@
                     const ni = nb[k];
                     const nv = grid[ni];
                     if (nv <= 0 || nv > maxVal) continue;
+                    if (clueOnly && !clueSeen[nv]) continue;
                     const root = find(ni);
                     const sz = -par[root];
                     if (sz >= nv) {
@@ -163,7 +181,9 @@
                 for (let i = 0; i < preferred.length; i++) {
                     if (!excluded[preferred[i]]) candidates.push(preferred[i]);
                 }
-                for (let v = 1; v <= maxVal; v++) {
+                const domain = clueOnly ? clueValues : valueOrder;
+                for (let oi = 0; oi < domain.length; oi++) {
+                    const v = domain[oi];
                     if (!excluded[v] && !prefSeen[v]) candidates.push(v);
                 }
             }
@@ -231,6 +251,22 @@
         }
 
         solve(0);
+        // A clue-only pass is a useful search-order optimization for generated
+        // boards. If that restricted pass cannot produce a valid solution, reset
+        // and search the complete 1..N value domain so no-clue regions remain
+        // supported by the verifier's rules.
+        if (!solutions.length && performance.now() < startTime + TIMEOUT_MS) {
+            for (let i = 0; i < N; i++) {
+                const r = (i / C) | 0, c = i % C;
+                grid[i] = fixed[i] ? gridData[r][c].value : 0;
+                par[i] = -1;
+            }
+            solutions.length = 0;
+            timedOut = false;
+            ticks = 0;
+            clueOnly = false;
+            solve(0);
+        }
         return { solutions, timeout: timedOut };
     };
 })();
