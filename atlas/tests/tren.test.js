@@ -38,4 +38,5 @@ assertVerification(puzzle.verify(square, [[2, 0, 0], [2, 0, 0], [2, 0, 0]]));
 assert.strictEqual(puzzle.verify(square, [[2, 2, 0], [2, 0, 0], [0, 0, 0]]).ok, false);
 assert.strictEqual(puzzle.verify(square, [[2, 0, 2], [0, 0, 0], [0, 0, 0]]).ok, false);
 assert.throws(() => puzzle.solve({ ...square, clues: { '0,0': 2 } }), /no solution/i);
+require('./_solver_regressions').checkWideSolvable(puzzle, 'tren', [810966939]);
 console.log('tren tests OK');
