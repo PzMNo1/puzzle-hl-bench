@@ -2,7 +2,7 @@
  * rowClues = [[2,1],[3],...], colClues = [[1],[2,2],...]
  * solution = bool[R][C] (true=filled) */
 window.solveNonogram = function ({ rows: R, cols: C, rowClues: rc, colClues: cc }) {
-    const TM = 3500, MX = 20, t0 = performance.now();
+    const TM = 3500, MX = 10, t0 = performance.now();
     let out = false;
     const g = Array.from({ length: R }, () => new Int8Array(C)); // 0=unk,1=filled,-1=empty
 

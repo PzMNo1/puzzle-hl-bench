@@ -133,7 +133,7 @@
       <tr><td><code>14_doppelblock.js</code></td><td>预填黑格时行/列和会被过早判定；增加“两黑之间已填完”的条件。</td></tr>
       <tr><td><code>16_fillomino.js</code></td><td>区域大小候选上限从 <code>max(最大给定, min(N,9))</code> 改为棋盘上限 <code>N</code>。</td></tr>
       <tr><td><code>63_yinyang.js</code></td><td>增量 2×2 检查只看两个方向，漏掉底部固定格形成的同色 2×2；现在四个方向都检查，并在终局复核。</td></tr>
-      <tr><td><code>39_nonogram.js</code></td><td>从单元格暴力搜索升级为 Heuristic Learning 试点 v2 的“行/列模式集合 + 传播 + MRV 回溯”；保留 <code>{solutions, timeout}</code> 原有接口与 20 解上限。</td></tr>
+      <tr><td><code>39_nonogram.js</code></td><td>从单元格暴力搜索升级为 Heuristic Learning 试点 v2 的“行/列模式集合 + 传播 + MRV 回溯”；保留 <code>{solutions, timeout}</code> 原有接口与 10 解上限。</td></tr>
     </tbody>
   </table>
 
