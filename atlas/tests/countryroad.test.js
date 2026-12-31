@@ -55,4 +55,5 @@ reject(horizontal, [[1,1,1], [1,0,1], [1,0,1], [1,1,1]], /touch across rooms/);
 one.grid[0][0].clue = 0;
 reject(one, ring, /expected 0/);
 assert.throws(() => puzzle.solve(one), /no solution/);
+require('./_solver_regressions').checkWideRegressions(puzzle, 'countryroad', [634123804]);
 console.log('countryroad tests OK');

@@ -38,4 +38,5 @@ assert.equal(check(['010', '010', '000']), false);
 assert.equal(check(['000', '002', '000']), false);
 assert.equal(check(['000', '000', '000'], { '0,2': arrow(1, 'r') }), false);
 assert.equal(puzzle.verify({ rows: 3, cols: 3, clues: {} }, []).ok, false);
+require('./_solver_regressions').checkWideRegressions(puzzle, 'yajisankazusan', [13802378]);
 console.log('yajisankazusan tests OK');

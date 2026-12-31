@@ -44,9 +44,10 @@ for (const clue of [1, 0, 2.5, '2', 'S', 'G']) {
 board.grid[1][1] = 1;
 assert.throws(() => puzzle.solve(board), /no solution found/);
 
-// Timeout regression: path length is far below the old 10000 counter, and the
-// first solution is more than 2048 search nodes deep. The 3.5 s check must fire.
-const hard = puzzle.generate(11);
+// Timeout regression: a wide-suite Haisu board whose search still needs more
+// than the fake-clock budget. (The older dev fixture is now solved before the
+// 3.5 s timeout because the search order/pruning improved.)
+const hard = require('../generalization/puzzles/haisuslow').generate(623697194);
 assert.strictEqual(puzzle.verify(hard.instance, hard.solution).ok, true, 'hard haisuslow instance is invalid');
 
 function withFakeClock(fn) {
@@ -60,4 +61,5 @@ const rawTimeout = withFakeClock(() => site.solver('solveHaisuslow')(clone(hard.
 assert.strictEqual(rawTimeout.timeout, true, 'site solver did not honor its timeout');
 assert.strictEqual(rawTimeout.solutions.length, 0, 'site solver returned a solution after the timeout');
 assert.throws(() => withFakeClock(() => puzzle.solve(clone(hard.instance))), /\(timeout\)/);
+require('./_solver_regressions').checkWideSolvable(puzzle, 'haisuslow', [1693213319]);
 console.log('haisuslow tests OK');

@@ -46,4 +46,5 @@ const raw = site.solver('solveYinYang')(clone(hidden));
 assert.ok(raw.solutions.length > 0);
 for (const s of raw.solutions) assert.ok(puzzle.verify(hidden, s).ok);
 
+require('./_solver_regressions').checkWideSolvable(puzzle, 'yinyang', [424653316]);
 console.log('yinyang tests OK');

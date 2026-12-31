@@ -48,4 +48,5 @@ const rawTimeout = withFakeClock(() => site.solver('solveCastlewall')(clone(hard
 assert.strictEqual(rawTimeout.timeout, true, 'site solver did not honor its timeout on a 15x15 board');
 assert.strictEqual(rawTimeout.solutions.length, 0, 'site solver returned a solution after the timeout');
 assert.throws(() => withFakeClock(() => puzzle.solve(clone(hard))), /timed out/);
+require('./_solver_regressions').checkWideRegressions(puzzle, 'castlewall', [180809725]);
 console.log('castlewall tests OK');

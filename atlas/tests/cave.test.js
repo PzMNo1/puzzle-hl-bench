@@ -16,13 +16,11 @@ for (const seed of DEV_SEEDS) {
   assert.strictEqual(puzzle.verify(instance, bad).ok, false, 'wall at clue cell was accepted');
 }
 
-// Timeout regression: 5x5 has fewer than 256 cells, and the first solution is
-// more than 2048 nodes deep. The site solver's 4 s check must still fire.
-const hardGrid = Array.from({ length: 5 }, () => Array.from({ length: 5 }, () => ({ type: 0, clue: null })));
-for (let r = 1; r <= 2; r++) for (let c = 1; c <= 2; c++) hardGrid[r][c].clue = 7;
-const hard = { rows: 5, cols: 5, grid: hardGrid };
-const hardSolution = Array.from({ length: 5 }, (_, r) => Array.from({ length: 5 }, (_, c) => r < 4 && c < 4 ? 1 : 0));
-assert.strictEqual(puzzle.verify(hard, hardSolution).ok, true, 'hard cave instance is invalid');
+// Timeout regression: a wide-suite Cave board whose search needs more than
+// 1024 nodes without finding a solution. (The older 5x5 fixture is now solved
+// before reaching the timeout because the solver has stronger pruning.)
+const hard = require('../generalization/puzzles/cave').generate(50);
+assert.strictEqual(puzzle.verify(hard.instance, hard.solution).ok, true, 'hard cave instance is invalid');
 
 function withFakeClock(fn) {
   const originalNow = performance.now;
@@ -31,9 +29,10 @@ function withFakeClock(fn) {
   try { return fn(); } finally { performance.now = originalNow; }
 }
 
-const rawTimeout = withFakeClock(() => site.solver('solveCave')(clone(hard)));
+const rawTimeout = withFakeClock(() => site.solver('solveCave')(clone(hard.instance)));
 assert.strictEqual(rawTimeout.timeout, true, 'site solver did not honor its timeout below 256 cells');
 assert.strictEqual(rawTimeout.solutions.length, 0, 'site solver returned a solution after the timeout');
-assert.throws(() => withFakeClock(() => puzzle.solve(clone(hard))), /timed out/);
+assert.throws(() => withFakeClock(() => puzzle.solve(clone(hard.instance))), /timed out/);
 
+require('./_solver_regressions').checkWideSolvable(puzzle, 'cave', [723606551]);
 console.log('cave tests OK');
