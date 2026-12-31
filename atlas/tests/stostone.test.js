@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const puzzle = require('../puzzles/stostone');
+const widePuzzle = require('../generalization/puzzles/stostone');
 const { DEV_SEEDS } = require('../lib/seeds');
 const { clone, deepFreeze } = require('../lib/util');
 
@@ -27,6 +28,15 @@ for (const seed of DEV_SEEDS) {
   bad[0][0] ^= 1;
   assert.equal(puzzle.verify(instance, bad).ok, false);
   assert.equal(puzzle.verify(instance, solution.slice(1)).ok, false);
+}
+
+// These wide-suite seeds exceeded the site's internal search limit before
+// the column-pattern CSP replaced cell-by-cell row-major enumeration.
+for (const seed of [851686869, 1085759208, 1320653003, 1818014589]) {
+  const { instance } = widePuzzle.generate(seed);
+  const solved = puzzle.solve(instance);
+  const verdict = puzzle.verify(instance, solved);
+  assert.ok(verdict.ok, `wide timeout regression seed ${seed}: ${verdict.reason}`);
 }
 
 const all = Array.from({ length: 16 }, (_, i) => i);
